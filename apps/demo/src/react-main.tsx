@@ -122,6 +122,7 @@ function App() {
         title="¿Descartar los cambios?"
         cancelLabel="Seguir editando"
         confirmLabel="Descartar"
+        confirmEmphasis="critical"
         returnFocus={() => nameRef.current}
         onRequestClose={(reason) => {
           setConfirmDiscard(false);

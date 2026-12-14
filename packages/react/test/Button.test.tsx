@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { Button } from '../src';
+import { Button, IconButton, Modal } from '../src';
 
 describe('Button', () => {
   it('es type="button" por defecto: no envía el formulario por accidente', async () => {
@@ -51,5 +51,52 @@ describe('Button', () => {
   it('emphasis se refleja como data-emphasis', () => {
     render(<Button emphasis="primary">Guardar</Button>);
     expect(screen.getByRole('button')).toHaveAttribute('data-emphasis', 'primary');
+  });
+
+  it('emphasis es secondary por defecto; size sm y block se reflejan como data-*', () => {
+    render(<><Button>Uno</Button><Button size="sm" block>Dos</Button></>);
+    const [one, two] = screen.getAllByRole('button');
+    expect(one).toHaveAttribute('data-emphasis', 'secondary');
+    expect(one).not.toHaveAttribute('data-size');
+    expect(one).not.toHaveAttribute('data-block');
+    expect(two).toHaveAttribute('data-size', 'sm');
+    expect(two).toHaveAttribute('data-block', '');
+  });
+
+  it('icono decorativo: el nombre sigue siendo el texto y respeta iconPosition', () => {
+    render(<Button icon={<svg data-testid="ico" />} iconPosition="end">Borrar</Button>);
+    const button = screen.getByRole('button');
+    expect(button).toHaveAccessibleName('Borrar');
+    const icon = screen.getByTestId('ico').parentElement!;
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(button.lastElementChild).toBe(icon);
+  });
+});
+
+describe('IconButton', () => {
+  it('toma el nombre de label, es quiet por defecto y cuadrado (ds-icon-button)', () => {
+    render(<IconButton label="Borrar fila"><svg /></IconButton>);
+    const button = screen.getByRole('button', { name: 'Borrar fila' });
+    expect(button).toHaveAttribute('data-emphasis', 'quiet');
+    expect(button).toHaveClass('ds-button', 'ds-icon-button');
+    expect(button).toHaveAttribute('type', 'button');
+  });
+
+  it('busy bloquea la activación', async () => {
+    const onClick = vi.fn();
+    render(<IconButton label="Copiar" busy onClick={onClick}><svg /></IconButton>);
+    await userEvent.click(screen.getByRole('button', { name: 'Copiar' }));
+    expect(onClick).not.toHaveBeenCalled();
+    expect(screen.getByRole('button')).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
+describe('Modal confirmEmphasis', () => {
+  it('critical se aplica a la acción de confirmar', () => {
+    render(
+      <Modal open title="¿Borrar?" cancelLabel="Cancelar" confirmLabel="Borrar" confirmEmphasis="critical" onRequestClose={() => {}} />,
+    );
+    expect(screen.getByRole('button', { name: 'Borrar' })).toHaveAttribute('data-emphasis', 'critical');
+    expect(screen.getByRole('button', { name: 'Cancelar' })).toHaveAttribute('data-emphasis', 'secondary');
   });
 });

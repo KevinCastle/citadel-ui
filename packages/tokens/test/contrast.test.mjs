@@ -23,7 +23,7 @@ const pairs = [
   ['ink', 'surface', text], ['ink', 'canvas', text],
   ['muted', 'surface', text], ['muted', 'canvas', text],
   ['on-accent', 'accent', text], ['on-accent', 'accent-hover', text], ['accent', 'surface', text],
-  ['danger', 'surface', text], ['success', 'surface', text], ['attention', 'surface', text],
+  ['on-accent', 'danger', text], ['danger', 'surface', text], ['success', 'surface', text], ['attention', 'surface', text],
   ['line', 'surface', ui], ['focus', 'surface', ui], ['focus', 'canvas', ui],
 ];
 
@@ -49,6 +49,17 @@ for (const [mode, c] of Object.entries(modes)) {
     test(`${mode}: badge ${tone} sobre su tinte >= ${text}:1`, () => {
       const r = ratio(c[tone], mix(c[tone], c.surface, 0.1));
       assert.ok(r >= text, `${tone} = ${r.toFixed(2)}:1`);
+    });
+  }
+  // Button critical en hover: danger 85 % hacia ink; quiet en hover: tinte del 8 % de accent sobre el fondo
+  test(`${mode}: button critical hover, on-accent >= ${text}:1`, () => {
+    const r = ratio(c['on-accent'], mix(c.danger, c.ink, 0.85));
+    assert.ok(r >= text, `on-accent/critical hover = ${r.toFixed(2)}:1`);
+  });
+  for (const bg of ['surface', 'canvas']) {
+    test(`${mode}: button quiet hover sobre ${bg}, accent >= ${text}:1`, () => {
+      const r = ratio(c.accent, mix(c.accent, c[bg], 0.08));
+      assert.ok(r >= text, `accent/quiet hover = ${r.toFixed(2)}:1`);
     });
   }
   // Banner: texto (ink) sobre el tinte del 7 % de cada tono

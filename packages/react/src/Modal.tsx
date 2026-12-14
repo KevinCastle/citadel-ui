@@ -13,6 +13,8 @@ export interface ModalProps {
   cancelLabel: string;
   /** Acción de confirmación. Usa un verbo explícito («Descartar»). */
   confirmLabel: string;
+  /** `critical` para una confirmación destructiva («Borrar», «Descartar»). Por defecto `primary`. */
+  confirmEmphasis?: 'primary' | 'critical';
   /** El consumidor decide: el modal solo informa el motivo. Escape equivale a cancelar. */
   onRequestClose: (reason: ModalCloseReason) => void;
   /** Qué enfocar al abrir. Por defecto, la acción segura. */
@@ -32,7 +34,7 @@ function focusIfPossible(el: HTMLElement | null | undefined): boolean {
 
 /** Diálogo modal sobre `<dialog>` nativo con showModal(): fondo inerte y capa superior del navegador. */
 export function Modal({
-  open, title, children, cancelLabel, confirmLabel, onRequestClose, initialFocus = 'cancel', returnFocus, actions, className,
+  open, title, children, cancelLabel, confirmLabel, confirmEmphasis = 'primary', onRequestClose, initialFocus = 'cancel', returnFocus, actions, className,
 }: ModalProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
@@ -106,7 +108,7 @@ export function Modal({
             <Button ref={cancelRef} onClick={() => onRequestClose('cancel')}>
               {cancelLabel}
             </Button>
-            <Button ref={confirmRef} emphasis="primary" onClick={() => onRequestClose('confirm')}>
+            <Button ref={confirmRef} emphasis={confirmEmphasis} onClick={() => onRequestClose('confirm')}>
               {confirmLabel}
             </Button>
           </>

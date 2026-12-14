@@ -1,21 +1,29 @@
 /*
  * Button
- * <button class="ds-button" data-emphasis="primary|quiet" type="button">Guardar</button>
+ * <button class="ds-button" data-emphasis="primary|secondary|quiet|critical" type="button">Guardar</button>
+ * Tamaño: data-size="sm" (por defecto md). Ancho completo: data-block.
+ * Icono: <span class="ds-button__icon" aria-hidden="true"><svg>…</svg></span> antes o después del texto.
  * Ocupado: aria-busy="true" aria-disabled="true". Conserva texto y anchura.
+ *
+ * IconButton: <button class="ds-button ds-icon-button" aria-label="Borrar" type="button">
+ *   <span class="ds-button__icon" aria-hidden="true"><svg>…</svg></span></button>
  */
 @layer ds.components {
   .ds-button {
     --_bg: var(--ds-color-surface);
     --_fg: var(--ds-color-accent);
     --_border: var(--ds-color-line);
+    --_min-height: var(--ds-size-control);
+    --_pad-block: var(--ds-space-2);
+    --_pad-inline: var(--ds-space-4);
 
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--ds-space-2);
-    min-height: var(--ds-size-control);
-    padding: var(--ds-space-2) var(--ds-space-4);
+    min-height: var(--_min-height);
+    padding: var(--_pad-block) var(--_pad-inline);
     border: var(--ds-size-border) solid var(--_border);
     border-radius: var(--ds-radius-control);
     background: var(--_bg);
@@ -29,10 +37,22 @@
     transition: background-color var(--ds-duration-fast);
   }
 
+  /* Énfasis. secondary (por defecto) es el borde de arriba. */
   .ds-button[data-emphasis='primary'] {
     --_bg: var(--ds-color-accent);
     --_fg: var(--ds-color-on-accent);
     --_border: var(--ds-color-accent);
+  }
+  /* Sin borde ni fondo: acciones de baja prioridad, barras de herramientas, IconButton. */
+  .ds-button[data-emphasis='quiet'] {
+    --_bg: transparent;
+    --_border: transparent;
+  }
+  /* Acción destructiva. El verbo sigue siendo explícito («Borrar», «Descartar»): el color no basta. */
+  .ds-button[data-emphasis='critical'] {
+    --_bg: var(--ds-color-danger);
+    --_fg: var(--ds-color-on-accent);
+    --_border: var(--ds-color-danger);
   }
 
   .ds-button:hover:not(:disabled, [aria-disabled='true']) {
@@ -40,6 +60,48 @@
   }
   .ds-button[data-emphasis='primary']:hover:not(:disabled, [aria-disabled='true']) {
     --_bg: var(--ds-color-accent-hover);
+  }
+  .ds-button[data-emphasis='quiet']:hover:not(:disabled, [aria-disabled='true']) {
+    --_bg: color-mix(in oklab, var(--ds-color-accent) 8%, transparent);
+  }
+  /* Hacia ink: más oscuro en claro, más claro en oscuro; el contraste con el texto solo sube. */
+  .ds-button[data-emphasis='critical']:hover:not(:disabled, [aria-disabled='true']) {
+    --_bg: color-mix(in oklab, var(--ds-color-danger) 85%, var(--ds-color-ink));
+  }
+
+  /* Tamaño pequeño: 32 px de alto, por encima del mínimo de 24 px de WCAG 2.5.8. */
+  .ds-button[data-size='sm'] {
+    --_min-height: 2rem;
+    --_pad-block: var(--ds-space-1);
+    --_pad-inline: var(--ds-space-3);
+    gap: var(--ds-space-1);
+    font-size: var(--ds-font-size-label);
+  }
+
+  .ds-button[data-block] {
+    display: flex;
+    width: 100%;
+  }
+
+  /* Icono: 1.25 veces el texto. Los de Phosphor (size="1em") y los SVG sin tamaño se ajustan solos. */
+  .ds-button__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 1.25em;
+    line-height: 1;
+  }
+  .ds-button__icon > svg {
+    width: 1em;
+    height: 1em;
+  }
+
+  /* IconButton: cuadrado, del mismo alto que el botón de su tamaño.
+     Misma especificidad que [data-size] y declarado después: el padding queda en 0 en todos los tamaños. */
+  .ds-button.ds-icon-button {
+    --_pad-block: 0;
+    --_pad-inline: 0;
+    min-width: var(--_min-height);
+    aspect-ratio: 1;
   }
 
   /* El anillo queda separado del relleno: nunca toca accent (1.13:1). */
@@ -83,13 +145,27 @@
   }
 
   @media (forced-colors: active) {
+    /* Todos con borde, también quiet: el límite del botón debe verse. */
     .ds-button { border-color: ButtonText; }
     .ds-button:focus-visible { outline-color: Highlight; }
+    /* primary y critical invierten los colores del sistema para no parecer un botón más */
+    .ds-button:is([data-emphasis='primary'], [data-emphasis='critical']) {
+      forced-color-adjust: none;
+      background: ButtonText;
+      color: ButtonFace;
+    }
+    .ds-button:is([data-emphasis='primary'], [data-emphasis='critical']):disabled {
+      background: GrayText;
+      border-color: GrayText;
+    }
     /* El modo reemplaza los fondos: la barra de ocupado pasa a sólida con el color del sistema */
     .ds-button[aria-busy='true']::after {
       forced-color-adjust: none;
       animation: none;
       background: ButtonText;
+    }
+    .ds-button:is([data-emphasis='primary'], [data-emphasis='critical'])[aria-busy='true']::after {
+      background: ButtonFace;
     }
   }
 }

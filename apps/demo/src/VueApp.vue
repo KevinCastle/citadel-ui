@@ -120,6 +120,7 @@ async function requestPreview(next: boolean) {
     title="¿Descartar los cambios?"
     cancel-label="Seguir editando"
     confirm-label="Descartar"
+    confirm-emphasis="critical"
     :return-focus="() => nameField?.input"
     @request-close="onDiscardClose"
   >

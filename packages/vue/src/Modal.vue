@@ -14,12 +14,14 @@ const props = withDefaults(
     cancelLabel: string;
     /** Acción de confirmación. Usa un verbo explícito («Descartar»). */
     confirmLabel: string;
+    /** `critical` para una confirmación destructiva («Borrar», «Descartar»). Por defecto `primary`. */
+    confirmEmphasis?: 'primary' | 'critical';
     /** Qué enfocar al abrir. Por defecto, la acción segura. */
     initialFocus?: 'cancel' | 'confirm' | (() => HTMLElement | null | undefined);
     /** Destino del foco al cerrar si el disparador ya no está o no puede recibirlo (p. ej. quedó deshabilitado). */
     returnFocus?: () => HTMLElement | null | undefined;
   }>(),
-  { initialFocus: 'cancel' },
+  { initialFocus: 'cancel', confirmEmphasis: 'primary' },
 );
 
 const emit = defineEmits<{
@@ -93,7 +95,7 @@ onBeforeUnmount(() => dialog.value?.open && dialog.value.close());
     <div class="ds-modal__actions">
       <slot name="actions">
         <Button ref="cancelBtn" @click="emit('requestClose', 'cancel')">{{ cancelLabel }}</Button>
-        <Button ref="confirmBtn" emphasis="primary" @click="emit('requestClose', 'confirm')">{{ confirmLabel }}</Button>
+        <Button ref="confirmBtn" :emphasis="confirmEmphasis" @click="emit('requestClose', 'confirm')">{{ confirmLabel }}</Button>
       </slot>
     </div>
   </dialog>

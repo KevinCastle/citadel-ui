@@ -12,7 +12,7 @@ Título visible, cuerpo, acción segura inicial y acción de confirmación. Mant
 
 ## Contrato propuesto
 
-open: boolean · title: texto · body, actions: contenido · initialFocus, returnFocus: referencias opcionales. Comunica requestClose con motivo cancel | confirm | escape.
+open: boolean · title: texto · body, actions: contenido · initialFocus, returnFocus: referencias opcionales · confirmEmphasis: primary | critical (inicial: primary). Comunica requestClose con motivo cancel | confirm | escape.
 
 ## Estados y transiciones
 

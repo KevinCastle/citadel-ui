@@ -96,19 +96,22 @@ pnpm dev         # demo en http://localhost:5180 (HTML, React y Vue)
 - **Comportamiento:** Zag.js solo para Tooltip (posicionamiento, retrasos, Escape, hover y foco). Modal con `<dialog>` nativo: trampa de foco, `inert` del fondo y Escape los da el navegador. Snackbar con cola propia en `@kevincastle/citadel-core`: el toast de Zag anida regiones vivas (riesgo de doble anuncio), no agrupa duplicados y trae textos en inglés; la cola propia son ~100 líneas probadas. Switch nativo (`<input type="checkbox" role="switch">`): el switch de Zag es un checkbox oculto sin `role="switch"`, así que no aportaba nada y el nativo funciona sin JS en Astro.
 - **TypeScript 6.0** en vez de 7: `vue-tsc` y `tsup` todavía dependen de la API JS del compilador.
 - **Contraste:** `packages/tokens/test` comprueba los objetivos de `foundations.md` con los valores reales; cambiar un color que los incumpla rompe `pnpm test`.
-- **Iconos:** Phosphor (MIT). Los internos (tonos del Banner, error de campo, marca del CheckBox, cerrar del Snackbar) se escriben en `src` como `phosphor('nombre', 'grosor')` y `packages/css/build.mjs` los sustituye por el SVG de `@phosphor-icons/core`, así que no hay dependencia en tiempo de ejecución. Los iconos que pase el consumidor (p. ej. el futuro icono del Button) se aceptan como elemento o slot; se recomienda `@phosphor-icons/react` / `@phosphor-icons/vue`. La flecha del select sigue dibujada con degradados para tomar el color del tema.
+- **Iconos:** Phosphor (MIT). Los internos (tonos del Banner, error de campo, marca del CheckBox, cerrar del Snackbar) se escriben en `src` como `phosphor('nombre', 'grosor')` y `packages/css/build.mjs` los sustituye por el SVG de `@phosphor-icons/core`, así que no hay dependencia en tiempo de ejecución. Los iconos que pase el consumidor (Button `icon`, IconButton) se aceptan como elemento o slot; se recomienda `@phosphor-icons/react` / `@phosphor-icons/vue`. La flecha del select sigue dibujada con degradados para tomar el color del tema.
 - **Modo oscuro con `light-dark()`:** una primera versión usaba `@media (prefers-color-scheme)` y selectores por `data-ds-scheme`, pero con selectores no se puede hacer que gane el ancestro más cercano: una isla oscura con tema propio dentro de una página forzada en claro salía clara. `light-dark()` lo resuelve el navegador por herencia de `color-scheme`.
 - **Marca del CheckBox:** la dibuja la etiqueta (`.ds-choice::before`, máscara de Phosphor) para usar `on-accent`, que cambia de blanco a oscuro según el modo; un SVG incrustado no puede usar variables CSS. Por eso el checkbox debe ir dentro de `.ds-choice` y ser su primer hijo.
 - **Mensajes:** Banner es contenido en la página (no toma el foco; `announce` decide si es región viva y la región es solo el mensaje, no el botón). Snackbar es un anfitrión único con una región `status` siempre montada; un aviso a la vez, pausa con puntero o foco, no toma el foco.
 - **Modal:** controlado (`open` + `onRequestClose(reason)` / `@request-close`). El modal solo informa `cancel`, `confirm` o `escape`; el consumidor decide. Al cerrar, el foco vuelve al disparador; si ya no existe o quedó deshabilitado, a `returnFocus`.
 - **Foco:** siempre `outline` con `outline-offset`, nunca sobre `accent` (1.13:1).
+- **Button critical:** relleno `danger` con texto `on-accent` (blanco en claro, oscuro en oscuro); el hover se mezcla hacia `ink`, así que el contraste solo sube. No hay rol `on-danger` propio mientras `on-accent` cumpla en los dos modos (lo vigila la prueba de contraste). En colores forzados, `primary` y `critical` invierten los colores del sistema (`ButtonText` de fondo) para distinguirse de los demás, y `quiet` recupera el borde.
 
 ## Diferencias con las fichas
 
 | Ficha | API entregada | Motivo |
 |---|---|---|
 | Button `label` | `children` (React) / slot por defecto (Vue) | Idiomático en ambos frameworks |
-| Button `emphasis` | Por defecto `quiet` | `primary` debe ser una decisión explícita |
+| Button `emphasis` | `primary | secondary | quiet | critical`, por defecto `secondary` | `primary` debe ser una decisión explícita; `quiet` (sin borde) y `critical` (destructiva) se añadieron después del catálogo |
+| Button tamaño, ancho e icono | `size: 'sm' | 'md'`, `block`, `icon` + `iconPosition` (React) / slot `#icon` (Vue) | El icono es decorativo (`aria-hidden`): el nombre sigue siendo el texto |
+| IconButton | Componente aparte con `label` obligatorio (va a `aria-label`) | Sin `label` no compila: no puede quedar un botón sin nombre |
 | InputText «notifica input» | `onValueChange(value)` en React, `v-model` en Vue | Texto sin transformar en ambos |
 | InputText `readOnly` | `readOnly` en React, `readonly` en Vue | Convención de cada framework |
 | Block `body` / `footer` | `children` + `footer` (React), slot por defecto + `#footer` (Vue) | Idiomático |
@@ -134,15 +137,13 @@ Componentes y ampliaciones que el catálogo de 13 no cubre. No forman parte de l
 
 ### Ampliaciones (todas aditivas)
 
-- Button: `emphasis` pasa a `primary | secondary | quiet | critical`; `size: 'sm' | 'md'` (por defecto `md`); `block` (ancho completo); icono por prop o slot `#icon`, con el texto siempre presente o `aria-label` obligatorio si solo hay icono. `busy` y `disabled` ya existen.
 - InputText: `maxLength` con contador anunciado de forma discreta (no en cada pulsación).
-- Modal: cerrar al hacer clic en el fondo (opcional, informa un motivo nuevo `'backdrop'`) y `confirmEmphasis: 'critical'` cuando exista la variante. Helper opcional `useModal()` / `useConfirm()` sobre el Modal controlado, para pedir una confirmación desde código y recibir el motivo con `await`.
+- Modal: cerrar al hacer clic en el fondo (opcional, informa un motivo nuevo `'backdrop'`). Helper opcional `useModal()` / `useConfirm()` sobre el Modal controlado, para pedir una confirmación desde código y recibir el motivo con `await`.
 - Banner: `dismissible` con botón de cerrar (mismo patrón de foco que hoy: si el foco estaba dentro, va a `restoreFocusTo`). El cuerpo admite una lista de problemas.
 
 ### Componentes nuevos
 
 **Acciones y formularios**
-- `IconButton`: botón solo icono con `aria-label` obligatorio y tamaño táctil mínimo (Phosphor como icono).
 - `LinkButton`: botón con aspecto de enlace (o `emphasis="link"` en Button; decidir al diseñar las variantes).
 - `SegmentedControl`: pestañas segmentadas con flechas, sobre Zag (`segmented-control`).
 - `InputNumber` e `InputDate`: sobre los nativos, con la misma estructura de campo.
@@ -187,4 +188,5 @@ Componentes y ampliaciones que el catálogo de 13 no cubre. No forman parte de l
 - [x] Temas: escalas + roles, `@kevincastle/citadel-theme` (API, CLI), temas por sección
 - [x] Modo claro y oscuro: automático por sistema, forzado con `data-ds-scheme`, en temas propios y por sección
 - [x] Fase 4: Banner, Snackbar, Modal, Tooltip; piloto completo en React y Vue
+- [x] Button: énfasis `secondary`, `quiet` y `critical`, tamaño `sm`, `block`, icono; IconButton; Modal `confirmEmphasis`
 - [ ] Fase 5: consumo desde un proyecto externo, VoiceOver, publicación

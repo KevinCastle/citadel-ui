@@ -62,9 +62,47 @@
         <footer class="ds-block__footer">
           <button class="ds-button" data-emphasis="primary" type="button">Guardar preferencias</button>
           <button class="ds-button" data-emphasis="primary" type="button" aria-busy="true" aria-disabled="true">Guardando (ocupado)</button>
-          <button class="ds-button" data-emphasis="quiet" type="button">Descartar cambios</button>
-          <button class="ds-button" data-emphasis="quiet" type="button" disabled>Deshabilitado</button>
+          <button class="ds-button" data-emphasis="secondary" type="button">Descartar cambios</button>
+          <button class="ds-button" data-emphasis="secondary" type="button" disabled>Deshabilitado</button>
         </footer>
+      </section>
+
+      <section class="ds-block" aria-labelledby="botones">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="botones">Button e IconButton</h2></header>
+        <div class="ds-block__body demo__buttons">
+          <h3>Énfasis</h3>
+          <p>
+            <button class="ds-button" data-emphasis="primary" type="button">Guardar</button>
+            <button class="ds-button" data-emphasis="secondary" type="button">Vista previa</button>
+            <button class="ds-button" data-emphasis="quiet" type="button">Cancelar</button>
+            <button class="ds-button" data-emphasis="critical" type="button">Borrar</button>
+          </p>
+          <h3>Pequeño (sm)</h3>
+          <p>
+            <button class="ds-button" data-emphasis="primary" data-size="sm" type="button">Guardar</button>
+            <button class="ds-button" data-emphasis="secondary" data-size="sm" type="button">Vista previa</button>
+            <button class="ds-button" data-emphasis="quiet" data-size="sm" type="button">Cancelar</button>
+            <button class="ds-button" data-emphasis="critical" data-size="sm" type="button">Borrar</button>
+          </p>
+          <h3>Con icono</h3>
+          <p>
+            <button class="ds-button" data-emphasis="primary" type="button"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg></span>Nueva entrada</button>
+            <button class="ds-button" data-emphasis="secondary" type="button"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg></span>Copiar</button>
+            <button class="ds-button" data-emphasis="critical" data-size="sm" type="button"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></svg></span>Borrar</button>
+          </p>
+          <h3>IconButton</h3>
+          <p>
+            <button class="ds-button ds-icon-button" data-emphasis="quiet" type="button" aria-label="Editar"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M227.31,73.37,182.630,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.310L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></svg></span></button>
+            <button class="ds-button ds-icon-button" data-emphasis="secondary" type="button" aria-label="Copiar"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg></span></button>
+            <button class="ds-button ds-icon-button" data-emphasis="critical" type="button" aria-label="Borrar"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></svg></span></button>
+            <button class="ds-button ds-icon-button" data-emphasis="quiet" data-size="sm" type="button" aria-label="Editar"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M227.31,73.37,182.630,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.310L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></svg></span></button>
+            <button class="ds-button ds-icon-button" data-emphasis="secondary" data-size="sm" type="button" aria-label="Copiar"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg></span></button>
+            <button class="ds-button ds-icon-button" data-emphasis="quiet" type="button" aria-label="Copiando" aria-busy="true" aria-disabled="true"><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg></span></button>
+            <button class="ds-button ds-icon-button" data-emphasis="secondary" type="button" aria-label="Borrar" disabled><span class="ds-button__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></svg></span></button>
+          </p>
+          <h3>Ancho completo (block)</h3>
+          <button class="ds-button" data-emphasis="primary" data-block type="button">Publicar</button>
+        </div>
       </section>
 
       <section class="ds-block" aria-labelledby="fase4">
@@ -75,7 +113,7 @@
           <div class="ds-banner" data-tone="warning"><p class="ds-banner__message">No se pudo cambiar la vista previa.</p></div>
           <div class="ds-banner" data-tone="error">
             <p class="ds-banner__message">No se guardaron los cambios. Tu borrador sigue aquí.</p>
-            <div class="ds-banner__action"><button class="ds-button" data-emphasis="quiet" type="button">Reintentar</button></div>
+            <div class="ds-banner__action"><button class="ds-button" data-emphasis="secondary" type="button">Reintentar</button></div>
           </div>
           <div class="ds-field">
             <div class="ds-field__label-row">
@@ -85,7 +123,7 @@
             <select class="ds-input ds-select" id="dia-html"><option>Viernes</option></select>
           </div>
           <div class="ds-tooltip" id="tip-html" role="tooltip" style="position: static; display: inline-block">Se usa la zona horaria del espacio.</div>
-          <p><button class="ds-button" data-emphasis="quiet" type="button" onclick="document.getElementById('modal-html').showModal()">Abrir modal (nativo)</button></p>
+          <p><button class="ds-button" data-emphasis="secondary" type="button" onclick="document.getElementById('modal-html').showModal()">Abrir modal (nativo)</button></p>
         </div>
       </section>
     </main>
@@ -93,8 +131,8 @@
       <h2 class="ds-modal__title" id="modal-html-t">¿Descartar los cambios?</h2>
       <div class="ds-modal__body" id="modal-html-b"><p>Se recuperará la última versión guardada.</p></div>
       <form method="dialog" class="ds-modal__actions">
-        <button class="ds-button" data-emphasis="quiet" value="cancel" autofocus>Seguir editando</button>
-        <button class="ds-button" data-emphasis="primary" value="confirm">Descartar</button>
+        <button class="ds-button" data-emphasis="secondary" value="cancel" autofocus>Seguir editando</button>
+        <button class="ds-button" data-emphasis="critical" value="confirm">Descartar</button>
       </form>
     </dialog>
     <div class="ds-snackbar" data-open style="position: static; margin-top: 1rem">

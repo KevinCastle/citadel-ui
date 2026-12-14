@@ -11,3 +11,6 @@ export type RadioGroupContext = {
   value: () => string | null;
   select: (value: string) => void;
 };
+
+export type ButtonEmphasis = 'primary' | 'secondary' | 'quiet' | 'critical';
+export type ButtonSize = 'sm' | 'md';

@@ -39,3 +39,6 @@ body { margin: 0; }
 .theme__scoped .ds-block { background: var(--ds-color-canvas); color: var(--ds-color-ink); }
 .theme__css { margin: 0; max-height: 16rem; overflow: auto; padding: var(--ds-space-3); background: var(--ds-color-canvas); border-radius: var(--ds-radius-control); font-size: 0.8125rem; }
 .theme__css:focus-visible { outline: var(--ds-focus-width) solid var(--ds-color-focus); outline-offset: var(--ds-focus-offset); }
+.demo__buttons h3 { margin: var(--ds-space-4) 0 var(--ds-space-2); font-size: var(--ds-font-size-label); color: var(--ds-color-muted); }
+.demo__buttons h3:first-child { margin-top: 0; }
+.demo__buttons p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin: 0; }

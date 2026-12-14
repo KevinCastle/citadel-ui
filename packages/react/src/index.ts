@@ -1,4 +1,4 @@
-export { Button, type ButtonProps } from './Button';
+export { Button, IconButton, type ButtonProps, type IconButtonProps, type ButtonEmphasis, type ButtonSize } from './Button';
 export { InputText, type InputTextProps } from './InputText';
 export { InputTextArea, type InputTextAreaProps } from './InputTextArea';
 export { InputSelect, type InputSelectProps, type SelectOption } from './InputSelect';

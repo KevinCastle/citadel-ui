@@ -1,4 +1,5 @@
 export { default as Button } from './Button.vue';
+export { default as IconButton } from './IconButton.vue';
 export { default as InputText } from './InputText.vue';
 export { default as InputTextArea } from './InputTextArea.vue';
 export { default as InputSelect } from './InputSelect.vue';
@@ -15,4 +16,4 @@ export { useSnackbar, type SnackbarApi } from './snackbar';
 export { default as Modal } from './Modal.vue';
 export type { ModalCloseReason } from './Modal.vue';
 export { default as Tooltip } from './Tooltip.vue';
-export type { SelectOption } from './types';
+export type { SelectOption, ButtonEmphasis, ButtonSize } from './types';

@@ -1,0 +1,38 @@
+/*
+ * Badge: estado breve, informativo, sin interacción.
+ * <span class="ds-badge" data-tone="neutral|positive|attention">Sin guardar</span>
+ */
+@layer ds.components {
+  .ds-badge {
+    --_fg: var(--ds-color-ink);
+    --_bg: var(--ds-color-canvas);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-1);
+    padding: 0.125em 0.625em;
+    border: var(--ds-size-border) solid color-mix(in srgb, var(--_fg) 45%, transparent);
+    border-radius: 999px;
+    background: var(--_bg);
+    color: var(--_fg);
+    font-size: var(--ds-font-size-label);
+    font-weight: var(--ds-font-weight-medium);
+    line-height: 1.4;
+    vertical-align: middle;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ds-badge[data-tone='positive'] {
+    --_fg: var(--ds-color-success);
+    --_bg: color-mix(in srgb, var(--ds-color-success) 10%, var(--ds-color-surface));
+  }
+  .ds-badge[data-tone='attention'] {
+    --_fg: var(--ds-color-attention);
+    --_bg: color-mix(in srgb, var(--ds-color-attention) 10%, var(--ds-color-surface));
+  }
+
+  @media (forced-colors: active) {
+    .ds-badge { border-color: CanvasText; }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "primary": {
+    "50": {
+      "$value": "#ecfbf7"
+    },
+    "100": {
+      "$value": "#daf1eb"
+    },
+    "200": {
+      "$value": "#bce0d7"
+    },
+    "300": {
+      "$value": "#97c9bd"
+    },
+    "400": {
+      "$value": "#6dab9d"
+    },
+    "500": {
+      "$value": "#488d7e"
+    },
+    "600": {
+      "$value": "#2e7467"
+    },
+    "700": {
+      "$value": "#175c50"
+    },
+    "800": {
+      "$value": "#08493e"
+    },
+    "900": {
+      "$value": "#01362d"
+    },
+    "950": {
+      "$value": "#01261f"
+    },
+    "$type": "color",
+    "$description": "Marca principal. Por defecto anclada en #175C50 (700)."
+  },
+  "secondary": {
+    "50": {
+      "$value": "#f7f5ff"
+    },
+    "100": {
+      "$value": "#ebe7ff"
+    },
+    "200": {
+      "$value": "#d7cfff"
+    },
+    "300": {
+      "$value": "#bdaffd"
+    },
+    "400": {
+      "$value": "#9e8be8"
+    },
+    "500": {
+      "$value": "#8069cb"
+    },
+    "600": {
+      "$value": "#6950b0"
+    },
+    "700": {
+      "$value": "#523a91"
+    },
+    "800": {
+      "$value": "#412b77"
+    },
+    "900": {
+      "$value": "#301d5c"
+    },
+    "950": {
+      "$value": "#221444"
+    },
+    "$type": "color",
+    "$description": "Marca secundaria. Hoy solo alimenta el foco. Por defecto anclada en #523A91 (700)."
+  },
+  "neutral": {
+    "50": {
+      "$value": "#f6f5ef"
+    },
+    "100": {
+      "$value": "#ebebe2"
+    },
+    "200": {
+      "$value": "#d8d9cd"
+    },
+    "300": {
+      "$value": "#bec3b5"
+    },
+    "400": {
+      "$value": "#9ea799"
+    },
+    "500": {
+      "$value": "#7f8c81"
+    },
+    "600": {
+      "$value": "#69766e"
+    },
+    "700": {
+      "$value": "#46544e"
+    },
+    "800": {
+      "$value": "#343e3b"
+    },
+    "900": {
+      "$value": "#232a28"
+    },
+    "950": {
+      "$value": "#1b211f"
+    },
+    "$type": "color",
+    "$description": "Neutros: fondo, texto, ayudas y bordes. Anclas de foundations.md en 50, 600, 700 y 900."
+  }
+}

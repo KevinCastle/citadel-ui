@@ -1,0 +1,30 @@
+{
+  "name": "@mi-ds/theme",
+  "version": "0.1.0",
+  "description": "Genera temas (white label) para mi-ds: escalas OKLCH desde un color de marca y roles con contraste verificado.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "mi-ds-theme": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "gen:defaults": "tsup && node scripts/default-scales.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^9.0.0"
+  }
+}

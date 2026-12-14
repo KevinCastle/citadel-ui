@@ -1,0 +1,109 @@
+/*
+ * CheckBox y RadioButton: controles nativos con apariencia propia.
+ * La etiqueta envuelve el control para que toda la fila sea pulsable (mín. 44 px).
+ *
+ * <label class="ds-choice">
+ *   <input class="ds-checkbox" type="checkbox"> <span class="ds-choice__label">Incluir tareas</span>
+ * </label>
+ * La marca del checkbox la dibuja la etiqueta (.ds-choice::before) para usar el color on-accent
+ * del tema y del modo; por eso el checkbox debe ir dentro de .ds-choice y ser su primer hijo.
+ *
+ * <fieldset class="ds-fieldset">
+ *   <legend class="ds-fieldset__legend">Extensión</legend>
+ *   <div class="ds-fieldset__options">
+ *     <label class="ds-choice"><input class="ds-radio" type="radio" name="len" value="brief"> <span class="ds-choice__label">Breve</span></label>
+ *   </div>
+ * </fieldset>
+ */
+@layer ds.components {
+  .ds-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-3);
+    min-height: var(--ds-size-control);
+    cursor: pointer;
+    color: var(--ds-color-ink);
+  }
+  .ds-choice:has(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .ds-choice__label {
+    overflow-wrap: anywhere;
+  }
+
+  .ds-checkbox,
+  .ds-radio {
+    appearance: none;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    border: var(--ds-size-border-strong) solid var(--ds-color-line);
+    background: var(--ds-color-surface);
+    cursor: inherit;
+    transition: background-color var(--ds-duration-fast), border-color var(--ds-duration-fast);
+  }
+
+  .ds-checkbox { border-radius: 4px; }
+  .ds-radio { border-radius: 50%; }
+
+  /* Marcada: relleno + marca blanca. La marca distingue el estado en escala de grises. */
+  .ds-checkbox:checked,
+  .ds-checkbox:indeterminate {
+    border-color: var(--ds-color-accent);
+    background-color: var(--ds-color-accent);
+  }
+  /* Marca sobre el checkbox: Phosphor check / minus en on-accent (blanco en claro, oscuro en oscuro) */
+  .ds-choice:has(> .ds-checkbox:checked, > .ds-checkbox:indeterminate)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: var(--ds-color-on-accent);
+    mask: phosphor('check', 'bold') center / 80% no-repeat;
+    pointer-events: none;
+  }
+  .ds-choice:has(> .ds-checkbox:indeterminate)::before {
+    mask-image: phosphor('minus', 'bold');
+  }
+
+  .ds-radio:checked {
+    border-color: var(--ds-color-accent);
+    background-color: var(--ds-color-accent);
+    box-shadow: inset 0 0 0 3px var(--ds-color-surface);
+  }
+
+  .ds-checkbox:focus-visible,
+  .ds-radio:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+
+  .ds-fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .ds-fieldset__legend {
+    padding: 0;
+    margin-bottom: var(--ds-space-1);
+    font-size: var(--ds-font-size-label);
+    font-weight: var(--ds-font-weight-semibold);
+    color: var(--ds-color-ink);
+  }
+  .ds-fieldset__options {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (forced-colors: active) {
+    .ds-checkbox, .ds-radio { appearance: auto; }
+    .ds-choice::before { display: none; }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "mi-ds-monorepo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm --filter \"./packages/*\" run build",
+    "test": "pnpm --filter \"./packages/*\" run test",
+    "typecheck": "pnpm --filter \"./packages/*\" run typecheck",
+    "dev": "pnpm build && pnpm --filter demo dev"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/user-event": "^14.6.15",
+    "jsdom": "^31.3.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

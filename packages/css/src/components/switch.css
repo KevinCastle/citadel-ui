@@ -1,0 +1,68 @@
+/*
+ * Switch: checkbox nativo con role="switch". Funciona sin JS.
+ * El pulgar se dibuja con un degradado (sin pseudo-elementos en el input).
+ * La posición expresa el estado además del color.
+ *
+ * <label class="ds-switch">
+ *   <span class="ds-switch__label">Vista previa en vivo</span>
+ *   <input class="ds-switch__control" type="checkbox" role="switch">
+ * </label>
+ * Pendiente de confirmar: aria-busy="true" en el input.
+ */
+@layer ds.components {
+  .ds-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-4);
+    min-height: var(--ds-size-control);
+    cursor: pointer;
+    color: var(--ds-color-ink);
+  }
+  .ds-switch:has(:disabled) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .ds-switch:has([aria-busy='true']) {
+    cursor: progress;
+  }
+
+  .ds-switch__control {
+    --_track: var(--ds-color-surface);
+    --_thumb: var(--ds-color-muted);
+
+    appearance: none;
+    flex: none;
+    width: 2.75rem;
+    height: 1.5rem;
+    margin: 0;
+    border: var(--ds-size-border-strong) solid var(--ds-color-line);
+    border-radius: 999px;
+    background:
+      radial-gradient(circle closest-side, var(--_thumb) 85%, transparent 90%) no-repeat
+        left 2px center / calc(1.5rem - 8px) calc(1.5rem - 8px),
+      var(--_track);
+    cursor: inherit;
+    transition: background-position var(--ds-duration-fast), background-color var(--ds-duration-fast);
+  }
+
+  .ds-switch__control:checked {
+    --_track: var(--ds-color-accent);
+    --_thumb: var(--ds-color-on-accent);
+    border-color: var(--ds-color-accent);
+    background-position: right 2px center, 0 0;
+  }
+
+  .ds-switch__control[aria-busy='true'] {
+    opacity: 0.7;
+  }
+
+  .ds-switch__control:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+
+  @media (forced-colors: active) {
+    .ds-switch__control { appearance: auto; }
+  }
+}

@@ -1,0 +1,81 @@
+/*
+ * Snackbar: confirmación breve. La región `role="status"` existe siempre (vacía si no hay aviso),
+ * para que cada mensaje nuevo se anuncie una sola vez. No toma el foco.
+ * <div class="ds-snackbar" data-open>
+ *   <p class="ds-snackbar__message" role="status">Preferencias guardadas</p>
+ *   <button class="ds-snackbar__close" aria-label="Cerrar aviso"><span class="ds-snackbar__close-icon" aria-hidden="true"></span></button>
+ * </div>
+ */
+@layer ds.components {
+  .ds-snackbar {
+    position: fixed;
+    inset-inline: var(--ds-space-4);
+    bottom: var(--ds-space-4);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-3);
+    width: fit-content;
+    max-width: min(32rem, calc(100vw - 2 * var(--ds-space-4)));
+    margin-inline: auto;
+    padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
+    min-height: var(--ds-size-control);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-color-ink);
+    color: var(--ds-color-surface);
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
+    /* cerrado: sigue en el árbol de accesibilidad (vacío), pero invisible e inerte al puntero */
+    opacity: 0;
+    translate: 0 0.5rem;
+    pointer-events: none;
+    transition: opacity var(--ds-duration-fast), translate var(--ds-duration-fast);
+  }
+  .ds-snackbar[data-open] {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+  .ds-snackbar:not([data-open]) {
+    padding: 0;
+    min-height: 0;
+  }
+
+  .ds-snackbar__message {
+    margin: 0;
+    padding-block: var(--ds-space-1);
+    overflow-wrap: anywhere;
+  }
+
+  .ds-snackbar__close {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-inline-start: auto;
+    border: 0;
+    border-radius: var(--ds-radius-control);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .ds-snackbar__close-icon {
+    width: 1.125rem;
+    height: 1.125rem;
+    background: currentColor;
+    mask: phosphor('x', 'bold') center / contain no-repeat;
+  }
+  .ds-snackbar__close:hover {
+    background: color-mix(in srgb, var(--ds-color-surface) 15%, transparent);
+  }
+  /* Sobre fondo oscuro, el anillo es claro (focus sobre ink no alcanza 3:1) */
+  .ds-snackbar__close:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-surface);
+    outline-offset: 1px;
+  }
+
+  @media (forced-colors: active) {
+    .ds-snackbar { border: 1px solid CanvasText; }
+    .ds-snackbar__close-icon { background: ButtonText; }
+  }
+}

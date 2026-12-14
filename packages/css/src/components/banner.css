@@ -1,0 +1,61 @@
+/*
+ * Banner: información persistente que afecta a una sección o al siguiente paso.
+ * <div class="ds-banner" data-tone="info|warning|error">
+ *   <p class="ds-banner__message" role="status|alert (según announce)">No se guardaron los cambios</p>
+ *   <div class="ds-banner__action"><button class="ds-button">Reintentar</button></div>
+ * </div>
+ * El icono (Phosphor, relleno) distingue el tono sin depender del color.
+ */
+@layer ds.components {
+  .ds-banner {
+    --_tone: var(--ds-color-accent);
+    --_icon: phosphor('info', 'fill');
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--ds-space-3) var(--ds-space-4);
+    padding: var(--ds-space-3) var(--ds-space-4);
+    border: var(--ds-size-border) solid color-mix(in srgb, var(--_tone) 40%, transparent);
+    border-inline-start: 4px solid var(--_tone);
+    border-radius: var(--ds-radius-control);
+    background: color-mix(in srgb, var(--_tone) 7%, var(--ds-color-surface));
+    color: var(--ds-color-ink);
+  }
+  .ds-banner[data-tone='warning'] {
+    --_tone: var(--ds-color-attention);
+    --_icon: phosphor('warning', 'fill');
+  }
+  .ds-banner[data-tone='error'] {
+    --_tone: var(--ds-color-danger);
+    --_icon: phosphor('warning-circle', 'fill');
+  }
+
+  .ds-banner__message {
+    flex: 1 1 14rem;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-space-2);
+    margin: 0;
+    font-weight: var(--ds-font-weight-medium);
+    overflow-wrap: anywhere;
+  }
+  .ds-banner__message::before {
+    content: '';
+    flex: none;
+    width: 1.125em;
+    height: 1.125em;
+    margin-top: 0.2em;
+    background: var(--_tone);
+    mask: var(--_icon) center / contain no-repeat;
+  }
+
+  .ds-banner__action {
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .ds-banner { border-color: CanvasText; }
+    .ds-banner__message::before { background: CanvasText; }
+  }
+}

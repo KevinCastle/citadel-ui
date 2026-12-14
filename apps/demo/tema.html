@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mi-ds · Temas</title>
+    <link rel="stylesheet" href="/src/css-entry.css" />
+    <style id="theme-global"></style>
+    <style id="theme-scoped"></style>
+    <script>try{var s=localStorage.getItem('mi-ds-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
+    <script type="module" src="/src/scheme.ts"></script>
+  </head>
+  <body class="ds-root">
+    <main class="demo">
+      <h1>Temas (white label)</h1>
+      <nav aria-label="Variantes"><a href="./index.html">Inicio</a><a href="./html.html">HTML + CSS</a><a href="./react.html">React</a><a href="./vue.html">Vue</a><a href="./tema.html" aria-current="page">Temas</a></nav>
+
+      <section class="ds-block" aria-labelledby="t-config">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="t-config">Tema global</h2></header>
+        <div class="ds-block__body">
+          <p class="theme__intro">Cambia los colores de marca. Las escalas se generan en OKLCH y cada rol elige el paso que cumple el contraste. Vacía un campo para volver al valor por defecto. En las escalas, ☾ marca los pasos que usa el modo oscuro.</p>
+          <div class="theme__pickers">
+            <div class="ds-field">
+              <label class="ds-field__label" for="primary">Primario</label>
+              <div class="theme__picker"><input type="color" id="primary-swatch" value="#175c50" aria-label="Selector de color primario" /><input class="ds-input" id="primary" value="" placeholder="#175C50 (por defecto)" aria-describedby="primary-hint" /></div>
+              <p class="ds-field__hint" id="primary-hint">Acción principal y selección.</p>
+            </div>
+            <div class="ds-field">
+              <label class="ds-field__label" for="secondary">Secundario</label>
+              <div class="theme__picker"><input type="color" id="secondary-swatch" value="#523a91" aria-label="Selector de color secundario" /><input class="ds-input" id="secondary" value="" placeholder="#523A91 (por defecto)" aria-describedby="secondary-hint" /></div>
+              <p class="ds-field__hint" id="secondary-hint">Hoy alimenta el anillo de foco.</p>
+            </div>
+            <div class="ds-field">
+              <label class="ds-field__label" for="neutral">Neutro (opcional)</label>
+              <div class="theme__picker"><input type="color" id="neutral-swatch" value="#69766e" aria-label="Selector de color neutro" /><input class="ds-input" id="neutral" value="" placeholder="Por defecto: neutros de foundations" aria-describedby="neutral-hint" /></div>
+              <p class="ds-field__hint" id="neutral-hint">Un gris de la marca; se genera la escala completa.</p>
+            </div>
+          </div>
+          <div class="theme__presets" role="group" aria-label="Ejemplos">
+            <button class="ds-button" type="button" data-emphasis="quiet" data-preset="">Por defecto</button>
+            <button class="ds-button" type="button" data-emphasis="quiet" data-preset="#0057B8,#E4002B">Azul</button>
+            <button class="ds-button" type="button" data-emphasis="quiet" data-preset="#E4002B,#0057B8">Rojo</button>
+            <button class="ds-button" type="button" data-emphasis="quiet" data-preset="#FFD400,#6B21A8">Amarillo</button>
+          </div>
+          <p class="ds-field__error" id="theme-error" hidden></p>
+        </div>
+      </section>
+
+      <section class="ds-block" aria-labelledby="t-scales">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="t-scales">Escalas</h2></header>
+        <div class="ds-block__body" id="scales"></div>
+      </section>
+
+      <section class="ds-block" aria-labelledby="t-report">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="t-report">Contraste <span class="ds-badge" id="report-badge"></span></h2></header>
+        <div class="ds-block__body">
+          <table class="theme__table">
+            <thead><tr><th scope="col">Modo</th><th scope="col">Par</th><th scope="col">Contraste</th><th scope="col">Mínimo</th><th scope="col">Resultado</th></tr></thead>
+            <tbody id="report"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="ds-block" aria-labelledby="t-preview">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="t-preview">Vista previa</h2></header>
+        <div class="ds-block__body">
+          <div class="ds-field">
+            <label class="ds-field__label" for="p-name">Nombre del espacio<span class="ds-field__required" aria-hidden="true">*</span></label>
+            <input class="ds-input" id="p-name" value="Taller de dibujo" />
+          </div>
+          <div class="ds-field">
+            <label class="ds-field__label" for="p-day">Día de entrega</label>
+            <select class="ds-input ds-select" id="p-day"><option>Viernes</option><option>Lunes</option></select>
+          </div>
+          <fieldset class="ds-fieldset">
+            <legend class="ds-fieldset__legend">Extensión del resumen</legend>
+            <div class="ds-fieldset__options">
+              <label class="ds-choice"><input class="ds-radio" type="radio" name="p-len" checked /> <span class="ds-choice__label">Breve</span></label>
+              <label class="ds-choice"><input class="ds-radio" type="radio" name="p-len" /> <span class="ds-choice__label">Detallada</span></label>
+            </div>
+          </fieldset>
+          <label class="ds-choice"><input class="ds-checkbox" type="checkbox" checked /> <span class="ds-choice__label">Incluir tareas terminadas</span></label>
+          <label class="ds-switch"><span class="ds-switch__label">Vista previa en vivo</span><input class="ds-switch__control" type="checkbox" role="switch" checked /></label>
+          <p><span class="ds-badge" data-tone="positive">Guardado</span> <span class="ds-badge" data-tone="attention">Sin guardar</span></p>
+        </div>
+        <footer class="ds-block__footer">
+          <button class="ds-button" data-emphasis="primary" type="button">Guardar preferencias</button>
+          <button class="ds-button" data-emphasis="quiet" type="button">Descartar cambios</button>
+        </footer>
+      </section>
+
+      <section class="ds-block" aria-labelledby="t-scoped">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="t-scoped">Temas por sección</h2></header>
+        <div class="ds-block__body">
+          <p class="theme__intro">Cada tarjeta lleva <code>data-ds-theme</code> con su propio tema. Útil para un sitio con varias marcas o para previsualizar la de un cliente. Las dos últimas fuerzan el modo con <code>data-ds-scheme</code>, sin importar el de la página.</p>
+          <div class="theme__scoped">
+            <div class="ds-block" data-ds-theme="acme">
+              <h3 class="ds-block__title">Acme</h3>
+              <label class="ds-choice"><input class="ds-checkbox" type="checkbox" checked /> <span class="ds-choice__label">Opción marcada</span></label>
+              <button class="ds-button" data-emphasis="primary" type="button">Acción de Acme</button>
+            </div>
+            <div class="ds-block" data-ds-theme="globex">
+              <h3 class="ds-block__title">Globex</h3>
+              <label class="ds-choice"><input class="ds-checkbox" type="checkbox" checked /> <span class="ds-choice__label">Opción marcada</span></label>
+              <button class="ds-button" data-emphasis="primary" type="button">Acción de Globex</button>
+            </div>
+            <div class="ds-block" data-ds-theme="globex" data-ds-scheme="dark">
+              <h3 class="ds-block__title">Globex · siempre oscuro</h3>
+              <label class="ds-choice"><input class="ds-checkbox" type="checkbox" checked /> <span class="ds-choice__label">Opción marcada</span></label>
+              <button class="ds-button" data-emphasis="primary" type="button">Acción de Globex</button>
+            </div>
+            <div class="ds-block" data-ds-scheme="light">
+              <h3 class="ds-block__title">Tema global · siempre claro</h3>
+              <label class="ds-choice"><input class="ds-checkbox" type="checkbox" checked /> <span class="ds-choice__label">Opción marcada</span></label>
+              <button class="ds-button" data-emphasis="primary" type="button">Acción principal</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ds-block" aria-labelledby="t-css">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="t-css">CSS generado</h2></header>
+        <div class="ds-block__body"><pre class="theme__css" id="css" tabindex="0"></pre></div>
+      </section>
+    </main>
+    <script type="module" src="/src/theme-main.ts"></script>
+  </body>
+</html>

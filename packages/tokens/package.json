@@ -1,0 +1,31 @@
+{
+  "name": "@mi-ds/tokens",
+  "version": "0.1.0",
+  "description": "Design tokens (formato DTCG) compilados a variables CSS, JS y JSON.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens-dark.json": "./dist/tokens-dark.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "style-dictionary": "^5.8.0",
+    "@mi-ds/theme": "workspace:^"
+  }
+}

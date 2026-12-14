@@ -1,0 +1,6 @@
+{
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": "150ms", "$description": "Máximo para apariciones; 0 con prefers-reduced-motion" }
+  }
+}

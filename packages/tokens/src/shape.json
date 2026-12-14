@@ -1,0 +1,19 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": "6px" },
+    "surface": { "$value": "12px" }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": { "$value": "2.75rem", "$description": "Alto mínimo de controles (44 px a 16 px de base)" },
+    "border":  { "$value": "1px" },
+    "border-strong": { "$value": "2px", "$description": "Borde en estado de error, para no depender del color" },
+    "content-max": { "$value": "42rem" }
+  },
+  "focus": {
+    "$type": "dimension",
+    "width":  { "$value": "2px" },
+    "offset": { "$value": "2px" }
+  }
+}

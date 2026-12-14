@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mi-ds · HTML + CSS</title>
+    <link rel="stylesheet" href="/src/css-entry.css" />
+    <script>try{var s=localStorage.getItem('mi-ds-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
+    <script type="module" src="/src/scheme.ts"></script>
+  </head>
+  <body class="ds-root">
+    <main class="demo">
+      <h1>Preferencias del resumen · HTML + CSS</h1>
+      <nav aria-label="Variantes"><a href="./index.html">Inicio</a><a href="./html.html" aria-current="page">HTML + CSS</a><a href="./react.html">React</a><a href="./vue.html">Vue</a><a href="./tema.html">Temas</a></nav>
+      <section class="ds-block" aria-labelledby="b1">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="b1">Contenido del resumen</h2></header>
+        <div class="ds-block__body">
+          <div class="ds-field">
+            <label class="ds-field__label" for="name">Nombre del espacio<span class="ds-field__required" aria-hidden="true">*</span></label>
+            <input class="ds-input" id="name" required value="Taller de dibujo" aria-describedby="name-hint" />
+            <p class="ds-field__hint" id="name-hint">Aparece como título del resumen de cada viernes.</p>
+          </div>
+          <div class="ds-field">
+            <label class="ds-field__label" for="name2">Nombre del espacio (con error)<span class="ds-field__required" aria-hidden="true">*</span></label>
+            <input class="ds-input" id="name2" required aria-invalid="true" aria-describedby="name2-error" />
+            <p class="ds-field__error" id="name2-error">Escribe un nombre para tu espacio</p>
+          </div>
+          <div class="ds-field">
+            <label class="ds-field__label" for="ro">Identificador (solo lectura) con una etiqueta muy larga para comprobar que se ajusta a 320 px sin cortar nada</label>
+            <input class="ds-input" id="ro" readonly value="taller-de-dibujo-2026" />
+          </div>
+          <div class="ds-field">
+            <label class="ds-field__label" for="note">Nota para el resumen</label>
+            <textarea class="ds-input ds-textarea" id="note" rows="3" aria-describedby="note-hint"></textarea>
+            <p class="ds-field__hint" id="note-hint">Puedes escribir una idea por línea.</p>
+          </div>
+          <div class="ds-field">
+            <label class="ds-field__label" for="day">Día de entrega</label>
+            <select class="ds-input ds-select" id="day">
+              <option value="">Selecciona una opción</option>
+              <option value="mon">Lunes</option>
+              <option value="fri" selected>Viernes</option>
+            </select>
+          </div>
+          <fieldset class="ds-fieldset">
+            <legend class="ds-fieldset__legend">Extensión del resumen</legend>
+            <div class="ds-fieldset__options">
+              <label class="ds-choice"><input class="ds-radio" type="radio" name="len" value="brief" checked /> <span class="ds-choice__label">Breve</span></label>
+              <label class="ds-choice"><input class="ds-radio" type="radio" name="len" value="detailed" /> <span class="ds-choice__label">Detallada</span></label>
+            </div>
+          </fieldset>
+          <label class="ds-choice"><input class="ds-checkbox" type="checkbox" checked /> <span class="ds-choice__label">Incluir tareas terminadas</span></label>
+          <label class="ds-choice"><input class="ds-checkbox" type="checkbox" id="mixed" /> <span class="ds-choice__label">Estado mixto (indeterminate)</span></label>
+          <label class="ds-choice"><input class="ds-checkbox" type="checkbox" disabled /> <span class="ds-choice__label">Deshabilitada</span></label>
+          <label class="ds-switch"><span class="ds-switch__label">Vista previa en vivo</span><input class="ds-switch__control" type="checkbox" role="switch" /></label>
+          <p>
+            <span class="ds-badge" data-tone="neutral">Neutral</span>
+            <span class="ds-badge" data-tone="positive">Guardado</span>
+            <span class="ds-badge" data-tone="attention">Sin guardar</span>
+          </p>
+        </div>
+        <footer class="ds-block__footer">
+          <button class="ds-button" data-emphasis="primary" type="button">Guardar preferencias</button>
+          <button class="ds-button" data-emphasis="primary" type="button" aria-busy="true" aria-disabled="true">Guardando (ocupado)</button>
+          <button class="ds-button" data-emphasis="quiet" type="button">Descartar cambios</button>
+          <button class="ds-button" data-emphasis="quiet" type="button" disabled>Deshabilitado</button>
+        </footer>
+      </section>
+
+      <section class="ds-block" aria-labelledby="fase4">
+        <header class="ds-block__header"><h2 class="ds-block__title" id="fase4">Fase 4 · solo estilos</h2></header>
+        <div class="ds-block__body">
+          <p>El comportamiento (anuncios, cola, foco, posicionamiento) lo ponen los paquetes de React y Vue.</p>
+          <div class="ds-banner" data-tone="info"><p class="ds-banner__message">El resumen se envía cada viernes.</p></div>
+          <div class="ds-banner" data-tone="warning"><p class="ds-banner__message">No se pudo cambiar la vista previa.</p></div>
+          <div class="ds-banner" data-tone="error">
+            <p class="ds-banner__message">No se guardaron los cambios. Tu borrador sigue aquí.</p>
+            <div class="ds-banner__action"><button class="ds-button" data-emphasis="quiet" type="button">Reintentar</button></div>
+          </div>
+          <div class="ds-field">
+            <div class="ds-field__label-row">
+              <label class="ds-field__label" for="dia-html">Día de entrega</label>
+              <button type="button" class="ds-help-button" aria-label="Ayuda sobre el día de entrega" aria-describedby="tip-html">?</button>
+            </div>
+            <select class="ds-input ds-select" id="dia-html"><option>Viernes</option></select>
+          </div>
+          <div class="ds-tooltip" id="tip-html" role="tooltip" style="position: static; display: inline-block">Se usa la zona horaria del espacio.</div>
+          <p><button class="ds-button" data-emphasis="quiet" type="button" onclick="document.getElementById('modal-html').showModal()">Abrir modal (nativo)</button></p>
+        </div>
+      </section>
+    </main>
+    <dialog class="ds-modal" id="modal-html" aria-labelledby="modal-html-t" aria-describedby="modal-html-b">
+      <h2 class="ds-modal__title" id="modal-html-t">¿Descartar los cambios?</h2>
+      <div class="ds-modal__body" id="modal-html-b"><p>Se recuperará la última versión guardada.</p></div>
+      <form method="dialog" class="ds-modal__actions">
+        <button class="ds-button" data-emphasis="quiet" value="cancel" autofocus>Seguir editando</button>
+        <button class="ds-button" data-emphasis="primary" value="confirm">Descartar</button>
+      </form>
+    </dialog>
+    <div class="ds-snackbar" data-open style="position: static; margin-top: 1rem">
+      <p class="ds-snackbar__message" role="status">Preferencias guardadas</p>
+      <button class="ds-snackbar__close" type="button" aria-label="Cerrar aviso"><span class="ds-snackbar__close-icon" aria-hidden="true"></span></button>
+    </div>
+    <script>document.getElementById('mixed').indeterminate = true;</script>
+  </body>
+</html>

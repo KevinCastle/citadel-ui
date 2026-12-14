@@ -1,0 +1,18 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Roles semánticos. Los componentes solo usan estos; nunca un paso de escala directo.",
+    "canvas":       { "$value": "{neutral.50}",  "$description": "Fondo general, tono papel" },
+    "surface":      { "$value": "#FFFFFF",       "$description": "Campos, bloques y diálogos" },
+    "ink":          { "$value": "{neutral.900}", "$description": "Texto principal" },
+    "muted":        { "$value": "{neutral.700}", "$description": "Ayuda y etiquetas secundarias" },
+    "line":         { "$value": "{neutral.600}", "$description": "Borde funcional de campos (≥ 3:1 sobre surface)" },
+    "accent":       { "$value": "{primary.700}", "$description": "Acción principal y selección" },
+    "accent-hover": { "$value": "{primary.800}", "$description": "Hover de la acción principal" },
+    "on-accent":    { "$value": "#FFFFFF",       "$description": "Texto sobre accent" },
+    "focus":        { "$value": "{secondary.700}", "$description": "Anillo de foco; siempre con separación, nunca sobre accent" },
+    "danger":       { "$value": "#932F33", "$description": "Texto de error sobre surface. Fijo: no depende de la marca" },
+    "success":      { "$value": "#265F36", "$description": "Confirmación sobre surface. Fijo: no depende de la marca" },
+    "attention":    { "$value": "#7A4A00", "$description": "Atención (p. ej. «Sin guardar»). Fijo: no depende de la marca" }
+  }
+}

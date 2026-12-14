@@ -1,0 +1,49 @@
+/* Base mínima: no resetea la página del consumidor, solo lo que los componentes necesitan. */
+@layer ds.base {
+  /*
+   * Modo claro/oscuro: por defecto sigue al sistema. data-ds-scheme="light|dark" lo fuerza en
+   * cualquier contenedor (también en <html>). color-scheme adapta los controles nativos
+   * (menú del select, barras de desplazamiento, autocompletado).
+   */
+  :root { color-scheme: light dark; }
+  [data-ds-scheme='light'] { color-scheme: light; }
+  [data-ds-scheme='dark'] { color-scheme: dark; }
+
+  .ds-root {
+    font-family: var(--ds-font-family-base);
+    font-size: var(--ds-font-size-body);
+    line-height: var(--ds-font-line-height-body);
+    color: var(--ds-color-ink);
+    background: var(--ds-color-canvas);
+  }
+
+  :where([class^='ds-'], [class*=' ds-']),
+  :where([class^='ds-'], [class*=' ds-'])::before,
+  :where([class^='ds-'], [class*=' ds-'])::after {
+    box-sizing: border-box;
+  }
+
+  /* `hidden` siempre gana al display de los componentes (!important invierte el orden de capas). */
+  :where([class^='ds-'], [class*=' ds-'])[hidden] {
+    display: none !important;
+  }
+
+  /* Texto solo para lectores de pantalla */
+  .ds-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --ds-duration-fast: 0s;
+    }
+  }
+}

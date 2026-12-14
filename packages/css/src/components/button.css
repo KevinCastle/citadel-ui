@@ -1,0 +1,89 @@
+/*
+ * Button
+ * <button class="ds-button" data-emphasis="primary|quiet" type="button">Guardar</button>
+ * Ocupado: aria-busy="true" aria-disabled="true". Conserva texto y anchura.
+ */
+@layer ds.components {
+  .ds-button {
+    --_bg: var(--ds-color-surface);
+    --_fg: var(--ds-color-accent);
+    --_border: var(--ds-color-line);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ds-space-2);
+    min-height: var(--ds-size-control);
+    padding: var(--ds-space-2) var(--ds-space-4);
+    border: var(--ds-size-border) solid var(--_border);
+    border-radius: var(--ds-radius-control);
+    background: var(--_bg);
+    color: var(--_fg);
+    font: inherit;
+    font-weight: var(--ds-font-weight-semibold);
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: background-color var(--ds-duration-fast);
+  }
+
+  .ds-button[data-emphasis='primary'] {
+    --_bg: var(--ds-color-accent);
+    --_fg: var(--ds-color-on-accent);
+    --_border: var(--ds-color-accent);
+  }
+
+  .ds-button:hover:not(:disabled, [aria-disabled='true']) {
+    --_bg: var(--ds-color-canvas);
+  }
+  .ds-button[data-emphasis='primary']:hover:not(:disabled, [aria-disabled='true']) {
+    --_bg: var(--ds-color-accent-hover);
+  }
+
+  /* El anillo queda separado del relleno: nunca toca accent (1.13:1). */
+  .ds-button:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+
+  .ds-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  /* Ocupado: barra de progreso en el borde inferior. No cambia texto ni anchura. */
+  .ds-button[aria-busy='true'] {
+    cursor: progress;
+  }
+  .ds-button[aria-busy='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+    background-size: 50% 100%;
+    background-repeat: no-repeat;
+    animation: ds-button-busy 1.1s linear infinite;
+  }
+
+  @keyframes ds-button-busy {
+    from { background-position: -100% 0; }
+    to   { background-position: 200% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ds-button[aria-busy='true']::after {
+      animation: none;
+      background: currentColor;
+      opacity: 0.6;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ds-button { border-color: ButtonText; }
+    .ds-button:focus-visible { outline-color: Highlight; }
+  }
+}

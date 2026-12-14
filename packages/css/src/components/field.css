@@ -1,0 +1,131 @@
+/*
+ * Field: contrato compartido de etiqueta, ayuda y error.
+ * Lo usan InputText (.ds-input), InputTextArea (.ds-input.ds-textarea) e InputSelect (.ds-input.ds-select).
+ *
+ * <div class="ds-field">
+ *   <label class="ds-field__label" for="id">Nombre</label>
+ *   <input class="ds-input" id="id" aria-describedby="id-hint id-error" aria-invalid="true">
+ *   <p class="ds-field__hint" id="id-hint">…</p>
+ *   <p class="ds-field__error" id="id-error">…</p>
+ * </div>
+ */
+@layer ds.components {
+  .ds-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-2);
+    min-width: 0;
+  }
+
+  /* Fila de etiqueta: la etiqueta y, opcionalmente, una acción (p. ej. botón de ayuda) fuera del <label> */
+  .ds-field__label-row {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-2);
+  }
+
+  .ds-field__label {
+    font-size: var(--ds-font-size-label);
+    font-weight: var(--ds-font-weight-semibold);
+    color: var(--ds-color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .ds-field__required {
+    color: var(--ds-color-danger);
+    margin-inline-start: 0.15em;
+  }
+
+  .ds-field__hint,
+  .ds-field__error {
+    margin: 0;
+    font-size: var(--ds-font-size-label);
+    overflow-wrap: anywhere;
+  }
+  .ds-field__hint { color: var(--ds-color-muted); }
+
+  /* El error se reconoce sin color: icono + peso + borde más grueso en el campo. */
+  .ds-field__error {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--ds-space-2);
+    color: var(--ds-color-danger);
+    font-weight: var(--ds-font-weight-medium);
+  }
+  .ds-field__error::before {
+    content: '';
+    flex: none;
+    width: 1em;
+    height: 1em;
+    margin-top: 0.2em;
+    background: currentColor;
+    mask: phosphor('warning-circle', 'fill') center / contain no-repeat;
+  }
+
+  .ds-input {
+    width: 100%;
+    min-height: var(--ds-size-control);
+    padding: var(--ds-space-2) var(--ds-space-3);
+    border: var(--ds-size-border) solid var(--ds-color-line);
+    border-radius: var(--ds-radius-control);
+    background: var(--ds-color-surface);
+    color: var(--ds-color-ink);
+    font: inherit;
+  }
+
+  .ds-input::placeholder { color: var(--ds-color-muted); }
+
+  .ds-input:focus-visible {
+    outline: var(--ds-focus-width) solid var(--ds-color-focus);
+    outline-offset: var(--ds-focus-offset);
+  }
+
+  .ds-input[aria-invalid='true'] {
+    border-color: var(--ds-color-danger);
+    border-width: var(--ds-size-border-strong);
+    /* compensa el borde extra para que el campo no "salte" */
+    padding-inline: calc(var(--ds-space-3) - 1px);
+  }
+
+  /* InputTextArea: crece en vertical, no cambia el valor al redimensionar */
+  .ds-textarea {
+    min-height: calc(3lh + 2 * var(--ds-space-2));
+    resize: vertical;
+    line-height: var(--ds-font-line-height-body);
+  }
+
+  /* InputSelect: select nativo con flecha propia */
+  .ds-select {
+    appearance: none;
+    padding-inline-end: calc(var(--ds-space-3) * 2 + 1em);
+    /* Flecha con degradados: sigue el color del tema (muted) */
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--ds-color-muted) 50%),
+      linear-gradient(135deg, var(--ds-color-muted) 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-position:
+      right calc(var(--ds-space-3) + 5px) center,
+      right var(--ds-space-3) center;
+    background-size: 5px 5px;
+    cursor: pointer;
+  }
+  .ds-select[aria-invalid='true'] {
+    padding-inline-end: calc(var(--ds-space-3) * 2 + 1em - 1px);
+  }
+
+  .ds-input:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .ds-input:read-only:not(:disabled, select) {
+    background: var(--ds-color-canvas);
+    border-style: dashed;
+  }
+
+  @media (forced-colors: active) {
+    .ds-field__error::before { background: CanvasText; }
+    .ds-input:focus-visible { outline-color: Highlight; }
+    .ds-select { appearance: auto; background-image: none; padding-inline-end: var(--ds-space-3); }
+  }
+}

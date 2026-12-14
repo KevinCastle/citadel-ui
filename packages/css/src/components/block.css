@@ -1,0 +1,51 @@
+/*
+ * Block
+ * <section class="ds-block" aria-labelledby="t">
+ *   <header class="ds-block__header"><h2 class="ds-block__title" id="t">…</h2></header>
+ *   <div class="ds-block__body">…</div>
+ *   <footer class="ds-block__footer">…</footer>
+ * </section>
+ */
+@layer ds.components {
+  .ds-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-4);
+    padding: var(--ds-space-5);
+    background: var(--ds-color-surface);
+    border: var(--ds-size-border) solid color-mix(in srgb, var(--ds-color-line) 35%, transparent);
+    border-radius: var(--ds-radius-surface);
+    min-width: 0;
+  }
+
+  .ds-block__title {
+    margin: 0;
+    font-size: var(--ds-font-size-heading);
+    line-height: var(--ds-font-line-height-heading);
+    font-weight: var(--ds-font-weight-semibold);
+    color: var(--ds-color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .ds-block__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-space-4);
+  }
+
+  .ds-block__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--ds-space-3);
+    padding-top: var(--ds-space-2);
+  }
+
+  @media (max-width: 30rem) {
+    .ds-block { padding: var(--ds-space-4); }
+    .ds-block__footer > * { flex: 1 1 100%; }
+  }
+
+  @media (forced-colors: active) {
+    .ds-block { border-color: CanvasText; }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@mi-ds/css",
+  "version": "0.1.0",
+  "description": "Estilos de componentes. Funcionan con HTML plano, Astro, React o Vue.",
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.css",
+    "./base.css": "./dist/base.css",
+    "./components/*.css": "./dist/components/*.css"
+  },
+  "style": "./dist/index.css",
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs"
+  },
+  "dependencies": {
+    "@mi-ds/tokens": "workspace:^"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1"
+  }
+}

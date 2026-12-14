@@ -152,7 +152,7 @@ Componentes que usan el email studio y el panel admin de Atril (`atril-cms`) y q
 
 Ya cubiertos: InputSelect, Tooltip, Snackbar.
 
-**Migración desde `src/ui/` del email studio** (componentes `Ui*`, que a su vez reemplazaron a los de Yoko)
+**Migración desde `src/ui/` del email studio** (componentes `Ui*`)
 
 | Email studio | CitadelUI | Nota |
 |---|---|---|

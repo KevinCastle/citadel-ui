@@ -2,7 +2,7 @@
 
 ## Punto de partida
 
-El encargo personal aportó los 13 nombres de componentes y su agrupación. Se conservan como términos de catálogo. Para este kit se redactaron los contratos propuestos, los textos, la paleta inicial, el plan y el ejemplo del resumen semanal. La referencia general del encargo fue Yoko. El ZIP se preparó fuera de ese repositorio y contiene únicamente archivos Markdown.
+El encargo personal aportó los 13 nombres de componentes y su agrupación. Se conservan como términos de catálogo. Para este kit se redactaron los contratos propuestos, los textos, la paleta inicial, el plan y el ejemplo del resumen semanal. El ZIP se preparó fuera de ese repositorio y contiene únicamente archivos Markdown.
 
 ## Materiales al implementar
 

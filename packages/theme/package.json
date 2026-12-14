@@ -1,14 +1,14 @@
 {
-  "name": "@mi-ds/theme",
+  "name": "@kevincastle/citadel-theme",
   "version": "0.1.0",
-  "description": "Genera temas (white label) para mi-ds: escalas OKLCH desde un color de marca y roles con contraste verificado.",
+  "description": "Genera temas (white label) para CitadelUI: escalas OKLCH desde un color de marca y roles con contraste verificado.",
   "license": "MIT",
   "type": "module",
   "files": [
     "dist"
   ],
   "bin": {
-    "mi-ds-theme": "./dist/cli.js"
+    "citadel-theme": "./dist/cli.js"
   },
   "exports": {
     ".": {

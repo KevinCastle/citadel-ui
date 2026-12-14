@@ -1,7 +1,7 @@
 {
-  "name": "@mi-ds/core",
+  "name": "@kevincastle/citadel-core",
   "version": "0.1.0",
-  "description": "Comportamiento sin framework compartido por @mi-ds/react y @mi-ds/vue.",
+  "description": "Comportamiento sin framework compartido por @kevincastle/citadel-react y @kevincastle/citadel-vue.",
   "license": "MIT",
   "type": "module",
   "files": ["dist"],

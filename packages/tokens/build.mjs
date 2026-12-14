@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import StyleDictionary from 'style-dictionary';
-import { STATUS_COLORS, createTheme, roleDeclarations } from '@mi-ds/theme';
+import { STATUS_COLORS, createTheme, roleDeclarations } from '@kevincastle/citadel-theme';
 
 const sd = new StyleDictionary({
   source: ['src/**/*.json'],
@@ -38,9 +38,9 @@ await sd.buildAllPlatforms();
 
 // Escalas y demás tokens en :root. Los roles van en :root y [data-ds-theme] (para que una sección con
 // su propio tema recalcule los roles desde sus escalas; var() se resuelve donde se declara), cada uno
-// como light-dark(claro, oscuro): el modo lo decide color-scheme (ver @mi-ds/css, base.css).
-// Los valores claros salen de color.json (Style Dictionary) y los oscuros de @mi-ds/theme con las
-// escalas por defecto; una prueba de @mi-ds/theme vigila que ambos coincidan con createTheme().
+// como light-dark(claro, oscuro): el modo lo decide color-scheme (ver @kevincastle/citadel-css, base.css).
+// Los valores claros salen de color.json (Style Dictionary) y los oscuros de @kevincastle/citadel-theme con las
+// escalas por defecto; una prueba de @kevincastle/citadel-theme vigila que ambos coincidan con createTheme().
 const ROLE = /^\s*--ds-color-/;
 const raw = await readFile('dist/tokens.css', 'utf8');
 const body = raw.slice(raw.indexOf('{') + 1, raw.lastIndexOf('}')).split('\n').filter((l) => l.trim());

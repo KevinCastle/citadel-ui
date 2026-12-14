@@ -203,16 +203,16 @@ importers:
 
   apps/demo:
     dependencies:
-      '@mi-ds/css':
+      '@kevincastle/citadel-css':
         specifier: workspace:*
         version: link:../../packages/css
-      '@mi-ds/react':
+      '@kevincastle/citadel-react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@mi-ds/theme':
+      '@kevincastle/citadel-theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@mi-ds/vue':
+      '@kevincastle/citadel-vue':
         specifier: workspace:*
         version: link:../../packages/vue
       react:
@@ -249,7 +249,7 @@ importers:
 
   packages/css:
     dependencies:
-      '@mi-ds/tokens':
+      '@kevincastle/citadel-tokens':
         specifier: workspace:^
         version: link:../tokens
     devDependencies:
@@ -259,7 +259,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@mi-ds/core':
+      '@kevincastle/citadel-core':
         specifier: workspace:^
         version: link:../core
       '@zag-js/react':
@@ -269,7 +269,7 @@ importers:
         specifier: ^1.49.2
         version: 1.49.2
     devDependencies:
-      '@mi-ds/css':
+      '@kevincastle/citadel-css':
         specifier: workspace:^
         version: link:../css
       '@testing-library/react':
@@ -302,7 +302,7 @@ importers:
 
   packages/tokens:
     devDependencies:
-      '@mi-ds/theme':
+      '@kevincastle/citadel-theme':
         specifier: workspace:^
         version: link:../theme
       style-dictionary:
@@ -311,7 +311,7 @@ importers:
 
   packages/vue:
     dependencies:
-      '@mi-ds/core':
+      '@kevincastle/citadel-core':
         specifier: workspace:^
         version: link:../core
       '@zag-js/tooltip':
@@ -321,7 +321,7 @@ importers:
         specifier: ^1.49.2
         version: 1.49.2(vue@3.5.47(typescript@6.0.3))
     devDependencies:
-      '@mi-ds/css':
+      '@kevincastle/citadel-css':
         specifier: workspace:^
         version: link:../css
       '@testing-library/vue':

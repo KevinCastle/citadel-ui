@@ -21,10 +21,10 @@ Mantener este registro junto al código. Añadir una fila real por recurso exter
 | Paquete | Versión | Licencia | Uso |
 |---|---|---|---|
 | style-dictionary | ^5.8.0 | Apache-2.0 | Desarrollo: compilación de tokens |
-| react, react-dom | >=18 (peer) | MIT | Peer de `@mi-ds/react` |
-| vue | ^3.5 (peer) | MIT | Peer de `@mi-ds/vue` |
+| react, react-dom | >=18 (peer) | MIT | Peer de `@kevincastle/citadel-react` |
+| vue | ^3.5 (peer) | MIT | Peer de `@kevincastle/citadel-vue` |
 | tsup, vite, @vitejs/plugin-vue, @vitejs/plugin-react, vue-tsc, typescript | ver package.json | MIT / Apache-2.0 | Desarrollo: compilación |
 | vitest, jsdom, @testing-library/* | ver package.json | MIT | Desarrollo: pruebas |
 | @zag-js/tooltip, @zag-js/react, @zag-js/vue | ^1.49.2 | MIT | Producción: comportamiento del Tooltip (fase 4) |
-| @mi-ds/core | workspace | Propia | Producción: cola del Snackbar y utilidades compartidas |
-| @phosphor-icons/core | ^2.1.1 | MIT (© Phosphor Icons, phosphoricons.com) | Desarrollo: iconos internos insertados en `@mi-ds/css` al compilar: info, warning y warning-circle (relleno), check, minus y x (bold) |
+| @kevincastle/citadel-core | workspace | Propia | Producción: cola del Snackbar y utilidades compartidas |
+| @phosphor-icons/core | ^2.1.1 | MIT (© Phosphor Icons, phosphoricons.com) | Desarrollo: iconos internos insertados en `@kevincastle/citadel-css` al compilar: info, warning y warning-circle (relleno), check, minus y x (bold) |

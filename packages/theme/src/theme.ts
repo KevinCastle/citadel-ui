@@ -2,7 +2,7 @@ import { contrast, hexToOklch } from './color';
 import { generateScale, nearestStep, STEPS, type Scale, type ScaleInput, type Step } from './scale';
 
 /**
- * Anclas de la paleta por defecto (foundations.md). Las escalas por defecto de @mi-ds/tokens
+ * Anclas de la paleta por defecto (foundations.md). Las escalas por defecto de @kevincastle/citadel-tokens
  * se generan desde aquí (scripts/default-scales.ts) y una prueba vigila que no se desincronicen.
  */
 export const DEFAULT_ANCHORS = {
@@ -252,7 +252,7 @@ export function themeToCss(theme: Pick<Theme, 'scales' | 'roles' | 'dark'>, sele
   lines.push(...roleDeclarations(theme.roles, theme.dark?.roles, true));
   // Un tema solo claro fija también los controles nativos en claro.
   if (!theme.dark) lines.push('  color-scheme: light;');
-  return `/* Generado por @mi-ds/theme */\n${selector} {\n${lines.join('\n')}\n}\n`;
+  return `/* Generado por @kevincastle/citadel-theme */\n${selector} {\n${lines.join('\n')}\n}\n`;
 }
 
 /** Informe legible de contraste, para consola. */

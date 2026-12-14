@@ -1,5 +1,5 @@
 import { inject, type InjectionKey } from 'vue';
-import type { SnackbarOptions } from '@mi-ds/core';
+import type { SnackbarOptions } from '@kevincastle/citadel-core';
 
 export interface SnackbarApi {
   /** Encola un aviso. Los duplicados consecutivos se agrupan. Devuelve su id. */

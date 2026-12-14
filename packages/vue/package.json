@@ -1,7 +1,7 @@
 {
-  "name": "@mi-ds/vue",
+  "name": "@kevincastle/citadel-vue",
   "version": "0.1.0",
-  "description": "Componentes Vue 3 del design system. Importa tambi\u00e9n @mi-ds/css.",
+  "description": "Componentes Vue 3 del design system. Importa tambi\u00e9n @kevincastle/citadel-css.",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -20,11 +20,11 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "peerDependencies": {
-    "@mi-ds/css": "workspace:^",
+    "@kevincastle/citadel-css": "workspace:^",
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@mi-ds/css": "workspace:^",
+    "@kevincastle/citadel-css": "workspace:^",
     "@testing-library/vue": "^8.1.0",
     "@vitejs/plugin-vue": "^6.1.1",
     "vite": "^8.4.3",
@@ -32,7 +32,7 @@
     "vue-tsc": "^3.4.1"
   },
   "dependencies": {
-    "@mi-ds/core": "workspace:^",
+    "@kevincastle/citadel-core": "workspace:^",
     "@zag-js/vue": "^1.49.2",
     "@zag-js/tooltip": "^1.49.2"
   }

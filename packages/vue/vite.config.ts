@@ -6,7 +6,7 @@ export default defineConfig({
   build: {
     lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index' },
     sourcemap: true,
-    rollupOptions: { external: ['vue', '@mi-ds/core', /^@zag-js\//] },
+    rollupOptions: { external: ['vue', '@kevincastle/citadel-core', /^@zag-js\//] },
   },
   test: {
     environment: 'jsdom',

@@ -1,7 +1,7 @@
 {
-  "name": "@mi-ds/react",
+  "name": "@kevincastle/citadel-react",
   "version": "0.1.0",
-  "description": "Componentes React del design system. Importa tambi\u00e9n @mi-ds/css.",
+  "description": "Componentes React del design system. Importa tambi\u00e9n @kevincastle/citadel-css.",
   "license": "MIT",
   "type": "module",
   "files": [
@@ -20,12 +20,12 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@mi-ds/css": "workspace:^",
+    "@kevincastle/citadel-css": "workspace:^",
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@mi-ds/css": "workspace:^",
+    "@kevincastle/citadel-css": "workspace:^",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -34,7 +34,7 @@
     "tsup": "^9.0.0"
   },
   "dependencies": {
-    "@mi-ds/core": "workspace:^",
+    "@kevincastle/citadel-core": "workspace:^",
     "@zag-js/react": "^1.49.2",
     "@zag-js/tooltip": "^1.49.2"
   }

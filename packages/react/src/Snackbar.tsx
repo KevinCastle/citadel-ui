@@ -1,7 +1,7 @@
 import {
   createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode,
 } from 'react';
-import { createSnackbarQueue, type SnackbarOptions } from '@mi-ds/core';
+import { createSnackbarQueue, type SnackbarOptions } from '@kevincastle/citadel-core';
 
 export interface SnackbarApi {
   /** Encola un aviso. Los duplicados consecutivos se agrupan. Devuelve su id. */

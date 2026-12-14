@@ -1,11 +1,11 @@
-import '@mi-ds/css';
+import '@kevincastle/citadel-css';
 import './demo.css';
 import { StrictMode, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   Badge, Banner, Block, Button, CheckBox, InputSelect, InputText, InputTextArea, Modal, RadioButton, RadioGroup,
   SnackbarProvider, Switch, Tooltip, useSnackbar,
-} from '@mi-ds/react';
+} from '@kevincastle/citadel-react';
 import { DAYS, INITIAL, fakeRequest, same, type Prefs } from './pilot';
 
 function App() {

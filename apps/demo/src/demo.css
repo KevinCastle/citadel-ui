@@ -31,6 +31,8 @@ body { margin: 0; }
 .theme__step-label { font-weight: 600; }
 .theme__hex { color: var(--ds-color-muted); }
 .theme__roles { color: var(--ds-color-accent); font-weight: 600; }
+.theme__table-wrap { overflow-x: auto; }
+.theme__table-wrap:focus-visible { outline: var(--ds-focus-width) solid var(--ds-color-focus); outline-offset: var(--ds-focus-offset); }
 .theme__table { width: 100%; border-collapse: collapse; font-size: var(--ds-font-size-label); }
 .theme__table th, .theme__table td { text-align: left; padding: var(--ds-space-2); border-bottom: 1px solid color-mix(in srgb, var(--ds-color-line) 30%, transparent); }
 .theme__scoped { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--ds-space-4); }

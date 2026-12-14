@@ -1,6 +1,6 @@
-# mi-ds
+# CitadelUI
 
-Design system personal, multi-framework. Nombre de paquete provisional: `@mi-ds/*` (cámbialo antes de publicar).
+Design system personal, multi-framework (React, Vue, Astro y HTML). Se publica en npm bajo el usuario `@kevincastle`, con paquetes `@kevincastle/citadel-*`.
 
 La especificación de los 13 componentes está en [docs/especificacion](docs/especificacion/README.md).
 
@@ -8,14 +8,14 @@ La especificación de los 13 componentes está en [docs/especificacion](docs/esp
 
 | Paquete | Qué contiene | Úsalo en |
 |---|---|---|
-| `@mi-ds/tokens` | Tokens en formato DTCG → variables CSS, JS/TS y JSON (Style Dictionary) | Cualquier lado |
-| `@mi-ds/css` | Estilos de componentes en `@layer ds.*`, por clases `ds-*` y `data-*` | HTML, Astro, React, Vue |
-| `@mi-ds/react` | Componentes React (≥18) | React |
-| `@mi-ds/vue` | Componentes Vue 3.5 (SFC, `v-model`) | Vue, islas de Astro |
-| `@mi-ds/core` | Lógica sin framework compartida por los adaptadores (cola del Snackbar, utilidades) | Interno (dependencia de react/vue) |
-| `@mi-ds/theme` | Genera temas (white label): escalas OKLCH y roles con contraste verificado. API + CLI `mi-ds-theme` | Build del proyecto o navegador |
+| `@kevincastle/citadel-tokens` | Tokens en formato DTCG → variables CSS, JS/TS y JSON (Style Dictionary) | Cualquier lado |
+| `@kevincastle/citadel-css` | Estilos de componentes en `@layer ds.*`, por clases `ds-*` y `data-*` | HTML, Astro, React, Vue |
+| `@kevincastle/citadel-react` | Componentes React (≥18) | React |
+| `@kevincastle/citadel-vue` | Componentes Vue 3.5 (SFC, `v-model`) | Vue, islas de Astro |
+| `@kevincastle/citadel-core` | Lógica sin framework compartida por los adaptadores (cola del Snackbar, utilidades) | Interno (dependencia de react/vue) |
+| `@kevincastle/citadel-theme` | Genera temas (white label): escalas OKLCH y roles con contraste verificado. API + CLI `citadel-theme` | Build del proyecto o navegador |
 
-Los componentes de React y Vue **no importan CSS**: el consumidor importa `@mi-ds/css` una vez. Así lo estático (botón, campo, bloque) funciona también en Astro sin hidratar, con el mismo marcado (ver `apps/demo/html.html`).
+Los componentes de React y Vue **no importan CSS**: el consumidor importa `@kevincastle/citadel-css` una vez. Así lo estático (botón, campo, bloque) funciona también en Astro sin hidratar, con el mismo marcado (ver `apps/demo/html.html`).
 
 Como todo vive en capas (`ds.tokens`, `ds.base`, `ds.components`), cualquier estilo del consumidor sin capa gana sin necesidad de `!important`.
 
@@ -29,11 +29,11 @@ Los colores tienen dos niveles:
 Sin tema, se usa la paleta de foundations.md. Para una marca propia:
 
 ```bash
-npx mi-ds-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
+npx citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
 ```
 
 ```css
-@import '@mi-ds/css';
+@import '@kevincastle/citadel-css';
 @import './tema.css';   /* sin capa: gana sobre los tokens por defecto */
 ```
 
@@ -47,7 +47,7 @@ npx mi-ds-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
 Temas acotados a una sección (varias marcas en una página):
 
 ```bash
-npx mi-ds-theme --primary "#C2410C" --selector '[data-ds-theme="acme"]'
+npx citadel-theme --primary "#C2410C" --selector '[data-ds-theme="acme"]'
 ```
 
 ```html
@@ -77,9 +77,9 @@ En modo oscuro, `createTheme`:
 - pone la marca en un tono claro con texto oscuro encima (`on-accent`): usa **el color exacto de la marca si cumple** (p. ej. un amarillo), y si no, el primer paso claro que cumpla desde el 400;
 - `accent-hover` aclara en vez de oscurecer.
 
-Solo modo claro: `createTheme({ schemes: 'light' })` o `mi-ds-theme --light-only`. El CSS lleva valores simples y `color-scheme: light`. Para la paleta por defecto, pon `data-ds-scheme="light"` en `<html>`.
+Solo modo claro: `createTheme({ schemes: 'light' })` o `citadel-theme --light-only`. El CSS lleva valores simples y `color-scheme: light`. Para la paleta por defecto, pon `data-ds-scheme="light"` en `<html>`.
 
-Las pruebas de `@mi-ds/tokens` verifican el contraste en los dos modos (incluidos los tintes de Badge y Banner y la inversión de Tooltip y Snackbar). `@mi-ds/tokens` publica también `tokens-dark.json` con los valores finales del modo oscuro; `tokens.js` y `tokens.json` siguen siendo los del claro.
+Las pruebas de `@kevincastle/citadel-tokens` verifican el contraste en los dos modos (incluidos los tintes de Badge y Banner y la inversión de Tooltip y Snackbar). `@kevincastle/citadel-tokens` publica también `tokens-dark.json` con los valores finales del modo oscuro; `tokens.js` y `tokens.json` siguen siendo los del claro.
 
 ## Comandos
 
@@ -93,7 +93,7 @@ pnpm dev         # demo en http://localhost:5180 (HTML, React y Vue)
 
 ## Decisiones
 
-- **Comportamiento:** Zag.js solo para Tooltip (posicionamiento, retrasos, Escape, hover y foco). Modal con `<dialog>` nativo: trampa de foco, `inert` del fondo y Escape los da el navegador. Snackbar con cola propia en `@mi-ds/core`: el toast de Zag anida regiones vivas (riesgo de doble anuncio), no agrupa duplicados y trae textos en inglés; la cola propia son ~100 líneas probadas. Switch nativo (`<input type="checkbox" role="switch">`): el switch de Zag es un checkbox oculto sin `role="switch"`, así que no aportaba nada y el nativo funciona sin JS en Astro.
+- **Comportamiento:** Zag.js solo para Tooltip (posicionamiento, retrasos, Escape, hover y foco). Modal con `<dialog>` nativo: trampa de foco, `inert` del fondo y Escape los da el navegador. Snackbar con cola propia en `@kevincastle/citadel-core`: el toast de Zag anida regiones vivas (riesgo de doble anuncio), no agrupa duplicados y trae textos en inglés; la cola propia son ~100 líneas probadas. Switch nativo (`<input type="checkbox" role="switch">`): el switch de Zag es un checkbox oculto sin `role="switch"`, así que no aportaba nada y el nativo funciona sin JS en Astro.
 - **TypeScript 6.0** en vez de 7: `vue-tsc` y `tsup` todavía dependen de la API JS del compilador.
 - **Contraste:** `packages/tokens/test` comprueba los objetivos de `foundations.md` con los valores reales; cambiar un color que los incumpla rompe `pnpm test`.
 - **Iconos:** Phosphor (MIT). Los internos (tonos del Banner, error de campo, marca del CheckBox, cerrar del Snackbar) se escriben en `src` como `phosphor('nombre', 'grosor')` y `packages/css/build.mjs` los sustituye por el SVG de `@phosphor-icons/core`, así que no hay dependencia en tiempo de ejecución. Los iconos que pase el consumidor (p. ej. el futuro icono del Button) se aceptan como elemento o slot; se recomienda `@phosphor-icons/react` / `@phosphor-icons/vue`. La flecha del select sigue dibujada con degradados para tomar el color del tema.
@@ -154,7 +154,7 @@ Ya cubiertos: InputSelect, Tooltip, Snackbar.
 
 **Migración desde `src/ui/` del email studio** (componentes `Ui*`, que a su vez reemplazaron a los de Yoko)
 
-| Email studio | mi-ds | Nota |
+| Email studio | CitadelUI | Nota |
 |---|---|---|
 | `UiButton` (`primary`, `secondary`, `clear`, `critical`; `sm`/`md`; icono; carga) | `Button` | `clear` → `quiet`; carga → `busy`. `secondary`, `critical`, `size` e icono: en la hoja de ruta |
 | `UiInputText` (etiqueta, error, límite) | `InputText` | `v-model` y `error` ya existen; falta `maxLength` con contador |
@@ -168,8 +168,8 @@ Ya cubiertos: InputSelect, Tooltip, Snackbar.
 | `UiLoader` | `Loader` | Nuevo |
 | `UiErrorState` | `ErrorState` | Nuevo (o Block + Banner) |
 | `UiBanner` (tipo, cerrar opcional) | `Banner` | Tipo → `tone`; falta `dismissible` |
-| `UiSnackbar` + store Pinia `useSnackbarStore().addSnackbar` | `SnackbarProvider` + `useSnackbar().notify` | Sin Pinia: la cola vive en `@mi-ds/core`. Si la app ya llama al store desde fuera de componentes, el store puede delegar en `notify` |
-| `src/ui/theme.css` (tema oscuro: colores, tipografía, espaciado, sombras) | `@mi-ds/tokens` + tema propio con `mi-ds-theme` | Para una app solo oscura: `data-ds-scheme="dark"` en `<html>`. Tipografía y espaciado: mapear a los tokens existentes; sombras: pendiente de tokens |
+| `UiSnackbar` + store Pinia `useSnackbarStore().addSnackbar` | `SnackbarProvider` + `useSnackbar().notify` | Sin Pinia: la cola vive en `@kevincastle/citadel-core`. Si la app ya llama al store desde fuera de componentes, el store puede delegar en `notify` |
+| `src/ui/theme.css` (tema oscuro: colores, tipografía, espaciado, sombras) | `@kevincastle/citadel-tokens` + tema propio con `citadel-theme` | Para una app solo oscura: `data-ds-scheme="dark"` en `<html>`. Tipografía y espaciado: mapear a los tokens existentes; sombras: pendiente de tokens |
 
 ### Atril (panel admin, Vue 3)
 
@@ -177,7 +177,7 @@ Hoy casi toda su UI son clases de `styles.css` repetidas en las vistas; solo hay
 
 **Ya cubierto, o cubierto por la hoja de ruta del email studio**
 
-| Atril | mi-ds |
+| Atril | CitadelUI |
 |---|---|
 | `.btn` `primary` / `ghost` / `danger`, `small`, `disabled` | `Button` `primary` / `quiet` / `critical`, `size="sm"`, `disabled` |
 | `.field`, `.label-row`, `.req`, `.help`, `.error` | Estructura de campo de `InputText`, `InputTextArea`, `InputSelect` (+ `labelAction`) |
@@ -210,7 +210,7 @@ Hoy casi toda su UI son clases de `styles.css` repetidas en las vistas; solo hay
 - `Disclosure`: `<details>` con estilo único (hoy hay tres estilos para lo mismo).
 - `Drawer` (`.drawer`): panel lateral. Comparte la base de `<dialog>` con `BottomSheet`: un solo componente de hoja con `placement="bottom" | "end"`.
 - `HistoryList` (`.history`, `.changes`): lista de cambios con valor anterior y nuevo. Candidato bajo; puede quedarse en Atril.
-- `RichTextEditor` (TipTap): en un paquete aparte y opcional (p. ej. `@mi-ds/rich-text`) para no obligar a instalar TipTap.
+- `RichTextEditor` (TipTap): en un paquete aparte y opcional (p. ej. `@kevincastle/citadel-rich-text`) para no obligar a instalar TipTap.
 
 **Estructura de página (candidatos para un paquete o sección «layout»)**
 - `AppShell`, `Sidebar` / `NavGroup` / `NavLink`, `Topbar` con botón de menú en móvil, `PageHeader` + `BackLink`, `Page` (ancho normal y estrecho), `StickyActionBar` (barra de acciones fija en móvil).
@@ -226,9 +226,10 @@ Hoy casi toda su UI son clases de `styles.css` repetidas en las vistas; solo hay
 
 - [x] Fase 1: workspace, demo, compilación y pruebas reproducibles
 - [x] Fase 2: tokens, foco visible, Button, InputText, Block
-- [ ] Fase 2: revisión manual a 200 % de zoom y colores forzados (ahora también en modo oscuro)
+- [x] Zoom 200 % y 400 % (640 y 320 px) en claro y oscuro, con espaciado de texto aumentado (WCAG 1.4.10 y 1.4.12): sin desbordes ni texto recortado, incluido el modal abierto
+- [ ] Colores forzados: revisión estática hecha (cada componente tiene su regla); falta probarlo de verdad en Windows con contraste alto o en Chrome DevTools → Rendering → «Emulate forced-colors»
 - [x] Fase 3: InputTextArea, InputSelect, CheckBox, RadioButton (+ RadioGroup), Switch, Badge
-- [x] Temas: escalas + roles, `@mi-ds/theme` (API, CLI), temas por sección
+- [x] Temas: escalas + roles, `@kevincastle/citadel-theme` (API, CLI), temas por sección
 - [x] Modo claro y oscuro: automático por sistema, forzado con `data-ds-scheme`, en temas propios y por sección
 - [x] Fase 4: Banner, Snackbar, Modal, Tooltip; piloto completo en React y Vue
 - [ ] Fase 5: consumo desde un proyecto externo, VoiceOver, publicación

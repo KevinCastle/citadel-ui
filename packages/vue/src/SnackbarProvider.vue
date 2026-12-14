@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, provide, shallowRef } from 'vue';
-import { createSnackbarQueue } from '@mi-ds/core';
+import { createSnackbarQueue } from '@kevincastle/citadel-core';
 import { snackbarKey } from './snackbar';
 
 defineOptions({ name: 'DsSnackbarProvider' });

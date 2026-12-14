@@ -1,6 +1,6 @@
 // Selector de modo de la demo: Sistema / Claro / Oscuro. Se guarda entre páginas.
 // El atributo se aplica antes en un script del <head> para evitar un destello.
-const KEY = 'mi-ds-demo-scheme';
+const KEY = 'citadel-demo-scheme';
 type Choice = 'system' | 'light' | 'dark';
 
 function apply(choice: Choice) {

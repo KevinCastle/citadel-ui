@@ -1,5 +1,5 @@
 // Regenera packages/tokens/src/scale.json desde DEFAULT_ANCHORS (usa la compilación de dist/).
-// Uso: pnpm --filter @mi-ds/theme gen:defaults
+// Uso: pnpm --filter @kevincastle/citadel-theme gen:defaults
 import { writeFileSync } from 'node:fs';
 import { DEFAULT_ANCHORS, SCALE_NAMES, STEPS, generateScale } from '../dist/index.js';
 

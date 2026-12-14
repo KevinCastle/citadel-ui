@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 
 const require = createRequire(import.meta.url);
-const tokensPath = require.resolve('@mi-ds/tokens/tokens.css');
+const tokensPath = require.resolve('@kevincastle/citadel-tokens/tokens.css');
 
 // Iconos: en src se escribe phosphor('nombre', 'grosor'[, 'color']) y aquí se sustituye por el
 // SVG de @phosphor-icons/core (MIT) como data URI. Sin dependencia en tiempo de ejecución.
@@ -46,4 +46,4 @@ await writeFile('dist/base.css', LAYERS + base);
 await Promise.all(components.map((f, i) => writeFile(`dist/components/${f}`, LAYERS + parts[i])));
 await writeFile('dist/index.css', [LAYERS, tokens, base, ...parts].join('\n'));
 
-console.log(`@mi-ds/css: index.css + ${components.length} componentes; iconos Phosphor: ${[...usedIcons].sort().join(', ')}`);
+console.log(`@kevincastle/citadel-css: index.css + ${components.length} componentes; iconos Phosphor: ${[...usedIcons].sort().join(', ')}`);

@@ -3,11 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>mi-ds · Temas</title>
+    <title>CitadelUI · Temas</title>
     <link rel="stylesheet" href="/src/css-entry.css" />
     <style id="theme-global"></style>
     <style id="theme-scoped"></style>
-    <script>try{var s=localStorage.getItem('mi-ds-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
+    <script>try{var s=localStorage.getItem('citadel-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
     <script type="module" src="/src/scheme.ts"></script>
   </head>
   <body class="ds-root">
@@ -54,10 +54,12 @@
       <section class="ds-block" aria-labelledby="t-report">
         <header class="ds-block__header"><h2 class="ds-block__title" id="t-report">Contraste <span class="ds-badge" id="report-badge"></span></h2></header>
         <div class="ds-block__body">
+          <div class="theme__table-wrap" role="region" aria-labelledby="t-report" tabindex="0">
           <table class="theme__table">
             <thead><tr><th scope="col">Modo</th><th scope="col">Par</th><th scope="col">Contraste</th><th scope="col">Mínimo</th><th scope="col">Resultado</th></tr></thead>
             <tbody id="report"></tbody>
           </table>
+          </div>
         </div>
       </section>
 

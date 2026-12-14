@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// mi-ds-theme --primary "#0057B8" [--secondary "#…"] [--neutral "#…"] [--selector ":root"] [--light-only] [--out tema.css] [--force]
+// citadel-theme --primary "#0057B8" [--secondary "#…"] [--neutral "#…"] [--selector ":root"] [--light-only] [--out tema.css] [--force]
 import { writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { createTheme, formatChecks } from './theme';
@@ -18,7 +18,7 @@ const { values } = parseArgs({
 });
 
 if (values.help) {
-  console.log(`Uso: mi-ds-theme --primary "#0057B8" [--secondary "#…"] [--neutral "#…"]
+  console.log(`Uso: citadel-theme --primary "#0057B8" [--secondary "#…"] [--neutral "#…"]
              [--selector ":root" | '[data-ds-theme="acme"]'] [--light-only] [--out tema.css] [--force]
 
 Genera las escalas y los roles de un tema, en modo claro y oscuro (o solo claro con

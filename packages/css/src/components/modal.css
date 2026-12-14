@@ -17,6 +17,9 @@
     background: var(--ds-color-surface);
     color: var(--ds-color-ink);
     box-shadow: 0 12px 48px rgb(0 0 0 / 0.25);
+    /* La disposición va en la regla base: al cerrar, [open] desaparece antes de que termine
+       la animación de salida y el diálogo se desarmaría durante el desvanecimiento. */
+    flex-direction: column;
     opacity: 0;
     transition:
       opacity var(--ds-duration-fast),
@@ -25,7 +28,6 @@
   }
   .ds-modal[open] {
     display: flex;
-    flex-direction: column;
     opacity: 1;
   }
   @starting-style {

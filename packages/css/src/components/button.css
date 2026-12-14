@@ -85,5 +85,11 @@
   @media (forced-colors: active) {
     .ds-button { border-color: ButtonText; }
     .ds-button:focus-visible { outline-color: Highlight; }
+    /* El modo reemplaza los fondos: la barra de ocupado pasa a sólida con el color del sistema */
+    .ds-button[aria-busy='true']::after {
+      forced-color-adjust: none;
+      animation: none;
+      background: ButtonText;
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { createTheme, isHex, SCALE_NAMES, STEPS, type ScaleName } from '@mi-ds/theme';
+import { createTheme, isHex, SCALE_NAMES, STEPS, type ScaleName } from '@kevincastle/citadel-theme';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const fields = { primary: $<HTMLInputElement>('primary'), secondary: $<HTMLInputElement>('secondary'), neutral: $<HTMLInputElement>('neutral') };

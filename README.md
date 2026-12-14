@@ -128,99 +128,54 @@ pnpm dev         # demo en http://localhost:5180 (HTML, React y Vue)
 | Modo oscuro | Nuevo: roles con `light-dark()`, `data-ds-scheme`, valores de estado oscuros (#F4A3A0, #86CF98, #EDB95E) | foundations.md solo define el tema claro; contrastes verificados en las pruebas |
 | Foco | `focus` sale de la escala `secondary` | foundations.md no define «secundario»; hoy es su único uso |
 
-## Hoja de ruta: reemplazar los componentes del email studio y de Atril
+## Hoja de ruta
 
-Componentes que usan el email studio y el panel admin de Atril (`atril-cms`) y que el catálogo de 13 no cubre. No forman parte de las fases 1–5; las APIs actuales están pensadas para que añadirlos no rompa nada.
+Componentes y ampliaciones que el catálogo de 13 no cubre. No forman parte de las fases 1–5; las APIs actuales están pensadas para que añadirlos no rompa nada. Criterio para sumar uno: sirve a más de un proyecto, se construye solo con tokens y fundamentos, y tiene ficha de uso antes del código.
 
-### Email studio
+### Ampliaciones (todas aditivas)
 
-**Nuevos**
-- `SegmentedControl`: pestañas segmentadas con flechas, sobre Zag (`segmented-control`).
-- `BottomSheet`: panel inferior para móvil. Reutiliza la base de `<dialog>` del Modal.
-- `Separator`: CSS sobre `<hr>` (o `role="separator"` si no es un `<hr>`).
-- `Loader`: indicador de carga independiente (hoy solo existe el `busy` del Button).
-- `ErrorState`: bloque de error. Evaluar primero si basta con Block + Banner.
-
-**Ampliaciones** (todas aditivas)
-- Button: `emphasis` pasa a `primary | secondary | quiet | critical` (el `clear` del email studio corresponde a `quiet`, sin alias nuevo); `size: 'sm' | 'md'` (por defecto `md`); icono por prop o slot `#icon`, con el texto siempre presente o `aria-label` obligatorio si solo hay icono. `busy` y `disabled` ya existen.
+- Button: `emphasis` pasa a `primary | secondary | quiet | critical`; `size: 'sm' | 'md'` (por defecto `md`); `block` (ancho completo); icono por prop o slot `#icon`, con el texto siempre presente o `aria-label` obligatorio si solo hay icono. `busy` y `disabled` ya existen.
 - InputText: `maxLength` con contador anunciado de forma discreta (no en cada pulsación).
-- Modal: cerrar al hacer clic en el fondo (opcional, informa un motivo nuevo `'backdrop'`) y `confirmEmphasis: 'critical'` cuando exista la variante.
-- Banner: `dismissible` con botón de cerrar (mismo patrón de foco que hoy: si el foco estaba dentro, va a `restoreFocusTo`).
+- Modal: cerrar al hacer clic en el fondo (opcional, informa un motivo nuevo `'backdrop'`) y `confirmEmphasis: 'critical'` cuando exista la variante. Helper opcional `useModal()` / `useConfirm()` sobre el Modal controlado, para pedir una confirmación desde código y recibir el motivo con `await`.
+- Banner: `dismissible` con botón de cerrar (mismo patrón de foco que hoy: si el foco estaba dentro, va a `restoreFocusTo`). El cuerpo admite una lista de problemas.
 
-- Tokens: sombras como tokens (`--ds-shadow-*`, con valor por modo); hoy están fijas en Modal, Tooltip y Snackbar.
-- Modal: helper opcional `useModal()` / `useConfirm()` sobre el Modal controlado, para abrir un diálogo de confirmación desde código y recibir el motivo con `await`.
+### Componentes nuevos
 
-Ya cubiertos: InputSelect, Tooltip, Snackbar.
-
-**Migración desde `src/ui/` del email studio** (componentes `Ui*`)
-
-| Email studio | CitadelUI | Nota |
-|---|---|---|
-| `UiButton` (`primary`, `secondary`, `clear`, `critical`; `sm`/`md`; icono; carga) | `Button` | `clear` → `quiet`; carga → `busy`. `secondary`, `critical`, `size` e icono: en la hoja de ruta |
-| `UiInputText` (etiqueta, error, límite) | `InputText` | `v-model` y `error` ya existen; falta `maxLength` con contador |
-| `UiInputSelect` (`{label, value}`) | `InputSelect` | Misma forma de opciones |
-| `UiSegmentedControl` | `SegmentedControl` | Nuevo, sobre Zag |
-| `UiModal` (focus trap, Escape, clic fuera, acción `primary`/`critical`) | `Modal` | Trampa de foco y Escape ya los da `<dialog>`; faltan clic fuera y `critical` |
-| `useModal` | `Modal` controlado (`open` + `@request-close`) | Si hace falta la forma imperativa: `useModal()` de la hoja de ruta |
-| `UiBottomSheet` | `BottomSheet` | Nuevo |
-| `UiTooltip` (hover y foco) | `Tooltip` | Cubierto |
-| `UiSeparator` | `Separator` | Nuevo (CSS) |
-| `UiLoader` | `Loader` | Nuevo |
-| `UiErrorState` | `ErrorState` | Nuevo (o Block + Banner) |
-| `UiBanner` (tipo, cerrar opcional) | `Banner` | Tipo → `tone`; falta `dismissible` |
-| `UiSnackbar` + store Pinia `useSnackbarStore().addSnackbar` | `SnackbarProvider` + `useSnackbar().notify` | Sin Pinia: la cola vive en `@kevincastle/citadel-core`. Si la app ya llama al store desde fuera de componentes, el store puede delegar en `notify` |
-| `src/ui/theme.css` (tema oscuro: colores, tipografía, espaciado, sombras) | `@kevincastle/citadel-tokens` + tema propio con `citadel-theme` | Para una app solo oscura: `data-ds-scheme="dark"` en `<html>`. Tipografía y espaciado: mapear a los tokens existentes; sombras: pendiente de tokens |
-
-### Atril (panel admin, Vue 3)
-
-Hoy casi toda su UI son clases de `styles.css` repetidas en las vistas; solo hay 6 componentes `.vue`. Queda en el proyecto lo que es lógica del CMS: `FieldInput`, `EntryEditor`, las vistas, `api.ts`, `upload.ts`, `diff.ts`, `store.ts`, `StatusBadge` (como envoltura de `Badge`) y la marca (`BrandMark`).
-
-**Ya cubierto, o cubierto por la hoja de ruta del email studio**
-
-| Atril | CitadelUI |
-|---|---|
-| `.btn` `primary` / `ghost` / `danger`, `small`, `disabled` | `Button` `primary` / `quiet` / `critical`, `size="sm"`, `disabled` |
-| `.field`, `.label-row`, `.req`, `.help`, `.error` | Estructura de campo de `InputText`, `InputTextArea`, `InputSelect` (+ `labelAction`) |
-| `input`, `textarea`, `select` | `InputText`, `InputTextArea`, `InputSelect` |
-| `.switch` | `Switch` |
-| `.counter`, `.over` | `InputText` con `maxLength` y contador (hoja de ruta) |
-| `.badge` | `Badge` |
-| `.card`, `.card-title` | `Block` |
-| `.toasts`, `.toast.error` | `SnackbarProvider` + `useSnackbar` |
-| `.notice`, `.error-box`, `.problems` | `Banner` (el cuerpo admite una lista de problemas) |
-| `.dot-unsaved` | `Badge tone="attention"` («Sin guardar») |
-| `.loading` | `Loader` (hoja de ruta) |
-| `confirm()` del navegador | `Modal` + `useConfirm()` (hoja de ruta) |
-| `.modal` (sin trampa de foco ni Escape) | `Modal` |
-| `.lang-switch` | `SegmentedControl` (hoja de ruta) |
-| `.empty` | `EmptyState`, junto con `ErrorState` (mismo bloque, distinto tono) |
-
-**Nuevo por Atril**
-- Button: `block` (ancho completo).
+**Acciones y formularios**
 - `IconButton`: botón solo icono con `aria-label` obligatorio y tamaño táctil mínimo (Phosphor como icono).
 - `LinkButton`: botón con aspecto de enlace (o `emphasis="link"` en Button; decidir al diseñar las variantes).
+- `SegmentedControl`: pestañas segmentadas con flechas, sobre Zag (`segmented-control`).
 - `InputNumber` e `InputDate`: sobre los nativos, con la misma estructura de campo.
 - `CopyField`: valor en `code` con botón «Copiar» y aviso en el Snackbar.
-- `FileDrop` (`.drop`): zona para soltar o elegir archivos; la subida queda en el proyecto.
-- `ImagePreview` / `Thumbnail`, y la galería de selección (sobre `Modal`).
-- `Chip` (`.lang-chip`).
-- `Tile`: tarjeta enlazada (toda la tarjeta es un enlace, con un solo destino accesible).
-- `ListRow` / lista reordenable (`.rows`, `.handle`): reordenar también con teclado, no solo arrastrando.
-- `Repeater` / `AccordionItem` (sale de `ListInput`): elemento que se abre y cierra, con subir, bajar y quitar.
-- `Disclosure`: `<details>` con estilo único (hoy hay tres estilos para lo mismo).
-- `Drawer` (`.drawer`): panel lateral. Comparte la base de `<dialog>` con `BottomSheet`: un solo componente de hoja con `placement="bottom" | "end"`.
-- `HistoryList` (`.history`, `.changes`): lista de cambios con valor anterior y nuevo. Candidato bajo; puede quedarse en Atril.
-- `RichTextEditor` (TipTap): en un paquete aparte y opcional (p. ej. `@kevincastle/citadel-rich-text`) para no obligar a instalar TipTap.
+- `FileDrop`: zona para soltar o elegir archivos; la subida queda en la aplicación.
 
-**Estructura de página (candidatos para un paquete o sección «layout»)**
+**Contenido y estados**
+- `Separator`: CSS sobre `<hr>` (o `role="separator"` si no es un `<hr>`).
+- `Loader`: indicador de carga independiente (hoy solo existe el `busy` del Button).
+- `EmptyState` y `ErrorState`: el mismo bloque con distinto tono. Evaluar primero si basta con Block + Banner.
+- `Chip`.
+- `Tile`: tarjeta enlazada (toda la tarjeta es un enlace, con un solo destino accesible).
+- `ImagePreview` / `Thumbnail`, y una galería de selección sobre `Modal`.
+- `Disclosure`: `<details>` con estilo único.
+- `ListRow` / lista reordenable: reordenar también con teclado, no solo arrastrando.
+- `Repeater` / `AccordionItem`: elemento que se abre y cierra, con subir, bajar y quitar.
+- `HistoryList`: lista de cambios con valor anterior y nuevo. Candidato bajo.
+
+**Paneles**
+- `Sheet`: un solo componente de hoja sobre la base de `<dialog>` del Modal, con `placement="bottom"` (BottomSheet en móvil) o `"end"` (Drawer lateral).
+
+**Paquetes opcionales**
+- `RichTextEditor` (TipTap): en un paquete aparte (p. ej. `@kevincastle/citadel-rich-text`) para no obligar a instalar TipTap.
+
+### Estructura de página (candidatos para un paquete o sección «layout»)
+
 - `AppShell`, `Sidebar` / `NavGroup` / `NavLink`, `Topbar` con botón de menú en móvil, `PageHeader` + `BackLink`, `Page` (ancho normal y estrecho), `StickyActionBar` (barra de acciones fija en móvil).
 
-**Tokens que pide Atril**
-- Fondo hundido (`#fbfaf8`) y variantes suaves (`accent-soft`, `warn-soft`, `danger-soft`): hoy salen de mezclas con `color-mix`; decidir si se vuelven roles (`--ds-color-sunken`, `--ds-color-*-soft`) con valor por modo.
-- `line-strong`, radio de píldora (`999px`) y escala de tamaños de texto (0.75–0.95rem) y espaciados repetidos: mapear a los tokens existentes y añadir los que falten.
-- Sombra y fondo del modal: ya en la hoja de ruta como `--ds-shadow-*`.
+### Tokens
 
-**Orden sugerido por esa sesión para migrar Atril:** tokens → Button, IconButton y campos → Block (Card), Badge y Banner (Alert) → Modal, Drawer y Snackbar (además corrigen la accesibilidad: hoy no atrapan el foco ni cierran con Escape) → SegmentedControl, ListRow y el resto.
+- Sombras (`--ds-shadow-*`, con valor por modo); hoy están fijas en Modal, Tooltip y Snackbar.
+- Fondo hundido y variantes suaves (`accent-soft`, `attention-soft`, `danger-soft`): hoy salen de mezclas con `color-mix`; decidir si se vuelven roles (`--ds-color-sunken`, `--ds-color-*-soft`) con valor por modo.
+- `line-strong`, radio de píldora (`999px`) y escala de tamaños de texto pequeños: añadir los que falten.
 
 ## Estado
 

@@ -220,26 +220,35 @@ export function createTheme(options: ThemeOptions = {}): Theme {
 const roleValue = (role: RoleValue) => ('color' in role ? role.color : `var(--ds-${role.scale}-${role.step})`);
 
 /**
- * Declaraciones de los roles (`--ds-color-*`). Con modo oscuro, cada rol es `light-dark(claro, oscuro)`:
- * el navegador elige según el `color-scheme` del elemento que lo usa, que se hereda del contenedor
- * más cercano con `data-ds-scheme` (o del sistema). Así el anidado de modos funciona a cualquier
- * profundidad, sin media queries ni selectores por modo.
+ * Valor de cada rol en cada modo: `--ds-light-*` y `--ds-dark-*`. Es lo que define un tema, junto a sus
+ * escalas; se declaran donde se aplica el tema y se heredan desde ahí. Sin modo oscuro, el valor
+ * oscuro es el claro: así una sección con `data-ds-scheme="dark"` dentro del tema no cambia.
  */
-export function roleDeclarations(
-  light: Record<RoleName, RoleValue>,
-  dark: Record<RoleName, RoleValue> | undefined,
-  includeStatus: boolean,
-): string[] {
-  const pick = (l: string, d: string | undefined) => (d === undefined ? l : `light-dark(${l}, ${d})`);
-  const lines = ROLE_NAMES.map(
-    (name) => `  --ds-color-${name}: ${pick(roleValue(light[name]), dark && roleValue(dark[name]))};`,
-  );
-  if (includeStatus) {
-    for (const name of STATUS_NAMES) {
-      lines.push(`  --ds-color-${name}: ${pick(STATUS_COLORS.light[name], dark && STATUS_COLORS.dark[name])};`);
-    }
-  }
-  return lines;
+export function schemeDeclarations(light: Record<RoleName, RoleValue>, dark: Record<RoleName, RoleValue> | undefined): string[] {
+  const values = (roles: Record<RoleName, RoleValue>, status: Record<StatusName, string>): Array<[string, string]> => [
+    ...ROLE_NAMES.map((name): [string, string] => [name, roleValue(roles[name])]),
+    ...STATUS_NAMES.map((name): [string, string] => [name, status[name]]),
+  ];
+  const lightValues = values(light, STATUS_COLORS.light);
+  const darkValues = dark ? values(dark, STATUS_COLORS.dark) : lightValues.map(([name]) => [name, `var(--ds-light-${name})`]);
+  return [
+    ...lightValues.map(([name, value]) => `  --ds-light-${name}: ${value};`),
+    ...darkValues.map(([name, value]) => `  --ds-dark-${name}: ${value};`),
+  ];
+}
+
+/**
+ * Roles (`--ds-color-*`): `light-dark(var(--ds-light-*), var(--ds-dark-*))`, iguales en todos los temas.
+ * El modo lo decide el `color-scheme` heredado del contenedor más cercano con `data-ds-scheme` (o del
+ * sistema), y los valores, el tema más cercano.
+ *
+ * @kevincastle/citadel-tokens los declara también en `[data-ds-scheme]`: hay minificadores (Lightning
+ * CSS, el de Vite) que sustituyen `light-dark()` por variables, y entonces el modo queda resuelto en el
+ * elemento que declara el rol, no en el que lo usa. Al ser genéricos, repetirlos ahí no cambia de tema.
+ */
+export function roleDeclarations({ dark = true }: { dark?: boolean } = {}): string[] {
+  return [...ROLE_NAMES, ...STATUS_NAMES].map((name) =>
+    `  --ds-color-${name}: ${dark ? `light-dark(var(--ds-light-${name}), var(--ds-dark-${name}))` : `var(--ds-light-${name})`};`);
 }
 
 export function themeToCss(theme: Pick<Theme, 'scales' | 'roles' | 'dark'>, selector = ':root'): string {
@@ -249,7 +258,7 @@ export function themeToCss(theme: Pick<Theme, 'scales' | 'roles' | 'dark'>, sele
   }
   // Los roles se declaran junto a las escalas: así un tema acotado a una sección recalcula sus roles
   // a partir de sus propias escalas (var() se resuelve donde se declara).
-  lines.push(...roleDeclarations(theme.roles, theme.dark?.roles, true));
+  lines.push(...schemeDeclarations(theme.roles, theme.dark?.roles), ...roleDeclarations({ dark: Boolean(theme.dark) }));
   // Un tema solo claro fija también los controles nativos en claro.
   if (!theme.dark) lines.push('  color-scheme: light;');
   return `/* Generado por @kevincastle/citadel-theme */\n${selector} {\n${lines.join('\n')}\n}\n`;

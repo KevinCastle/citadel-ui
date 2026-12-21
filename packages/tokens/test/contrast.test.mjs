@@ -75,12 +75,19 @@ for (const [mode, c] of Object.entries(modes)) {
   });
 }
 
-// tokens.css: cada rol es un light-dark(claro, oscuro) limpio (sin comentarios ni restos de descripción).
-test('tokens.css declara cada rol como light-dark(claro, oscuro)', async () => {
+// tokens.css: valores por modo limpios (sin comentarios ni restos de descripción) y roles genéricos.
+test('tokens.css declara el valor de cada rol por modo, y el rol donde cambian el tema o el modo', async () => {
   const css = await readFile(new URL('../dist/tokens.css', import.meta.url), 'utf8');
-  const roles = css.split('\n').filter((l) => l.includes('--ds-color-'));
-  assert.equal(roles.length, Object.keys(light).length);
-  for (const line of roles) {
-    assert.match(line, /^ {2}--ds-color-[\w-]+: light-dark\((#[0-9a-f]{6}|var\(--ds-[\w-]+\)), (#[0-9A-Fa-f]{6}|var\(--ds-[\w-]+\))\);$/i, line);
+  const lines = css.split('\n');
+  const names = Object.keys(light);
+  for (const mode of ['light', 'dark']) {
+    const values = lines.filter((l) => l.startsWith(`  --ds-${mode}-`));
+    assert.equal(values.length, names.length);
+    for (const line of values) assert.match(line, /^ {2}--ds-(light|dark)-[\w-]+: (#[0-9a-f]{6}|var\(--ds-[\w-]+\));$/i, line);
   }
+  const roles = css.slice(css.indexOf(':root,\n[data-ds-theme],\n[data-ds-scheme] {'));
+  for (const name of names) {
+    assert.ok(roles.includes(`  --ds-color-${name}: light-dark(var(--ds-light-${name}), var(--ds-dark-${name}));`), name);
+  }
+  assert.equal(lines.filter((l) => l.includes('--ds-color-')).length, names.length);
 });

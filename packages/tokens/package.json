@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Design tokens (formato DTCG) compilados a variables CSS, JS y JSON.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinCastle/citadel-ui.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
     "dist",

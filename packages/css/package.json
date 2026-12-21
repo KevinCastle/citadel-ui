@@ -3,9 +3,18 @@
   "version": "0.1.0",
   "description": "Estilos de componentes. Funcionan con HTML plano, Astro, React o Vue.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinCastle/citadel-ui.git",
+    "directory": "packages/css"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {
     ".": "./dist/index.css",

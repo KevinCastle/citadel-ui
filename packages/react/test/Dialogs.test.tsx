@@ -78,6 +78,44 @@ describe('Modal', () => {
   });
 });
 
+describe('Modal montado solo mientras está abierto', () => {
+  function Conditional({ onReason, disableTrigger = false }: { onReason: (r: ModalCloseReason) => void; disableTrigger?: boolean }) {
+    const [open, setOpen] = useState(false);
+    const [disabled, setDisabled] = useState(false);
+    return (
+      <>
+        <InputText label="Nota" />
+        <Button disabled={disabled} onClick={() => setOpen(true)}>Abrir</Button>
+        {open && (
+          <Modal
+            open title="Título" cancelLabel="No" confirmLabel="Sí"
+            returnFocus={() => document.querySelector<HTMLElement>('input')}
+            onRequestClose={(reason) => { onReason(reason); setOpen(false); setDisabled(disableTrigger); }}
+          />
+        )}
+      </>
+    );
+  }
+
+  it.each([false, true])('al desmontarse devuelve el foco y no informa de más (StrictMode: %s)', async (reactStrictMode) => {
+    const onReason = vi.fn();
+    render(<Conditional onReason={onReason} />, { reactStrictMode });
+    const trigger = screen.getByRole('button', { name: 'Abrir' });
+    await userEvent.click(trigger);
+    expect(screen.getByRole('button', { name: 'No' })).toHaveFocus();
+    await userEvent.click(screen.getByRole('button', { name: 'No' }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(onReason.mock.calls).toEqual([['cancel']]);
+  });
+
+  it('si el disparador queda deshabilitado, usa returnFocus', async () => {
+    render(<Conditional onReason={() => {}} disableTrigger />);
+    await userEvent.click(screen.getByRole('button', { name: 'Abrir' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Sí' }));
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Nota' })).toHaveFocus());
+  });
+});
+
 describe('Tooltip', () => {
   it('se abre con el foco del teclado y lo describe sin borrar descripciones previas', async () => {
     render(

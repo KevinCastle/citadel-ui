@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/vue';
 import userEvent from '@testing-library/user-event';
 import { defineComponent, h, nextTick, ref } from 'vue';
 import { vi } from 'vitest';
-import { Banner, Button, SnackbarProvider, useSnackbar } from '../src';
+import { Banner, Button, Modal, SnackbarProvider, useSnackbar } from '../src';
 
 describe('Banner (Vue)', () => {
   it('announce=off: lectura normal, sin región viva', () => {
@@ -112,5 +112,32 @@ describe('Snackbar (Vue)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Hola');
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar aviso' }));
     await waitFor(() => expect(screen.getByRole('status')).toBeEmptyDOMElement());
+  });
+
+  it.each([false, true])('con un modal abierto, el aviso vive dentro de él y luego vuelve (desmontar: %s)', async (unmount) => {
+    const open = ref(false);
+    render(defineComponent(() => () =>
+      h(SnackbarProvider, { durationMs: 1000 }, () => [
+        h(Trigger, { message: 'Hola' }),
+        open.value || !unmount
+          ? h(Modal, { open: open.value, title: 'Título', cancelLabel: 'No', confirmLabel: 'Sí' }, { default: () => h(Trigger, { message: 'Dentro' }) })
+          : null,
+      ]),
+    ));
+    const region = screen.getByRole('status');
+    open.value = true;
+    await waitFor(() => expect(screen.getByRole('dialog')).toContainElement(region));
+    await userEvent.click(screen.getByText('avisar Dentro'));
+    await nextTick();
+    expect(region).toHaveTextContent('Dentro');
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar aviso' }));
+    await nextTick();
+    expect(region).toBeEmptyDOMElement();
+    open.value = false;
+    await waitFor(() => expect(region.closest('dialog')).toBeNull());
+    expect(region).toBeInTheDocument();
+    await userEvent.click(screen.getByText('avisar Hola'));
+    await nextTick();
+    expect(region).toHaveTextContent('Hola');
   });
 });

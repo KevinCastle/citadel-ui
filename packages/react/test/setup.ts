@@ -13,8 +13,14 @@ if (typeof HTMLDialogElement !== 'undefined' && !HTMLDialogElement.prototype.sho
   HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
     if (!this.hasAttribute('open')) return;
     this.removeAttribute('open');
-    this.dispatchEvent(new Event('close'));
+    // Como en el navegador: el evento llega después, no durante close().
+    setTimeout(() => this.dispatchEvent(new Event('close')), 0);
   };
+  // Tampoco reconoce :modal; aquí todo <dialog> abierto lo está con showModal().
+  const matches = Element.prototype.matches;
+  HTMLDialogElement.prototype.matches = function (this: HTMLDialogElement, selector: string) {
+    return selector === ':modal' ? this.hasAttribute('open') : matches.call(this, selector);
+  } as typeof matches;
 }
 
 // jsdom tampoco tiene ResizeObserver (lo usa el posicionamiento de Zag).

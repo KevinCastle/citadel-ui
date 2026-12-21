@@ -53,6 +53,29 @@ describe('createSnackbarQueue', () => {
     expect(q.getState().current?.message).toBe('C');
   });
 
+  it('una opción undefined conserva el valor por defecto', () => {
+    const q = createSnackbarQueue({ durationMs: 1000 });
+    q.notify('A', { durationMs: undefined, dismissible: undefined });
+    expect(q.getState().current).toMatchObject({ durationMs: 1000, dismissible: true });
+    vi.advanceTimersByTime(999);
+    expect(q.getState().current?.message).toBe('A');
+    vi.advanceTimersByTime(1);
+    expect(q.getState().current).toBeNull();
+  });
+
+  it('Infinity permanece hasta cerrarlo, también tras una pausa; un plazo enorme no se dispara al instante', () => {
+    const q = createSnackbarQueue();
+    const id = q.notify('Fijo', { durationMs: Infinity });
+    q.notify('Largo', { durationMs: 2 ** 40 });
+    q.pause();
+    q.resume();
+    vi.advanceTimersByTime(60 * 60 * 1000);
+    expect(q.getState().current?.message).toBe('Fijo');
+    q.dismiss(id);
+    vi.advanceTimersByTime(60 * 60 * 1000);
+    expect(q.getState().current?.message).toBe('Largo');
+  });
+
   it('notifica a los suscriptores', () => {
     const q = createSnackbarQueue();
     const listener = vi.fn();

@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { Button } from './Button';
 import { cx } from './utils';
 
@@ -51,7 +51,8 @@ export function Modal({
     const el = dialog.current;
     if (!el) return;
     if (open && !el.open) {
-      opener.current = document.activeElement as HTMLElement | null;
+      // Si se reabre con el foco ya dentro (StrictMode), se conserva el disparador original.
+      if (!el.contains(document.activeElement)) opener.current = document.activeElement as HTMLElement | null;
       el.showModal();
       const target =
         initialFocus === 'confirm' ? confirmRef.current
@@ -63,27 +64,39 @@ export function Modal({
     }
   }, [open, initialFocus]);
 
-  useEffect(() => {
+  // Layout: al desmontar, la limpieza corre con el diálogo todavía en el documento.
+  useLayoutEffect(() => {
     const el = dialog.current;
     if (!el) return;
+    function restoreFocus() {
+      // Tras el siguiente render del consumidor: el disparador si puede recibir el foco
+      // (sigue montado y no está deshabilitado); si no, returnFocus.
+      setTimeout(() => {
+        if (el?.isConnected && el.open) return; // se volvió a abrir
+        if (!focusIfPossible(opener.current)) focusIfPossible(latest.current.returnFocus?.());
+      }, 0);
+    }
     function onCancel(event: Event) {
       event.preventDefault();
       latest.current.onRequestClose('escape');
     }
     function onClose() {
+      // `close` llega en diferido: si ya se reabrió (StrictMode), es de la apertura anterior.
+      if (el?.open) return;
       // Cerrado por el navegador aunque `open` siga en true: informar como Escape.
       if (latest.current.open) latest.current.onRequestClose('escape');
-      // Tras el siguiente render del consumidor: el disparador si puede recibir el foco
-      // (sigue montado y no está deshabilitado); si no, returnFocus.
-      setTimeout(() => {
-        if (!focusIfPossible(opener.current)) focusIfPossible(latest.current.returnFocus?.());
-      }, 0);
+      restoreFocus();
     }
     el.addEventListener('cancel', onCancel);
     el.addEventListener('close', onClose);
     return () => {
       el.removeEventListener('cancel', onCancel);
       el.removeEventListener('close', onClose);
+      // Desmontado sin pasar por open={false} (`{open && <Modal open … />}`)
+      if (el.open) {
+        el.close();
+        restoreFocus();
+      }
     };
   }, []);
 

@@ -67,6 +67,24 @@ describe('Modal (Vue) · foco', () => {
   });
 });
 
+describe('Modal (Vue) · montado solo mientras está abierto', () => {
+  it('al desmontarse devuelve el foco y no informa de más', async () => {
+    const onReason = vi.fn();
+    const open = ref(false);
+    render(defineComponent(() => () => [
+      h(Button, { onClick: () => (open.value = true) }, () => 'Abrir'),
+      open.value
+        ? h(Modal, { open: true, title: 'Título', cancelLabel: 'No', confirmLabel: 'Sí', onRequestClose: (r: string) => { onReason(r); open.value = false; } })
+        : null,
+    ]));
+    const trigger = screen.getByRole('button', { name: 'Abrir' });
+    await userEvent.click(trigger);
+    await userEvent.click(await screen.findByRole('button', { name: 'No' }));
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(onReason.mock.calls).toEqual([['cancel']]);
+  });
+});
+
 describe('Tooltip (Vue)', () => {
   function tip() {
     return defineComponent(() => () => [

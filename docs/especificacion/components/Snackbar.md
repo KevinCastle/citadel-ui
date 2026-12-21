@@ -12,7 +12,7 @@ Una línea de mensaje que puede envolver y botón de cierre opcional. Un aviso v
 
 ## Contrato propuesto
 
-message: texto · durationMs: entero positivo (inicial: 6000) · dismissible: boolean. El anfitrión recibe avisos, encola mensajes distintos y agrupa duplicados consecutivos.
+message: texto · durationMs: entero positivo o Infinity, que lo deja fijo hasta cerrarlo (inicial: 6000) · dismissible: boolean. El anfitrión recibe avisos, encola mensajes distintos y agrupa duplicados consecutivos.
 
 ## Estados y transiciones
 
@@ -20,7 +20,7 @@ En espera → visible → cerrado. Pausar el plazo con puntero encima o foco den
 
 ## Interacción y accesibilidad
 
-Mantener una región status con anuncio cortés. El aviso no toma el foco al aparecer. Un resultado imprescindible debe quedar también visible en la página.
+Mantener una región status con anuncio cortés. El aviso no toma el foco al aparecer. Con un modal abierto, mostrarlo dentro de él para que se vea, se anuncie y se pueda cerrar. Un resultado imprescindible debe quedar también visible en la página.
 
 ## Ejemplo en el proyecto piloto
 

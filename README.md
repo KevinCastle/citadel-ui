@@ -19,6 +19,16 @@ Los componentes de React y Vue **no importan CSS**: el consumidor importa `@kevi
 
 Como todo vive en capas (`ds.tokens`, `ds.base`, `ds.components`), cualquier estilo del consumidor sin capa gana sin necesidad de `!important`.
 
+Para cargar solo lo que usas, importa los tokens, la base y cada componente desde el mismo paquete:
+
+```css
+@import '@kevincastle/citadel-css/tokens.css';
+@import '@kevincastle/citadel-css/base.css';
+@import '@kevincastle/citadel-css/components/button.css';
+```
+
+Usa ese `tokens.css` y no el de `citadel-tokens`, que va sin capa: ganaría a `base.css` y anularía el ajuste de movimiento reducido.
+
 ## Temas (white label)
 
 Los colores tienen dos niveles:
@@ -99,8 +109,8 @@ pnpm dev         # demo en http://localhost:5180 (HTML, React y Vue)
 - **Iconos:** Phosphor (MIT). Los internos (tonos del Banner, error de campo, marca del CheckBox, cerrar del Snackbar) se escriben en `src` como `phosphor('nombre', 'grosor')` y `packages/css/build.mjs` los sustituye por el SVG de `@phosphor-icons/core`, así que no hay dependencia en tiempo de ejecución. Los iconos que pase el consumidor (Button `icon`, IconButton) se aceptan como elemento o slot; se recomienda `@phosphor-icons/react` / `@phosphor-icons/vue`. La flecha del select sigue dibujada con degradados para tomar el color del tema.
 - **Modo oscuro con `light-dark()`:** una primera versión usaba `@media (prefers-color-scheme)` y selectores por `data-ds-scheme`, pero con selectores no se puede hacer que gane el ancestro más cercano: una isla oscura con tema propio dentro de una página forzada en claro salía clara. `light-dark()` lo resuelve el navegador por herencia de `color-scheme`.
 - **Marca del CheckBox:** la dibuja la etiqueta (`.ds-choice::before`, máscara de Phosphor) para usar `on-accent`, que cambia de blanco a oscuro según el modo; un SVG incrustado no puede usar variables CSS. Por eso el checkbox debe ir dentro de `.ds-choice` y ser su primer hijo.
-- **Mensajes:** Banner es contenido en la página (no toma el foco; `announce` decide si es región viva y la región es solo el mensaje, no el botón). Snackbar es un anfitrión único con una región `status` siempre montada; un aviso a la vez, pausa con puntero o foco, no toma el foco.
-- **Modal:** controlado (`open` + `onRequestClose(reason)` / `@request-close`). El modal solo informa `cancel`, `confirm` o `escape`; el consumidor decide. Al cerrar, el foco vuelve al disparador; si ya no existe o quedó deshabilitado, a `returnFocus`.
+- **Mensajes:** Banner es contenido en la página (no toma el foco; `announce` decide si es región viva y la región es solo el mensaje, no el botón). Snackbar es un anfitrión único con una región `status` siempre montada; un aviso a la vez, pausa con puntero o foco, no toma el foco. Con un `<dialog>` modal abierto, la región se traslada dentro de él, porque todo lo de fuera queda tapado e inerte. `durationMs: Infinity` lo deja fijo hasta cerrarlo.
+- **Modal:** controlado (`open` + `onRequestClose(reason)` / `@request-close`). El modal solo informa `cancel`, `confirm` o `escape`; el consumidor decide. Al cerrar, el foco vuelve al disparador; si ya no existe o quedó deshabilitado, a `returnFocus`. También si el Modal se desmonta en vez de pasar a `open={false}`.
 - **Foco:** siempre `outline` con `outline-offset`, nunca sobre `accent` (1.13:1).
 - **Button critical:** relleno `danger` con texto `on-accent` (blanco en claro, oscuro en oscuro); el hover se mezcla hacia `ink`, así que el contraste solo sube. No hay rol `on-danger` propio mientras `on-accent` cumpla en los dos modos (lo vigila la prueba de contraste). En colores forzados, `primary` y `critical` invierten los colores del sistema (`ButtonText` de fondo) para distinguirse de los demás, y `quiet` recupera el borde.
 

@@ -133,6 +133,8 @@ import '@kevincastle/citadel-css';
 
 En HTML sin compilación, el marcado es el mismo: quita el bloque entre `---` y enlaza una copia de `node_modules/@kevincastle/citadel-css/dist/index.css` con `<link rel="stylesheet">`. Las clases dan el aspecto; el comportamiento de Snackbar, Tooltip y Modal lo ponen los paquetes de React y Vue.
 
+**Componentes de Vue en Astro:** úsalos dentro de un `.vue` propio y pon ese componente en la página (`<Preferencias client:load />`). Si los escribes directamente en un `.astro` funcionan igual, pero `astro check` rechaza sus props: no entiende los tipos que `vue-tsc` genera para los componentes con slots.
+
 Cada [ficha](docs/especificacion/README.md#catálogo) incluye un ejemplo de su componente en React y en Vue.
 
 ## Temas (white label)

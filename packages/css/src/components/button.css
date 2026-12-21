@@ -100,7 +100,10 @@
   .ds-button.ds-icon-button {
     --_pad-block: 0;
     --_pad-inline: 0;
+    /* Ancho acotado: en una columna flex (Block) se estiraría, y con aspect-ratio también a lo alto */
+    width: var(--_min-height);
     min-width: var(--_min-height);
+    max-width: var(--_min-height);
     aspect-ratio: 1;
   }
 

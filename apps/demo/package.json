@@ -10,6 +10,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/grenze": "^5.3.1",
     "@kevincastle/citadel-css": "workspace:*",
     "@kevincastle/citadel-react": "workspace:*",
     "@kevincastle/citadel-theme": "workspace:*",

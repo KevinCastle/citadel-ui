@@ -170,7 +170,7 @@ npx citadel-theme --primary "#C2410C" --selector '[data-ds-theme="acme"]'
 <div data-ds-theme="acme">…</div>
 ```
 
-Si sobrescribes variables a mano, hazlo en `:root` o en un elemento con `data-ds-theme`: ahí se vuelven a calcular los roles a partir de las escalas. Comprueba el contraste con `createTheme`, porque a mano nadie lo verifica.
+Si sobrescribes variables a mano, hazlo en `:root` o en un elemento con `data-ds-theme`: ahí se vuelven a calcular los roles a partir de las escalas. Comprueba el contraste con `createTheme`, porque a mano nadie lo verifica. Para cambiar un rol suelto, sobrescribe su valor por modo (`--ds-light-accent`, `--ds-dark-accent`), no `--ds-color-accent`: los roles se vuelven a declarar en cada `data-ds-theme` y `data-ds-scheme`.
 
 `danger`, `success` y `attention` no dependen de la marca: son fijos (uno por modo) para que un error siempre se lea como error.
 
@@ -185,7 +185,9 @@ Por defecto **sigue al sistema**. Para forzarlo, en la página entera o en cualq
 <section data-ds-scheme="light">…</section>  <!-- una isla clara dentro -->
 ```
 
-Cómo funciona: cada rol se declara como `light-dark(claro, oscuro)` y el navegador elige según el `color-scheme` del elemento, que se hereda del contenedor más cercano con `data-ds-scheme` (o del sistema). Por eso el anidado funciona a cualquier profundidad y combina con `data-ds-theme`. `color-scheme` también adapta los controles nativos (menú del select, barras de desplazamiento). Requiere `light-dark()`: Chrome 123, Safari 17.5, Firefox 120 o posteriores.
+Cómo funciona: el tema declara el valor de cada rol por modo (`--ds-light-*` y `--ds-dark-*`), cada rol es `light-dark(var(--ds-light-…), var(--ds-dark-…))` y el navegador elige según el `color-scheme` del elemento, que se hereda del contenedor más cercano con `data-ds-scheme` (o del sistema). Por eso el anidado funciona a cualquier profundidad y combina con `data-ds-theme`. `color-scheme` también adapta los controles nativos (menú del select, barras de desplazamiento). Requiere `light-dark()`: Chrome 123, Safari 17.5, Firefox 120 o posteriores.
+
+Funciona también si tu compilador sustituye `light-dark()` por variables, como hace Vite 8 (Lightning CSS) con su objetivo por defecto: no hace falta configurar `build.cssTarget`.
 
 En modo oscuro, `createTheme`:
 
@@ -230,7 +232,7 @@ La licencia es MIT ([LICENSE](LICENSE)). El CSS compilado incluye iconos de Phos
 - **TypeScript 6.0** en vez de 7: `vue-tsc` y `tsup` todavía dependen de la API JS del compilador.
 - **Contraste:** `packages/tokens/test` comprueba los objetivos de `foundations.md` con los valores reales; cambiar un color que los incumpla rompe `pnpm test`.
 - **Iconos:** Phosphor (MIT). Los internos (tonos del Banner, error de campo, marca del CheckBox, cerrar del Snackbar) se escriben en `src` como `phosphor('nombre', 'grosor')` y `packages/css/build.mjs` los sustituye por el SVG de `@phosphor-icons/core`, así que no hay dependencia en tiempo de ejecución. Los iconos que pase el consumidor (Button `icon`, IconButton) se aceptan como elemento o slot; se recomienda `@phosphor-icons/react` / `@phosphor-icons/vue`. La flecha del select sigue dibujada con degradados para tomar el color del tema.
-- **Modo oscuro con `light-dark()`:** una primera versión usaba `@media (prefers-color-scheme)` y selectores por `data-ds-scheme`, pero con selectores no se puede hacer que gane el ancestro más cercano: una isla oscura con tema propio dentro de una página forzada en claro salía clara. `light-dark()` lo resuelve el navegador por herencia de `color-scheme`.
+- **Modo oscuro con `light-dark()`:** una primera versión usaba `@media (prefers-color-scheme)` y selectores por `data-ds-scheme`, pero con selectores no se puede hacer que gane el ancestro más cercano: una isla oscura con tema propio dentro de una página forzada en claro salía clara. `light-dark()` lo resuelve el navegador por herencia de `color-scheme`. Los roles se declaran también en `[data-ds-scheme]` porque Lightning CSS sustituye `light-dark()` por variables que se resuelven donde se declara el rol; para que ahí no se pierda el tema, los roles son genéricos y lo propio de cada tema (`--ds-light-*`, `--ds-dark-*`) se hereda. Lo vigila `apps/demo/e2e/schemes.spec.ts` sobre CSS compilado por Vite sin configurar.
 - **Marca del CheckBox:** la dibuja la etiqueta (`.ds-choice::before`, máscara de Phosphor) para usar `on-accent`, que cambia de blanco a oscuro según el modo; un SVG incrustado no puede usar variables CSS. Por eso el checkbox debe ir dentro de `.ds-choice` y ser su primer hijo.
 - **Mensajes:** Banner es contenido en la página (no toma el foco; `announce` decide si es región viva y la región es solo el mensaje, no el botón). Snackbar es un anfitrión único con una región `status` siempre montada; un aviso a la vez, pausa con puntero o foco, no toma el foco. Con un `<dialog>` modal abierto, la región se traslada dentro de él, porque todo lo de fuera queda tapado e inerte. `durationMs: Infinity` lo deja fijo hasta cerrarlo.
 - **Modal:** controlado (`open` + `onRequestClose(reason)` / `@request-close`). El modal solo informa `cancel`, `confirm` o `escape`; el consumidor decide. Al cerrar, el foco vuelve al disparador; si ya no existe o quedó deshabilitado, a `returnFocus`. En Safari, que no enfoca los botones al pulsarlos con el puntero, el disparador es el último elemento pulsado. También si el Modal se desmonta en vez de pasar a `open={false}`.

@@ -98,8 +98,24 @@ pnpm install
 pnpm build       # tokens → css → react / vue
 pnpm test        # contraste de tokens + pruebas de componentes (Vitest + Testing Library)
 pnpm typecheck
+pnpm lint           # ESLint: solo errores probables, sin formato
+pnpm check:packages # publint: lo que se publicaría de cada paquete (requiere build)
 pnpm dev         # demo en http://localhost:5180 (HTML, React y Vue)
 ```
+
+El CI de GitHub ejecuta todo lo anterior y compila la demo en cada pull request y en `main`.
+
+## Versiones y publicación
+
+Los seis paquetes comparten versión (Changesets, grupo `fixed`).
+
+```bash
+pnpm changeset          # con cada cambio que afecte a quien usa los paquetes
+pnpm version-packages   # aplica los cambios pendientes: versiones y CHANGELOG
+pnpm release            # compila y publica en npm (requiere npm login)
+```
+
+La licencia es MIT ([LICENSE](LICENSE)). El CSS compilado incluye iconos de Phosphor, con su aviso en [THIRD-PARTY-NOTICES.md](packages/css/THIRD-PARTY-NOTICES.md).
 
 ## Decisiones
 

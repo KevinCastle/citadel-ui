@@ -1,8 +1,16 @@
 {
   "name": "@kevincastle/citadel-vue",
   "version": "0.1.0",
-  "description": "Componentes Vue 3 del design system. Importa tambi\u00e9n @kevincastle/citadel-css.",
+  "description": "Componentes Vue 3 del design system. Importa también @kevincastle/citadel-css.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinCastle/citadel-ui.git",
+    "directory": "packages/vue"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
     "dist"

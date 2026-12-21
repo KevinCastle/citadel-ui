@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Genera temas (white label) para CitadelUI: escalas OKLCH desde un color de marca y roles con contraste verificado.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinCastle/citadel-ui.git",
+    "directory": "packages/theme"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
     "dist"

@@ -9,6 +9,7 @@
   ],
   "exports": {
     ".": "./dist/index.css",
+    "./tokens.css": "./dist/tokens.css",
     "./base.css": "./dist/base.css",
     "./components/*.css": "./dist/components/*.css"
   },
@@ -18,7 +19,7 @@
   ],
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs"
+    "test": "node build.mjs && node --test test/*.test.mjs"
   },
   "dependencies": {
     "@kevincastle/citadel-tokens": "workspace:^"

@@ -2,7 +2,7 @@ import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useRef, useState } from 'react';
 import { vi } from 'vitest';
-import { Banner, Button, SnackbarProvider, useSnackbar } from '../src';
+import { Banner, Button, Modal, SnackbarProvider, useSnackbar } from '../src';
 
 describe('Banner', () => {
   it('announce=off: lectura normal, sin región viva', () => {
@@ -126,6 +126,35 @@ describe('Snackbar', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Hola');
     await userEvent.click(screen.getByRole('button', { name: 'Cerrar aviso' }));
     await waitFor(() => expect(screen.getByRole('status')).toBeEmptyDOMElement());
+  });
+
+  it.each([false, true])('con un modal abierto, el aviso vive dentro de él y luego vuelve (desmontar: %s)', async (unmount) => {
+    function App({ open }: { open: boolean }) {
+      return (
+        <SnackbarProvider durationMs={1000}>
+          <Trigger message="Hola" />
+          {(open || !unmount) && (
+            <Modal open={open} title="Título" cancelLabel="No" confirmLabel="Sí" onRequestClose={() => {}}>
+              <Trigger message="Dentro" />
+            </Modal>
+          )}
+        </SnackbarProvider>
+      );
+    }
+    const { rerender } = render(<App open={false} />);
+    const region = screen.getByRole('status');
+    rerender(<App open />);
+    const dialog = screen.getByRole('dialog');
+    await waitFor(() => expect(dialog).toContainElement(region));
+    await userEvent.click(screen.getByText('avisar Dentro'));
+    expect(region).toHaveTextContent('Dentro');
+    await userEvent.click(screen.getByRole('button', { name: 'Cerrar aviso' }));
+    expect(region).toBeEmptyDOMElement();
+    rerender(<App open={false} />);
+    await waitFor(() => expect(region.closest('dialog')).toBeNull());
+    expect(region).toBeInTheDocument();
+    await userEvent.click(screen.getByText('avisar Hola'));
+    expect(region).toHaveTextContent('Hola');
   });
 
   it('useSnackbar fuera del proveedor da un error claro', () => {

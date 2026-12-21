@@ -36,6 +36,7 @@ const confirmBtn = ref<InstanceType<typeof Button>>();
 const titleId = `ds-modal-${useId()}`;
 const bodyId = `${titleId}-body`;
 let opener: HTMLElement | null = null;
+let unmounting = false;
 
 function focusIfPossible(target: HTMLElement | null | undefined): boolean {
   if (!target?.isConnected) return false;
@@ -67,8 +68,10 @@ function onCancel(event: Event) {
 }
 
 function onClose() {
+  // `close` llega en diferido: si ya se reabrió, es de la apertura anterior.
+  if (dialog.value?.open) return;
   // Cerrado por el navegador aunque `open` siga en true: informar como Escape.
-  if (props.open) emit('requestClose', 'escape');
+  if (props.open && !unmounting) emit('requestClose', 'escape');
   // Tras el siguiente render del consumidor: el disparador si puede recibir el foco
   // (sigue montado y no está deshabilitado); si no, returnFocus.
   setTimeout(() => {
@@ -78,7 +81,10 @@ function onClose() {
 
 onMounted(sync);
 watch(() => props.open, sync, { flush: 'post' });
-onBeforeUnmount(() => dialog.value?.open && dialog.value.close());
+onBeforeUnmount(() => {
+  unmounting = true;
+  if (dialog.value?.open) dialog.value.close();
+});
 </script>
 
 <template>

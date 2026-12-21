@@ -4,7 +4,7 @@
 // - el plazo se pausa (puntero encima o foco dentro) y se reanuda con el tiempo restante.
 
 export interface SnackbarOptions {
-  /** Milisegundos visibles. Por defecto 6000. */
+  /** Milisegundos visibles. Por defecto 6000. `Infinity`: permanece hasta cerrarlo. */
   durationMs?: number;
   /** Muestra un botón para cerrar. Por defecto true. */
   dismissible?: boolean;
@@ -32,6 +32,9 @@ export interface SnackbarQueue {
 
 export const DEFAULT_SNACKBAR_DURATION = 6000;
 
+/** Máximo de setTimeout: con un valor mayor se dispara al instante. */
+const MAX_TIMEOUT = 2 ** 31 - 1;
+
 export function createSnackbarQueue(defaults: SnackbarOptions = {}): SnackbarQueue {
   const base = { durationMs: defaults.durationMs ?? DEFAULT_SNACKBAR_DURATION, dismissible: defaults.dismissible ?? true };
   const queue: Notice[] = [];
@@ -56,10 +59,10 @@ export function createSnackbarQueue(defaults: SnackbarOptions = {}): SnackbarQue
 
   function startTimer() {
     clearTimer();
-    if (!current || paused) return;
+    if (!current || paused || remaining === Infinity) return;
     startedAt = Date.now();
     const id = current.id;
-    timer = setTimeout(() => dismiss(id), remaining);
+    timer = setTimeout(() => dismiss(id), Math.min(remaining, MAX_TIMEOUT));
   }
 
   function showNext() {
@@ -70,7 +73,13 @@ export function createSnackbarQueue(defaults: SnackbarOptions = {}): SnackbarQue
   }
 
   function notify(message: string, options: SnackbarOptions = {}): number {
-    const notice: Notice = { id: nextId++, message, ...base, ...options };
+    // `??` y no spread: una opción presente pero undefined no debe pisar el valor por defecto
+    const notice: Notice = {
+      id: nextId++,
+      message,
+      durationMs: options.durationMs ?? base.durationMs,
+      dismissible: options.dismissible ?? base.dismissible,
+    };
     const last = queue[queue.length - 1] ?? current;
     if (last && last.message === message) {
       // duplicado consecutivo: no se repite; si es el visible, reinicia su plazo

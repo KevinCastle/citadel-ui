@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { onBeforeUnmount, provide, shallowRef } from 'vue';
-import { createSnackbarQueue } from '@kevincastle/citadel-core';
+import { onBeforeUnmount, onMounted, provide, ref, shallowRef } from 'vue';
+import { createSnackbarQueue, followTopModal } from '@kevincastle/citadel-core';
 import { snackbarKey } from './snackbar';
 
 defineOptions({ name: 'DsSnackbarProvider' });
@@ -24,6 +24,15 @@ onBeforeUnmount(() => {
 });
 
 provide(snackbarKey, { notify: queue.notify, dismiss: queue.dismiss });
+
+// Con un modal abierto, el aviso se traslada dentro de él: fuera quedaría tapado e inerte.
+const home = ref<HTMLElement>();
+const snackbar = ref<HTMLElement>();
+let stopFollowing: (() => void) | undefined;
+onMounted(() => {
+  if (snackbar.value && home.value) stopFollowing = followTopModal(snackbar.value, home.value);
+});
+onBeforeUnmount(() => stopFollowing?.());
 
 let hovered = false;
 let focused = false;
@@ -58,23 +67,26 @@ function close() {
 <template>
   <slot />
   <!-- Anfitrión único: región status siempre presente; un aviso cada vez; no toma el foco -->
-  <div
-    class="ds-snackbar"
-    :data-open="state.current ? '' : undefined"
-    @pointerenter="setHovered(true)"
-    @pointerleave="setHovered(false)"
-    @focusin="onFocusIn"
-    @focusout="onFocusOut"
-  >
-    <p class="ds-snackbar__message" role="status">{{ state.current?.message ?? '' }}</p>
-    <button
-      v-if="state.current?.dismissible"
-      class="ds-snackbar__close"
-      type="button"
-      :aria-label="closeLabel"
-      @click="close"
+  <div ref="home" class="ds-snackbar-host">
+    <div
+      ref="snackbar"
+      class="ds-snackbar"
+      :data-open="state.current ? '' : undefined"
+      @pointerenter="setHovered(true)"
+      @pointerleave="setHovered(false)"
+      @focusin="onFocusIn"
+      @focusout="onFocusOut"
     >
-      <span class="ds-snackbar__close-icon" aria-hidden="true"></span>
-    </button>
+      <p class="ds-snackbar__message" role="status">{{ state.current?.message ?? '' }}</p>
+      <button
+        v-if="state.current?.dismissible"
+        class="ds-snackbar__close"
+        type="button"
+        :aria-label="closeLabel"
+        @click="close"
+      >
+        <span class="ds-snackbar__close-icon" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 </template>

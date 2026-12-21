@@ -7,6 +7,9 @@
  * </div>
  */
 @layer ds.components {
+  /* Contenedor de React y Vue: permite mover el aviso al modal abierto sin afectar a la disposición. */
+  .ds-snackbar-host { display: contents; }
+
   .ds-snackbar {
     position: fixed;
     inset-inline: var(--ds-space-4);

@@ -14,7 +14,7 @@ El encargo personal aportó los 13 nombres de componentes y su agrupación. Se c
 | Dependencias de software | Por elegir en la fase 1 del plan | Paquete, versión, licencia y uso en el producto o solo en desarrollo |
 | Capturas de demostración | Generadas desde el piloto personal | Pantalla, versión, autor y fecha |
 
-Mantener este registro junto al código. Añadir una fila real por recurso externo antes de incluirlo en una entrega. La licencia de distribución del futuro DS queda a elección de su titular.
+Mantener este registro junto al código. Añadir una fila real por recurso externo antes de incluirlo en una entrega. CitadelUI se distribuye con licencia MIT ([LICENSE](../../LICENSE)).
 
 ## Dependencias registradas (fase 1)
 
@@ -26,5 +26,8 @@ Mantener este registro junto al código. Añadir una fila real por recurso exter
 | tsup, vite, @vitejs/plugin-vue, @vitejs/plugin-react, vue-tsc, typescript | ver package.json | MIT / Apache-2.0 | Desarrollo: compilación |
 | vitest, jsdom, @testing-library/* | ver package.json | MIT | Desarrollo: pruebas |
 | @zag-js/tooltip, @zag-js/react, @zag-js/vue | ^1.49.2 | MIT | Producción: comportamiento del Tooltip (fase 4) |
-| @kevincastle/citadel-core | workspace | Propia | Producción: cola del Snackbar y utilidades compartidas |
+| @kevincastle/citadel-core | workspace | MIT | Producción: cola del Snackbar y utilidades compartidas |
 | @phosphor-icons/core | ^2.1.1 | MIT (© Phosphor Icons, phosphoricons.com) | Desarrollo: iconos internos insertados en `@kevincastle/citadel-css` al compilar: info, warning y warning-circle (relleno), check, minus y x (bold) |
+| eslint, @eslint/js, typescript-eslint, eslint-plugin-vue, eslint-plugin-react-hooks, publint, @changesets/cli | ver package.json | MIT | Desarrollo: linter, revisión de paquetes y versiones |
+| @playwright/test | ver apps/demo/package.json | Apache-2.0 | Desarrollo: pruebas en navegador |
+| @axe-core/playwright | ver apps/demo/package.json | MPL-2.0 | Desarrollo: pruebas de accesibilidad |

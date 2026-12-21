@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint';
 
 // Solo errores probables; el formato queda fuera.
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**'] },
+  { ignores: ['**/dist/**', '**/dist-e2e/**', '.claude/**', '**/node_modules/**', '**/test-results/**', '**/playwright-report/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...vue.configs['flat/essential'],
@@ -24,7 +24,7 @@ export default tseslint.config(
     rules: { 'vue/multi-word-component-names': 'off' },
   },
   {
-    files: ['packages/react/**/*.{ts,tsx}', 'apps/demo/src/**/*.tsx'],
+    files: ['packages/react/**/*.{ts,tsx}', 'apps/demo/**/*.tsx'],
     plugins: { 'react-hooks': reactHooks },
     rules: { 'react-hooks/rules-of-hooks': 'error', 'react-hooks/exhaustive-deps': 'error' },
   },

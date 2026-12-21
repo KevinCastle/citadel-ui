@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useId, useSlots, watch } from 'vue';
+import { getOpener } from '@kevincastle/citadel-core';
 import Button from './Button.vue';
 
 defineOptions({ name: 'DsModal' });
@@ -50,7 +51,7 @@ function sync() {
   const d = dialog.value;
   if (!d) return;
   if (props.open && !d.open) {
-    opener = document.activeElement as HTMLElement | null;
+    opener = getOpener();
     d.showModal();
     const target =
       props.initialFocus === 'confirm' ? el(confirmBtn.value)

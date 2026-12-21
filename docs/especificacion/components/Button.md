@@ -14,7 +14,9 @@ Cuatro énfasis: `primary` (relleno de acento, una por pantalla), `secondary` (b
 
 ## Contrato propuesto
 
-label: texto · emphasis: primary | secondary | quiet | critical (inicial: secondary) · size: sm | md (inicial: md) · block: boolean · icon: elemento decorativo · iconPosition: start | end · type: button | submit (inicial: button) · busy: boolean · disabled: boolean. Comunica activación mediante el evento nativo.
+label: texto (contenido en React, slot por defecto en Vue) · emphasis: primary | secondary | quiet | critical (inicial: secondary) · size: sm | md (inicial: md) · block: boolean · icon: elemento decorativo (prop en React, slot `#icon` en Vue) · iconPosition: start | end (inicial: start) · type: button | submit (inicial: button) · busy: boolean · disabled: boolean. Comunica activación mediante el evento nativo.
+
+Nombres por framework y motivo de cada cambio: [Diferencias con las fichas](../../../README.md#diferencias-con-las-fichas).
 
 ## Estados y transiciones
 
@@ -28,12 +30,52 @@ Usar button nativo. Enter y Espacio activan. Si la operación empieza con foco, 
 
 «Guardar preferencias» envía el formulario. Durante la petición conserva su texto y el formulario comunica el resultado.
 
+## Uso
+
+React:
+
+```tsx
+import { Button } from '@kevincastle/citadel-react';
+
+export function Acciones({ saving, onDiscard }: { saving: boolean; onDiscard: () => void }) {
+  return (
+    <>
+      <Button type="submit" emphasis="primary" busy={saving}>Guardar preferencias</Button>
+      <Button icon={<svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" /></svg>} onClick={onDiscard}>
+        Descartar cambios
+      </Button>
+    </>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { Button } from '@kevincastle/citadel-vue';
+
+defineProps<{ saving: boolean }>();
+const emit = defineEmits<{ discard: [] }>();
+</script>
+
+<template>
+  <Button type="submit" emphasis="primary" :busy="saving">Guardar preferencias</Button>
+  <Button @click="emit('discard')">
+    <template #icon>
+      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" /></svg>
+    </template>
+    Descartar cambios
+  </Button>
+</template>
+```
+
 ## Criterios de aceptación
 
-- [ ] Un botón secundario situado dentro de un formulario no lo envía por accidente.
-- [ ] Dos activaciones rápidas mientras hay una petición producen un único guardado.
-- [ ] El foco sigue siendo visible al navegar con Tab.
-- [ ] Con icono, el nombre accesible es solo el texto.
-- [ ] `critical` y `primary` se distinguen del resto también en colores forzados.
+- [x] Un botón secundario situado dentro de un formulario no lo envía por accidente.
+- [x] Dos activaciones rápidas mientras hay una petición producen un único guardado.
+- [x] El foco sigue siendo visible al navegar con Tab.
+- [x] Con icono, el nombre accesible es solo el texto.
+- [ ] `critical` y `primary` se distinguen del resto también en colores forzados. *El CSS tiene su regla; falta probarlo con contraste alto real o con la emulación de Chrome DevTools.*
 
 [Volver al índice](../README.md)

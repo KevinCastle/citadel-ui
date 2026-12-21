@@ -8,11 +8,13 @@ Preferirlo cuando las opciones ocupan demasiado espacio como radios y solo se el
 
 ## Anatomía y presentación
 
-Etiqueta, select nativo, opción inicial opcional y ayuda o error vinculados. Cada opción tiene clave estable y texto legible.
+Etiqueta, select nativo, opción inicial siempre presente y ayuda o error vinculados. Cada opción tiene clave estable y texto legible.
 
 ## Contrato propuesto
 
-label: texto · options: lista de {value, label, disabled?} · value: clave o null · required, disabled: boolean · error: texto opcional. Notifica change con la clave.
+label: texto · options: lista de {value, label, disabled?} · value: clave o null · placeholder: texto de la opción inicial (inicial: «Selecciona una opción») · required, disabled: boolean · hint, error: texto opcional. Notifica la clave, o null al volver a la opción inicial, con `onValueChange` (React) o `v-model` (Vue).
+
+Nombres por framework y motivo de cada cambio: [Diferencias con las fichas](../../../README.md#diferencias-con-las-fichas).
 
 ## Estados y transiciones
 
@@ -26,10 +28,48 @@ Conservar el selector del navegador y su navegación por teclado. No interceptar
 
 «Día de entrega» ofrece los siete días. Se guarda la clave «fri» aunque la interfaz muestre «Viernes».
 
+## Uso
+
+React:
+
+```tsx
+import { useState } from 'react';
+import { InputSelect } from '@kevincastle/citadel-react';
+
+const DAYS = [
+  { value: 'mon', label: 'Lunes' },
+  { value: 'fri', label: 'Viernes' },
+];
+
+export function Dia() {
+  const [day, setDay] = useState<string | null>(null);
+  return <InputSelect label="Día de entrega" options={DAYS} required value={day} onValueChange={setDay} />;
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { InputSelect } from '@kevincastle/citadel-vue';
+
+const DAYS = [
+  { value: 'mon', label: 'Lunes' },
+  { value: 'fri', label: 'Viernes' },
+];
+const day = ref<string | null>(null);
+</script>
+
+<template>
+  <InputSelect v-model="day" label="Día de entrega" :options="DAYS" required />
+</template>
+```
+
 ## Criterios de aceptación
 
-- [ ] Seleccionar Viernes emite la clave correspondiente una sola vez.
-- [ ] Se puede abrir y elegir con teclado y con el selector móvil del sistema.
-- [ ] Un valor inicial vacío no supera la validación obligatoria.
+- [x] Seleccionar Viernes emite la clave correspondiente una sola vez.
+- [ ] Se puede abrir y elegir con teclado y con el selector móvil del sistema. *Es un select nativo; falta probarlo en un navegador con teclado y en un móvil con el selector del sistema.*
+- [x] Un valor inicial vacío no supera la validación obligatoria.
 
 [Volver al índice](../README.md)

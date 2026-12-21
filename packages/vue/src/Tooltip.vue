@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, useId } from 'vue';
+import { computed, useId, watch } from 'vue';
 import * as tooltip from '@zag-js/tooltip';
 import { normalizeProps, useMachine } from '@zag-js/vue';
+import { keepDialogOnEscape } from '@kevincastle/citadel-core';
 import { joinIds } from './utils';
 
 defineOptions({ name: 'DsTooltip' });
@@ -33,10 +34,16 @@ const service = useMachine(
     openDelay: props.openDelay,
     closeDelay: 150,
     interactive: true,
-    positioning: { placement: props.placement === 'below' ? ('bottom' as const) : ('top' as const), gutter: 8 },
+    // fixed: un contenedor con desplazamiento (p. ej. el Modal) no la recorta
+    positioning: { strategy: 'fixed' as const, placement: props.placement === 'below' ? ('bottom' as const) : ('top' as const), gutter: 8 },
   })),
 );
 const api = computed(() => tooltip.connect(service, normalizeProps));
+
+// Dentro de un modal, Escape cierra primero la ayuda
+watch(() => api.value.open, (open, _, onCleanup) => {
+  if (open) onCleanup(keepDialogOnEscape(document));
+});
 
 const triggerProps = computed(() => {
   const p = api.value.getTriggerProps() as Record<string, unknown>;

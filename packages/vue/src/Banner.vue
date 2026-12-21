@@ -12,7 +12,8 @@ export interface BannerAction {
 
 const props = withDefaults(
   defineProps<{
-    message: string;
+    /** Texto del mensaje. Se puede omitir si se usa el slot `message`, para contenido con formato. */
+    message?: string;
     tone?: 'info' | 'warning' | 'error';
     action?: BannerAction;
     /** `off`: lectura normal. `polite` / `assertive`: se anuncia al aparecer. */
@@ -58,7 +59,7 @@ onUnmounted(() => {
   <div ref="root" class="ds-banner" :data-tone="tone">
     <!-- La región viva es solo el mensaje: el texto del botón no se anuncia -->
     <p class="ds-banner__message" :role="role">
-      <template v-if="ready"><slot>{{ message }}</slot></template>
+      <template v-if="ready"><slot name="message"><slot>{{ message }}</slot></slot></template>
     </p>
     <div v-if="action" class="ds-banner__action">
       <Button :busy="running" @click="runAction">{{ action.label }}</Button>

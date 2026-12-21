@@ -12,7 +12,7 @@ Icono decorativo centrado en un cuadrado del mismo alto que Button de su tamaño
 
 ## Contrato propuesto
 
-label: texto (obligatorio, nombre accesible) · icon: elemento decorativo · emphasis: primary | secondary | quiet | critical (inicial: quiet) · size: sm | md · type: button | submit (inicial: button) · busy, disabled: boolean. Comunica activación mediante el evento nativo.
+label: texto (obligatorio, nombre accesible) · icon: elemento decorativo (contenido en React, slot por defecto en Vue) · emphasis: primary | secondary | quiet | critical (inicial: quiet) · size: sm | md (inicial: md) · type: button | submit (inicial: button) · busy, disabled: boolean. Comunica activación mediante el evento nativo.
 
 ## Estados y transiciones
 
@@ -26,11 +26,47 @@ Usar button nativo con `aria-label` igual a `label`; el icono lleva `aria-hidden
 
 En una lista de entradas, cada fila ofrece «Editar» y «Borrar» como IconButton pequeños, cada uno con su Tooltip.
 
+## Uso
+
+React:
+
+```tsx
+import { IconButton, Tooltip } from '@kevincastle/citadel-react';
+
+export function BorrarFila({ onDelete }: { onDelete: () => void }) {
+  return (
+    <Tooltip text="Borrar fila 3">
+      <IconButton label="Borrar fila 3" size="sm" onClick={onDelete}>
+        <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" /></svg>
+      </IconButton>
+    </Tooltip>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { IconButton, Tooltip } from '@kevincastle/citadel-vue';
+
+const emit = defineEmits<{ delete: [] }>();
+</script>
+
+<template>
+  <Tooltip v-slot="{ triggerProps }" text="Borrar fila 3">
+    <IconButton v-bind="triggerProps" label="Borrar fila 3" size="sm" @click="emit('delete')">
+      <svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" /></svg>
+    </IconButton>
+  </Tooltip>
+</template>
+```
+
 ## Criterios de aceptación
 
-- [ ] El lector de pantalla anuncia el nombre y el rol botón, nunca un nombre vacío.
-- [ ] El objetivo táctil mide al menos 32 × 32 px.
-- [ ] El foco es visible al navegar con Tab, también en `quiet`.
-- [ ] En colores forzados el límite del botón sigue visible.
+- [ ] El lector de pantalla anuncia el nombre y el rol botón, nunca un nombre vacío. *Falta comprobarlo con VoiceOver. Las pruebas verifican rol y nombre en el DOM, y `label` es obligatorio en los tipos.*
+- [x] El objetivo táctil mide al menos 32 × 32 px.
+- [x] El foco es visible al navegar con Tab, también en `quiet`.
+- [ ] En colores forzados el límite del botón sigue visible. *El CSS repone el borde; falta probarlo con contraste alto real o con la emulación de Chrome DevTools.*
 
 [Volver al índice](../README.md)

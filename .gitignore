@@ -1,4 +1,8 @@
 node_modules/
 dist/
+dist-e2e/
 *.log
+test-results/
+playwright-report/
+.claude/worktrees/
 .DS_Store

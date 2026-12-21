@@ -12,7 +12,9 @@ Encabezado opcional, cuerpo y pie opcional. Una columna en anchos pequeños. La 
 
 ## Contrato propuesto
 
-title: texto opcional · headingLevel: nivel según la página · body: contenido · footer: contenido opcional. El contenedor no emite acciones.
+title: texto opcional (en Vue, también slot `#title`) · headingLevel: 1 a 6, según la página (inicial: 2) · body: contenido (hijos en React, slot por defecto en Vue) · footer: contenido opcional (prop en React, slot `#footer` en Vue). El contenedor no emite acciones.
+
+Nombres por framework y motivo de cada cambio: [Diferencias con las fichas](../../../README.md#diferencias-con-las-fichas).
 
 ## Estados y transiciones
 
@@ -26,10 +28,43 @@ Con título puede ser section etiquetada por su encabezado. Usar div si solo agr
 
 «Contenido del resumen» reúne formato, día y tareas terminadas.
 
+## Uso
+
+React:
+
+```tsx
+import { Block, Button, InputText } from '@kevincastle/citadel-react';
+
+export function Contenido() {
+  return (
+    <Block title="Contenido del resumen" headingLevel={2} footer={<Button emphasis="primary">Guardar preferencias</Button>}>
+      <InputText label="Nombre del espacio" />
+    </Block>
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { Block, Button, InputText } from '@kevincastle/citadel-vue';
+</script>
+
+<template>
+  <Block title="Contenido del resumen" :heading-level="2">
+    <InputText label="Nombre del espacio" />
+    <template #footer>
+      <Button emphasis="primary">Guardar preferencias</Button>
+    </template>
+  </Block>
+</template>
+```
+
 ## Criterios de aceptación
 
-- [ ] Tab llega directamente al primer control interior.
-- [ ] El encabezado sigue el nivel de la página que contiene el bloque.
-- [ ] A 320 px de ancho las etiquetas largas se ajustan sin cortar acciones.
+- [x] Tab llega directamente al primer control interior.
+- [x] El encabezado sigue el nivel de la página que contiene el bloque.
+- [x] A 320 px de ancho las etiquetas largas se ajustan sin cortar acciones.
 
 [Volver al índice](../README.md)

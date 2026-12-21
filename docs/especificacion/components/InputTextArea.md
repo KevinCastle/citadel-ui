@@ -12,7 +12,9 @@ Etiqueta, área con un mínimo de tres líneas y ayuda o error. Permitir ampliac
 
 ## Contrato propuesto
 
-label, value: texto · rows: entero positivo (inicial: 3) · hint, error: texto opcional · disabled, required: boolean. Notifica input con saltos de línea.
+label, value: texto · rows: entero positivo (inicial: 3) · hint, error: texto opcional · disabled, required, readOnly: boolean. Notifica el texto, con sus saltos de línea, con `onValueChange` (React) o `v-model` (Vue). En Vue, `readOnly` se escribe `readonly`.
+
+Nombres por framework y motivo de cada cambio: [Diferencias con las fichas](../../../README.md#diferencias-con-las-fichas).
 
 ## Estados y transiciones
 
@@ -26,10 +28,41 @@ Usar textarea con etiqueta asociada. Enter inserta una línea y Tab avanza. Apli
 
 «Nota para el resumen» admite una lista de ideas separadas por saltos de línea.
 
+## Uso
+
+React:
+
+```tsx
+import { useState } from 'react';
+import { InputTextArea } from '@kevincastle/citadel-react';
+
+export function Nota() {
+  const [note, setNote] = useState('');
+  return (
+    <InputTextArea label="Nota para el resumen" hint="Puedes escribir una idea por línea." rows={5} value={note} onValueChange={setNote} />
+  );
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+import { InputTextArea } from '@kevincastle/citadel-vue';
+
+const note = ref('');
+</script>
+
+<template>
+  <InputTextArea v-model="note" label="Nota para el resumen" hint="Puedes escribir una idea por línea." :rows="5" />
+</template>
+```
+
 ## Criterios de aceptación
 
-- [ ] Pegar dos párrafos y guardar conserva los saltos de línea.
-- [ ] Enter dentro del área permite seguir escribiendo sin enviar el formulario.
-- [ ] Al aumentar el zoom sigue siendo posible leer y corregir todo el texto.
+- [x] Pegar dos párrafos y guardar conserva los saltos de línea.
+- [x] Enter dentro del área permite seguir escribiendo sin enviar el formulario.
+- [x] Al aumentar el zoom sigue siendo posible leer y corregir todo el texto.
 
 [Volver al índice](../README.md)

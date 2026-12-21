@@ -9,7 +9,8 @@
   "scripts": {
     "build": "pnpm --filter \"./packages/*\" run build",
     "test": "pnpm --filter \"./packages/*\" run test",
-    "typecheck": "pnpm --filter \"./packages/*\" run typecheck",
+    "test:e2e": "pnpm --filter demo run test:e2e",
+    "typecheck": "pnpm --filter \"./packages/*\" --filter demo run typecheck",
     "dev": "pnpm build && pnpm --filter demo dev",
     "lint": "eslint .",
     "check:packages": "pnpm --filter \"./packages/*\" exec publint --strict",

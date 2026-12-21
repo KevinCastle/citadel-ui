@@ -1,6 +1,7 @@
-import { Children, cloneElement, isValidElement, useId, type ReactElement } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useId, type ReactElement } from 'react';
 import * as tooltip from '@zag-js/tooltip';
 import { mergeProps, normalizeProps, useMachine } from '@zag-js/react';
+import { keepDialogOnEscape } from '@kevincastle/citadel-core';
 import { joinIds } from './utils';
 
 export interface TooltipProps {
@@ -29,9 +30,14 @@ export function Tooltip({ text, placement = 'auto', children, openDelay = 300 }:
     openDelay,
     closeDelay: 150,
     interactive: true,
-    positioning: { placement: placement === 'below' ? 'bottom' : 'top', gutter: 8 },
+    // fixed: un contenedor con desplazamiento (p. ej. el Modal) no la recorta
+    positioning: { strategy: 'fixed', placement: placement === 'below' ? 'bottom' : 'top', gutter: 8 },
   });
   const api = tooltip.connect(service, normalizeProps);
+
+  // Dentro de un modal, Escape cierra primero la ayuda
+  const { open } = api;
+  useEffect(() => (open ? keepDialogOnEscape(document) : undefined), [open]);
 
   const triggerProps = api.getTriggerProps();
   const merged = mergeProps(child.props, triggerProps) as Record<string, unknown>;

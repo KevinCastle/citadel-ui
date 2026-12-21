@@ -32,20 +32,21 @@
   }
 
   .ds-banner__message {
+    /* icono fuera del flujo: un mensaje con formato (texto + <strong>) sigue siendo una sola frase */
     flex: 1 1 14rem;
-    display: flex;
-    align-items: flex-start;
-    gap: var(--ds-space-2);
+    position: relative;
     margin: 0;
+    padding-inline-start: calc(1.125em + var(--ds-space-2));
     font-weight: var(--ds-font-weight-medium);
     overflow-wrap: anywhere;
   }
   .ds-banner__message::before {
     content: '';
-    flex: none;
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.2em;
     width: 1.125em;
     height: 1.125em;
-    margin-top: 0.2em;
     background: var(--_tone);
     mask: var(--_icon) center / contain no-repeat;
   }

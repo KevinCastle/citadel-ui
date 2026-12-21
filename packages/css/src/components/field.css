@@ -46,18 +46,19 @@
 
   /* El error se reconoce sin color: icono + peso + borde más grueso en el campo. */
   .ds-field__error {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--ds-space-2);
+    /* icono fuera del flujo: un error con formato sigue siendo una sola frase */
+    position: relative;
+    padding-inline-start: calc(1em + var(--ds-space-2));
     color: var(--ds-color-danger);
     font-weight: var(--ds-font-weight-medium);
   }
   .ds-field__error::before {
     content: '';
-    flex: none;
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.2em;
     width: 1em;
     height: 1em;
-    margin-top: 0.2em;
     background: currentColor;
     mask: phosphor('warning-circle', 'fill') center / contain no-repeat;
   }

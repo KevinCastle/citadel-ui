@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, provide, ref, shallowRef } from 'vue';
+import { nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef } from 'vue';
 import { createSnackbarQueue, followTopModal } from '@kevincastle/citadel-core';
 import { snackbarKey } from './snackbar';
 
@@ -29,7 +29,10 @@ provide(snackbarKey, { notify: queue.notify, dismiss: queue.dismiss });
 const home = ref<HTMLElement>();
 const snackbar = ref<HTMLElement>();
 let stopFollowing: (() => void) | undefined;
+// La región se monta vacía; el mensaje entra después, para que se anuncie aunque se avise al montar.
+const ready = ref(false);
 onMounted(() => {
+  void nextTick(() => (ready.value = true));
   if (snackbar.value && home.value) stopFollowing = followTopModal(snackbar.value, home.value);
 });
 onBeforeUnmount(() => stopFollowing?.());
@@ -77,7 +80,7 @@ function close() {
       @focusin="onFocusIn"
       @focusout="onFocusOut"
     >
-      <p class="ds-snackbar__message" role="status">{{ state.current?.message ?? '' }}</p>
+      <p class="ds-snackbar__message" role="status">{{ (ready && state.current?.message) || '' }}</p>
       <button
         v-if="state.current?.dismissible"
         class="ds-snackbar__close"

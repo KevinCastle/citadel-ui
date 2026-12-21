@@ -46,4 +46,7 @@ await writeFile('dist/base.css', LAYERS + base);
 await Promise.all(components.map((f, i) => writeFile(`dist/components/${f}`, LAYERS + parts[i])));
 await writeFile('dist/index.css', [LAYERS, tokens, base, ...parts].join('\n'));
 
+// TypeScript 6 comprueba los imports sin nombre: sin esto, `import '@kevincastle/citadel-css'` no compila.
+await writeFile('dist/index.d.ts', 'export {};\n');
+
 console.log(`@kevincastle/citadel-css: index.css + ${components.length} componentes; iconos Phosphor: ${[...usedIcons].sort().join(', ')}`);

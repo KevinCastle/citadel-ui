@@ -29,6 +29,112 @@ Para cargar solo lo que usas, importa los tokens, la base y cada componente desd
 
 Usa ese `tokens.css` y no el de `citadel-tokens`, que va sin capa: ganaría a `base.css` y anularía el ajuste de movimiento reducido.
 
+## Instalación y uso
+
+> Los paquetes **todavía no están publicados en npm**: estos comandos funcionarán a partir de la primera publicación. Hoy solo se usan dentro de este monorepo (ver `apps/demo`).
+
+```bash
+npm install @kevincastle/citadel-react @kevincastle/citadel-css   # React
+npm install @kevincastle/citadel-vue @kevincastle/citadel-css     # Vue
+npm install @kevincastle/citadel-css                              # HTML o Astro, solo clases
+```
+
+`citadel-css` es una dependencia *peer* de los paquetes de React y Vue: instálalo junto a ellos e impórtalo una sola vez, en la entrada de la aplicación. Pon la clase `ds-root` en `<body>` para aplicar la tipografía y el fondo del sistema.
+
+`SnackbarProvider` va en la raíz, también una sola vez: es el anfitrión de los avisos, y `useSnackbar()` da un error si no lo encuentra por encima.
+
+### React
+
+```tsx
+// main.tsx
+import '@kevincastle/citadel-css';
+import { useState, type FormEvent } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Button, InputText, SnackbarProvider, useSnackbar } from '@kevincastle/citadel-react';
+
+function App() {
+  const { notify } = useSnackbar();
+  const [name, setName] = useState('');
+
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    notify('Preferencias guardadas');
+  }
+
+  return (
+    <form onSubmit={onSubmit}>
+      <InputText label="Nombre del espacio" required value={name} onValueChange={setName} />
+      <Button type="submit" emphasis="primary">Guardar preferencias</Button>
+    </form>
+  );
+}
+
+createRoot(document.getElementById('app')!).render(
+  <SnackbarProvider>
+    <App />
+  </SnackbarProvider>,
+);
+```
+
+### Vue
+
+```ts
+// main.ts
+import '@kevincastle/citadel-css';
+import { createApp, h } from 'vue';
+import { SnackbarProvider } from '@kevincastle/citadel-vue';
+import App from './App.vue';
+
+createApp({ render: () => h(SnackbarProvider, null, () => h(App)) }).mount('#app');
+```
+
+```vue
+<!-- App.vue -->
+<script setup lang="ts">
+import { ref } from 'vue';
+import { Button, InputText, useSnackbar } from '@kevincastle/citadel-vue';
+
+const { notify } = useSnackbar();
+const name = ref('');
+</script>
+
+<template>
+  <form @submit.prevent="notify('Preferencias guardadas')">
+    <InputText v-model="name" label="Nombre del espacio" required />
+    <Button type="submit" emphasis="primary">Guardar preferencias</Button>
+  </form>
+</template>
+```
+
+### HTML o Astro, solo con clases
+
+```astro
+---
+// src/pages/index.astro
+import '@kevincastle/citadel-css';
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Preferencias</title>
+  </head>
+  <body class="ds-root">
+    <form method="post">
+      <div class="ds-field">
+        <label class="ds-field__label" for="nombre">Nombre del espacio</label>
+        <input class="ds-input" id="nombre" name="nombre" required aria-describedby="nombre-ayuda" />
+        <p class="ds-field__hint" id="nombre-ayuda">Aparece como título del resumen.</p>
+      </div>
+      <button class="ds-button" data-emphasis="primary" type="submit">Guardar preferencias</button>
+    </form>
+  </body>
+</html>
+```
+
+En HTML sin compilación, el marcado es el mismo: quita el bloque entre `---` y enlaza una copia de `node_modules/@kevincastle/citadel-css/dist/index.css` con `<link rel="stylesheet">`. Las clases dan el aspecto; el comportamiento de Snackbar, Tooltip y Modal lo ponen los paquetes de React y Vue.
+
+Cada [ficha](docs/especificacion/README.md#catálogo) incluye un ejemplo de su componente en React y en Vue.
+
 ## Temas (white label)
 
 Los colores tienen dos niveles:
@@ -97,6 +203,7 @@ Las pruebas de `@kevincastle/citadel-tokens` verifican el contraste en los dos m
 pnpm install
 pnpm build       # tokens → css → react / vue
 pnpm test        # contraste de tokens + pruebas de componentes (Vitest + Testing Library)
+pnpm test:e2e       # Playwright + axe en Chromium, Firefox y WebKit (requiere build; la primera vez: pnpm --filter demo exec playwright install)
 pnpm typecheck
 pnpm lint           # ESLint: solo errores probables, sin formato
 pnpm check:packages # publint: lo que se publicaría de cada paquete (requiere build)
@@ -126,7 +233,8 @@ La licencia es MIT ([LICENSE](LICENSE)). El CSS compilado incluye iconos de Phos
 - **Modo oscuro con `light-dark()`:** una primera versión usaba `@media (prefers-color-scheme)` y selectores por `data-ds-scheme`, pero con selectores no se puede hacer que gane el ancestro más cercano: una isla oscura con tema propio dentro de una página forzada en claro salía clara. `light-dark()` lo resuelve el navegador por herencia de `color-scheme`.
 - **Marca del CheckBox:** la dibuja la etiqueta (`.ds-choice::before`, máscara de Phosphor) para usar `on-accent`, que cambia de blanco a oscuro según el modo; un SVG incrustado no puede usar variables CSS. Por eso el checkbox debe ir dentro de `.ds-choice` y ser su primer hijo.
 - **Mensajes:** Banner es contenido en la página (no toma el foco; `announce` decide si es región viva y la región es solo el mensaje, no el botón). Snackbar es un anfitrión único con una región `status` siempre montada; un aviso a la vez, pausa con puntero o foco, no toma el foco. Con un `<dialog>` modal abierto, la región se traslada dentro de él, porque todo lo de fuera queda tapado e inerte. `durationMs: Infinity` lo deja fijo hasta cerrarlo.
-- **Modal:** controlado (`open` + `onRequestClose(reason)` / `@request-close`). El modal solo informa `cancel`, `confirm` o `escape`; el consumidor decide. Al cerrar, el foco vuelve al disparador; si ya no existe o quedó deshabilitado, a `returnFocus`. También si el Modal se desmonta en vez de pasar a `open={false}`.
+- **Modal:** controlado (`open` + `onRequestClose(reason)` / `@request-close`). El modal solo informa `cancel`, `confirm` o `escape`; el consumidor decide. Al cerrar, el foco vuelve al disparador; si ya no existe o quedó deshabilitado, a `returnFocus`. En Safari, que no enfoca los botones al pulsarlos con el puntero, el disparador es el último elemento pulsado. También si el Modal se desmonta en vez de pasar a `open={false}`.
+- **Tooltip en un Modal:** se posiciona con `fixed` para que el diálogo no lo recorte, y Escape cierra primero la ayuda y después el diálogo.
 - **Foco:** siempre `outline` con `outline-offset`, nunca sobre `accent` (1.13:1).
 - **Button critical:** relleno `danger` con texto `on-accent` (blanco en claro, oscuro en oscuro); el hover se mezcla hacia `ink`, así que el contraste solo sube. No hay rol `on-danger` propio mientras `on-accent` cumpla en los dos modos (lo vigila la prueba de contraste). En colores forzados, `primary` y `critical` invierten los colores del sistema (`ButtonText` de fondo) para distinguirse de los demás, y `quiet` recupera el borde.
 
@@ -149,6 +257,7 @@ La licencia es MIT ([LICENSE](LICENSE)). El CSS compilado incluye iconos de Phos
 | Paleta | Nuevo rol `attention` (#7A4A00) | Badge «Sin guardar» lo necesita; no estaba en foundations.md. Contraste verificado |
 | Paleta | Escalas `primary`/`secondary`/`neutral` y rol `accent-hover` | White label. Los valores por defecto anclan exactamente los de foundations.md |
 | Banner «acción» | `action={ label, run }`; si `run` devuelve una promesa, el botón queda ocupado | Evita reintentos duplicados sin trabajo del consumidor |
+| Banner `message` | `ReactNode` en React; en Vue, prop de texto o slot `#message` | Permite dar formato al mensaje sin sacarlo de la región viva |
 | Banner «anunciar» | `announce="off" \| "polite" \| "assertive"` | Un error de guardado debe anunciarse; un aviso estático no |
 | Snackbar | `SnackbarProvider` + `useSnackbar().notify(texto)` | Anfitrión único: un aviso a la vez y en orden |
 | Modal «acciones» | `cancelLabel` y `confirmLabel` obligatorios; foco inicial en la acción segura | Los textos dependen del caso («Seguir editando» / «Descartar») |
@@ -209,7 +318,8 @@ Componentes y ampliaciones que el catálogo de 13 no cubre. No forman parte de l
 - [x] Fase 1: workspace, demo, compilación y pruebas reproducibles
 - [x] Fase 2: tokens, foco visible, Button, InputText, Block
 - [x] Zoom 200 % y 400 % (640 y 320 px) en claro y oscuro, con espaciado de texto aumentado (WCAG 1.4.10 y 1.4.12): sin desbordes ni texto recortado, incluido el modal abierto
-- [ ] Colores forzados: revisión estática hecha (cada componente tiene su regla); falta probarlo de verdad en Windows con contraste alto o en Chrome DevTools → Rendering → «Emulate forced-colors»
+- [x] Pruebas en navegador real (Chromium, Firefox y WebKit): foco, capa superior, Tooltip, axe en claro y oscuro, 320 px
+- [ ] Colores forzados: cada componente tiene su regla y una prueba en Chromium con la emulación comprueba los límites; falta verlo en Windows con contraste alto
 - [x] Fase 3: InputTextArea, InputSelect, CheckBox, RadioButton (+ RadioGroup), Switch, Badge
 - [x] Temas: escalas + roles, `@kevincastle/citadel-theme` (API, CLI), temas por sección
 - [x] Modo claro y oscuro: automático por sistema, forzado con `data-ds-scheme`, en temas propios y por sección

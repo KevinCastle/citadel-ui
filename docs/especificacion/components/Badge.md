@@ -12,7 +12,9 @@ Texto corto dentro de una forma compacta. Permitir que crezca con el tamaño del
 
 ## Contrato propuesto
 
-text: texto obligatorio · tone: neutral | positive | attention. Presentación informativa sin eventos.
+text: texto obligatorio (contenido en React, slot por defecto en Vue) · tone: neutral | positive | attention (inicial: neutral). Presentación informativa sin eventos.
+
+Nombres por framework y motivo de cada cambio: [Diferencias con las fichas](../../../README.md#diferencias-con-las-fichas).
 
 ## Estados y transiciones
 
@@ -26,10 +28,36 @@ Usar texto normal. Mantener contraste legible y evitar tabindex. Si un cambio ne
 
 Junto al título, «Sin guardar» pasa a «Guardado» cuando el servidor confirma.
 
+## Uso
+
+React:
+
+```tsx
+import { Badge } from '@kevincastle/citadel-react';
+
+export function Estado({ dirty }: { dirty: boolean }) {
+  return <Badge tone={dirty ? 'attention' : 'positive'}>{dirty ? 'Sin guardar' : 'Guardado'}</Badge>;
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { Badge } from '@kevincastle/citadel-vue';
+
+defineProps<{ dirty: boolean }>();
+</script>
+
+<template>
+  <Badge :tone="dirty ? 'attention' : 'positive'">{{ dirty ? 'Sin guardar' : 'Guardado' }}</Badge>
+</template>
+```
+
 ## Criterios de aceptación
 
-- [ ] El estado se entiende al quitar el color.
-- [ ] Con zoom al 200 % el texto permanece completo.
-- [ ] Guardar produce un solo anuncio del resultado entre badge y snackbar.
+- [x] El estado se entiende al quitar el color.
+- [x] Con zoom al 200 % el texto permanece completo.
+- [ ] Guardar produce un solo anuncio del resultado entre badge y snackbar. *Falta oírlo con un lector de pantalla. El badge no es región viva y el snackbar tiene una sola.*
 
 [Volver al índice](../README.md)

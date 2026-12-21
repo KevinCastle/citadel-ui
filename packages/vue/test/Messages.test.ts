@@ -23,6 +23,37 @@ describe('Banner (Vue)', () => {
     expect(screen.getByRole('alert')).not.toHaveTextContent('Reintentar');
   });
 
+  it('slot message: sustituye al prop, entra tras montar y deja el botón fuera de la región viva', async () => {
+    render(Banner, {
+      props: { tone: 'error', announce: 'assertive', message: 'Texto del prop', action: { label: 'Reintentar', run: () => {} } },
+      slots: { message: () => h('span', ['No se guardó ', h('strong', 'Taller de dibujo')]) },
+    });
+    const alert = screen.getByRole('alert');
+    expect(alert).toBeEmptyDOMElement();
+    await waitFor(() => expect(alert).toHaveTextContent('No se guardó Taller de dibujo'));
+    expect(screen.getByText('Taller de dibujo').tagName).toBe('STRONG');
+    expect(alert).not.toHaveTextContent('Texto del prop');
+    expect(alert).not.toHaveTextContent('Reintentar');
+  });
+
+  it('un nuevo render con el mismo error no cambia el DOM (no repite el anuncio)', async () => {
+    const renders = ref(0);
+    render(defineComponent(() => () => h('div', { 'data-renders': renders.value }, [
+      h(Banner, { tone: 'error', announce: 'assertive' }, { message: () => 'No se guardaron los cambios' }),
+    ])));
+    const alert = screen.getByRole('alert');
+    await waitFor(() => expect(alert).toHaveTextContent('No se guardaron los cambios'));
+    const records: MutationRecord[] = [];
+    const obs = new MutationObserver((r) => records.push(...r));
+    obs.observe(alert, { childList: true, characterData: true, subtree: true });
+    renders.value++;
+    await nextTick();
+    expect(alert.closest('[data-renders]')).toHaveAttribute('data-renders', '1');
+    records.push(...obs.takeRecords());
+    obs.disconnect();
+    expect(records).toHaveLength(0);
+  });
+
   it('la acción bloquea reintentos duplicados mientras su promesa está pendiente', async () => {
     let resolve!: () => void;
     const run = vi.fn(() => new Promise<void>((r) => (resolve = r)));
@@ -88,6 +119,17 @@ describe('Snackbar (Vue)', () => {
     vi.advanceTimersByTime(1000);
     await nextTick();
     expect(region).toBeEmptyDOMElement();
+  });
+
+  it('un aviso lanzado al montar entra después de la región vacía, para que se anuncie', async () => {
+    const Early = defineComponent(() => {
+      useSnackbar().notify('Al montar');
+      return () => null;
+    });
+    render(defineComponent(() => () => h(SnackbarProvider, null, () => h(Early))));
+    const region = screen.getByRole('status');
+    expect(region).toBeEmptyDOMElement();
+    await waitFor(() => expect(region).toHaveTextContent('Al montar'));
   });
 
   it('el segundo mensaje espera al primero; duplicados consecutivos se agrupan', async () => {

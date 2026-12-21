@@ -1,4 +1,5 @@
 import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
+import { getOpener } from '@kevincastle/citadel-core';
 import { Button } from './Button';
 import { cx } from './utils';
 
@@ -52,7 +53,7 @@ export function Modal({
     if (!el) return;
     if (open && !el.open) {
       // Si se reabre con el foco ya dentro (StrictMode), se conserva el disparador original.
-      if (!el.contains(document.activeElement)) opener.current = document.activeElement as HTMLElement | null;
+      if (!el.contains(document.activeElement)) opener.current = getOpener();
       el.showModal();
       const target =
         initialFocus === 'confirm' ? confirmRef.current

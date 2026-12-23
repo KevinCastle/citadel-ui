@@ -1,5 +1,5 @@
 export {
-  createTheme, themeToCss, formatChecks, roleDeclarations,
+  createTheme, themeToCss, formatChecks, schemeDeclarations, roleDeclarations,
   DEFAULT_ANCHORS, SCALE_NAMES, ROLE_NAMES, STATUS_NAMES, STATUS_COLORS,
 } from './theme';
 export type { Theme, ThemeOptions, SchemeRoles, Scheme, ContrastCheck, RoleName, RoleValue, ScaleName, StatusName } from './theme';

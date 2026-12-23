@@ -1,6 +1,6 @@
 import '@kevincastle/citadel-css';
 import { createApp, defineComponent, h, ref } from 'vue';
-import { Button, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevincastle/citadel-vue';
+import { Block, Button, IconButton, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevincastle/citadel-vue';
 
 // Misma interfaz que react.tsx: las pruebas se ejecutan igual en los dos.
 const App = defineComponent(() => {
@@ -31,6 +31,10 @@ const App = defineComponent(() => {
     h('h1', 'Pruebas'),
     h(Button, { onClick: () => (open.value = 'mounted') }, () => 'Abrir montado'),
     h(Button, { onClick: () => (open.value = 'conditional') }, () => 'Abrir condicional'),
+    h(Block, { title: 'Bloque' }, {
+      default: () => h(IconButton, { label: 'Icono en el cuerpo' }, () => 'i'),
+      footer: () => h(IconButton, { label: 'Icono en el pie' }, () => 'i'),
+    }),
     h('p', { 'data-testid': 'reasons' }, reasons.value.join(',')),
     dialog('Montado', open.value === 'mounted'),
     open.value === 'conditional' ? dialog('Condicional', true) : null,

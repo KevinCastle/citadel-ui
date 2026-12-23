@@ -1,7 +1,7 @@
 import '@kevincastle/citadel-css';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevincastle/citadel-react';
+import { Block, Button, IconButton, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevincastle/citadel-react';
 
 // Misma interfaz que vue.ts: las pruebas se ejecutan igual en los dos.
 function Dialog({ title, open, onReason }: { title: string; open: boolean; onReason: (reason: string) => void }) {
@@ -28,6 +28,9 @@ function App() {
       <h1>Pruebas</h1>
       <Button onClick={() => setOpen('mounted')}>Abrir montado</Button>
       <Button onClick={() => setOpen('conditional')}>Abrir condicional</Button>
+      <Block title="Bloque" footer={<IconButton label="Icono en el pie">i</IconButton>}>
+        <IconButton label="Icono en el cuerpo">i</IconButton>
+      </Block>
       <p data-testid="reasons">{reasons.join(',')}</p>
       <Dialog title="Montado" open={open === 'mounted'} onReason={close} />
       {open === 'conditional' && <Dialog title="Condicional" open onReason={close} />}

@@ -3,15 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CitadelUI · HTML + CSS</title>
-    <link rel="stylesheet" href="/src/css-entry.css" />
-    <script>try{var s=localStorage.getItem('citadel-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
-    <script type="module" src="/src/scheme.ts"></script>
+    <title>Citadel · HTML + CSS</title>
+    <!-- site:head -->
   </head>
-  <body class="ds-root">
+  <body class="ds-root" data-page="html">
+    <div class="band">
+    <!-- site:header -->
+    <div class="band__title">
+      <h1>HTML + CSS</h1>
+      <p>El catálogo sin JavaScript: solo clases <code>ds-*</code> y atributos <code>data-*</code>. Es el mismo marcado que generan React y Vue.</p>
+    </div>
+    </div>
     <main class="demo">
-      <h1>Preferencias del resumen · HTML + CSS</h1>
-      <nav aria-label="Variantes"><a href="./index.html">Inicio</a><a href="./html.html" aria-current="page">HTML + CSS</a><a href="./react.html">React</a><a href="./vue.html">Vue</a><a href="./tema.html">Temas</a></nav>
       <section class="ds-block" aria-labelledby="b1">
         <header class="ds-block__header"><h2 class="ds-block__title" id="b1">Contenido del resumen</h2></header>
         <div class="ds-block__body">
@@ -106,7 +109,7 @@
       </section>
 
       <section class="ds-block" aria-labelledby="fase4">
-        <header class="ds-block__header"><h2 class="ds-block__title" id="fase4">Fase 4 · solo estilos</h2></header>
+        <header class="ds-block__header"><h2 class="ds-block__title" id="fase4">Mensajes, ayuda y diálogo</h2></header>
         <div class="ds-block__body">
           <p>El comportamiento (anuncios, cola, foco, posicionamiento) lo ponen los paquetes de React y Vue.</p>
           <div class="ds-banner" data-tone="info"><p class="ds-banner__message">El resumen se envía cada viernes.</p></div>
@@ -135,7 +138,7 @@
         <button class="ds-button" data-emphasis="critical" value="confirm">Descartar</button>
       </form>
     </dialog>
-    <div class="ds-snackbar" data-open style="position: static; margin-top: 1rem">
+    <div class="ds-snackbar" data-open style="position: static; margin-bottom: 2rem">
       <p class="ds-snackbar__message" role="status">Preferencias guardadas</p>
       <button class="ds-snackbar__close" type="button" aria-label="Cerrar aviso"><span class="ds-snackbar__close-icon" aria-hidden="true"></span></button>
     </div>

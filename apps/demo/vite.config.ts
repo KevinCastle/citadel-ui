@@ -2,11 +2,12 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import vue from '@vitejs/plugin-vue';
 import { resolve } from 'node:path';
+import { siteChrome } from './site-chrome.ts';
 
-// Una sola app con varias páginas: HTML + CSS puro, React, Vue y temas.
+// Una sola app con varias páginas: presentación, HTML + CSS puro, React, Vue y temas.
 // Consume los paquetes compilados (dist), igual que lo haría un proyecto externo.
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), vue()],
+  plugins: [react(), vue(), siteChrome()],
   server: { port: 5180 },
   build: {
     rollupOptions: {

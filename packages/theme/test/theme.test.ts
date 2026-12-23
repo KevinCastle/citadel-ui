@@ -115,12 +115,14 @@ describe('createTheme', () => {
     expect(theme.checks.find((c) => c.pair === 'on-accent / accent')?.pass).toBe(false);
   });
 
-  it('el CSS acotado declara escalas y roles en el mismo selector', () => {
+  it('el CSS acotado declara escalas, valores por modo y roles en el mismo selector', () => {
     const { css } = createTheme({ primary: '#0057B8', selector: '[data-ds-theme="acme"]' });
     expect(css).toContain('[data-ds-theme="acme"] {');
     expect(css).toContain('--ds-primary-700:');
-    expect(css).toMatch(/--ds-color-accent: light-dark\(var\(--ds-primary-\d+\), var\(--ds-primary-\d+\)\);/);
-    expect(css).toContain('--ds-color-on-accent: light-dark(#ffffff, var(--ds-neutral-950));');
+    expect(css).toMatch(/--ds-light-accent: var\(--ds-primary-\d+\);/);
+    expect(css).toContain('--ds-light-on-accent: #ffffff;');
+    expect(css).toContain('--ds-dark-on-accent: var(--ds-neutral-950);');
+    expect(css).toContain('--ds-color-accent: light-dark(var(--ds-light-accent), var(--ds-dark-accent));');
   });
 });
 
@@ -156,15 +158,18 @@ describe('modo oscuro', () => {
     expect(theme.dark).toBeUndefined();
     expect(theme.css).not.toContain('light-dark(');
     expect(theme.css).toContain('color-scheme: light;');
+    // y no deja que una sección oscura dentro del tema tome los valores oscuros de otro
+    expect(theme.css).toContain('--ds-dark-accent: var(--ds-light-accent);');
   });
 
-  it('cada rol se declara con light-dark(claro, oscuro) en un solo bloque', () => {
+  it('cada rol toma su valor por modo, todo en un solo bloque', () => {
     const { css, roles, dark } = createTheme({ selector: '[data-ds-theme="acme"]' });
     const step = (r: (typeof roles)['accent']) => ('step' in r ? r.step : '');
-    expect(css).toContain(
-      `--ds-color-accent: light-dark(var(--ds-primary-${step(roles.accent)}), var(--ds-primary-${step(dark!.roles.accent)}));`,
-    );
-    expect(css).toContain('--ds-color-danger: light-dark(#932F33, #F4A3A0);');
+    expect(css).toContain(`--ds-light-accent: var(--ds-primary-${step(roles.accent)});`);
+    expect(css).toContain(`--ds-dark-accent: var(--ds-primary-${step(dark!.roles.accent)});`);
+    expect(css).toContain('--ds-light-danger: #932F33;');
+    expect(css).toContain('--ds-dark-danger: #F4A3A0;');
+    expect(css).toContain('--ds-color-danger: light-dark(var(--ds-light-danger), var(--ds-dark-danger));');
     expect(css.match(/\{/g)).toHaveLength(1);
   });
 

@@ -3,17 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CitadelUI · Temas</title>
-    <link rel="stylesheet" href="/src/css-entry.css" />
-    <style id="theme-global"></style>
+    <title>Citadel · Temas</title>
+    <!-- site:head -->
     <style id="theme-scoped"></style>
-    <script>try{var s=localStorage.getItem('citadel-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
-    <script type="module" src="/src/scheme.ts"></script>
   </head>
-  <body class="ds-root">
+  <body class="ds-root" data-page="tema">
+    <div class="band">
+    <!-- site:header -->
+    <div class="band__title">
+      <h1>Temas</h1>
+      <p>Pon los colores de tu marca y copia el CSS. El tema que elijas aquí se aplica a todas las páginas de la demo.</p>
+    </div>
+    </div>
     <main class="demo">
-      <h1>Temas (white label)</h1>
-      <nav aria-label="Variantes"><a href="./index.html">Inicio</a><a href="./html.html">HTML + CSS</a><a href="./react.html">React</a><a href="./vue.html">Vue</a><a href="./tema.html" aria-current="page">Temas</a></nav>
 
       <section class="ds-block" aria-labelledby="t-config">
         <header class="ds-block__header"><h2 class="ds-block__title" id="t-config">Tema global</h2></header>

@@ -3,14 +3,18 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CitadelUI · Vue</title>
-    <script>try{var s=localStorage.getItem('citadel-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
-    <script type="module" src="/src/scheme.ts"></script>
+    <title>Citadel · Vue</title>
+    <!-- site:head -->
   </head>
-  <body class="ds-root">
+  <body class="ds-root" data-page="vue">
+    <div class="band">
+    <!-- site:header -->
+    <div class="band__title">
+      <h1>Preferencias del resumen en Vue</h1>
+      <p>El formulario piloto con <code>citadel-vue</code>. Guarda, descarta o simula un fallo para ver cómo responde.</p>
+    </div>
+    </div>
     <main class="demo">
-      <h1>Preferencias del resumen · Vue</h1>
-      <nav aria-label="Variantes"><a href="./index.html">Inicio</a><a href="./html.html">HTML + CSS</a><a href="./react.html">React</a><a href="./vue.html" aria-current="page">Vue</a><a href="./tema.html">Temas</a></nav>
       <div id="app"></div>
     </main>
     <script type="module" src="/src/vue-main.ts"></script>

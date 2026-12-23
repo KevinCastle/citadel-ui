@@ -1,9 +1,19 @@
-// Lo que jsdom no puede comprobar: capa superior, fondo inerte y foco real.
+// Lo que jsdom no puede comprobar: tamaños, capa superior, fondo inerte y foco real.
 import { expect, test } from '@playwright/test';
 
 for (const framework of ['react', 'vue']) {
   test.describe(framework, () => {
     test.beforeEach(({ page }) => page.goto(`/e2e/fixtures/${framework}.html`));
+
+    for (const width of [1280, 320]) {
+      test(`IconButton dentro de un Block a ${width} px: sigue siendo un cuadrado de 44 px`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 720 });
+        for (const name of ['Icono en el cuerpo', 'Icono en el pie']) {
+          const box = await page.getByRole('button', { name }).boundingBox();
+          expect([box?.width, box?.height], name).toEqual([44, 44]);
+        }
+      });
+    }
 
     for (const [trigger, title] of [['Abrir montado', 'Montado'], ['Abrir condicional', 'Condicional']] as const) {
       test.describe(`Modal · ${title}`, () => {

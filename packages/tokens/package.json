@@ -1,5 +1,5 @@
 {
-  "name": "@kevincastle/citadel-tokens",
+  "name": "@kevcastles/citadel-tokens",
   "version": "0.1.0",
   "description": "Design tokens (formato DTCG) compilados a variables CSS, JS y JSON.",
   "license": "MIT",
@@ -34,6 +34,6 @@
   },
   "devDependencies": {
     "style-dictionary": "^5.8.0",
-    "@kevincastle/citadel-theme": "workspace:^"
+    "@kevcastles/citadel-theme": "workspace:^"
   }
 }

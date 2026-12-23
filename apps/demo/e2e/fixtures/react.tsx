@@ -1,7 +1,7 @@
-import '@kevincastle/citadel-css';
+import '@kevcastles/citadel-css';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Block, Button, IconButton, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevincastle/citadel-react';
+import { Block, Button, IconButton, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevcastles/citadel-react';
 
 // Misma interfaz que vue.ts: las pruebas se ejecutan igual en los dos.
 function Dialog({ title, open, onReason }: { title: string; open: boolean; onReason: (reason: string) => void }) {

@@ -1,13 +1,13 @@
-# @kevincastle/citadel-css
+# @kevcastles/citadel-css
 
 Estilos de CitadelUI. Sirven para React y Vue, y también para HTML o Astro sin JavaScript.
 
 ```bash
-npm install @kevincastle/citadel-css
+npm install @kevcastles/citadel-css
 ```
 
 ```css
-@import '@kevincastle/citadel-css';
+@import '@kevcastles/citadel-css';
 ```
 
 ```html
@@ -19,9 +19,9 @@ npm install @kevincastle/citadel-css
 Para cargar solo lo que usas:
 
 ```css
-@import '@kevincastle/citadel-css/tokens.css';
-@import '@kevincastle/citadel-css/base.css';
-@import '@kevincastle/citadel-css/components/button.css';
+@import '@kevcastles/citadel-css/tokens.css';
+@import '@kevcastles/citadel-css/base.css';
+@import '@kevcastles/citadel-css/components/button.css';
 ```
 
 Los estilos van en capas (`@layer ds.*`): cualquier regla tuya sin capa gana sin `!important`. El modo claro u oscuro sigue al sistema, o se fuerza con `data-ds-scheme="light|dark"` en cualquier contenedor. Requiere Chrome 123, Safari 17.5 o Firefox 120.

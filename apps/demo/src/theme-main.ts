@@ -1,4 +1,4 @@
-import { createTheme, isHex, SCALE_NAMES, STEPS, type ScaleName } from '@kevincastle/citadel-theme';
+import { createTheme, isHex, SCALE_NAMES, STEPS, type ScaleName } from '@kevcastles/citadel-theme';
 import { applyBrand, getBrand } from './site';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;

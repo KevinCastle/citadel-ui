@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef } from 'vue';
-import { createSnackbarQueue, followTopModal } from '@kevincastle/citadel-core';
+import { createSnackbarQueue, followTopModal } from '@kevcastles/citadel-core';
 import { snackbarKey } from './snackbar';
 
 defineOptions({ name: 'DsSnackbarProvider' });

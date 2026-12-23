@@ -36,7 +36,7 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { RadioButton, RadioGroup } from '@kevincastle/citadel-react';
+import { RadioButton, RadioGroup } from '@kevcastles/citadel-react';
 
 export function Extension() {
   const [length, setLength] = useState<string | null>('brief');
@@ -54,7 +54,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { RadioButton, RadioGroup } from '@kevincastle/citadel-vue';
+import { RadioButton, RadioGroup } from '@kevcastles/citadel-vue';
 
 const length = ref<string | null>('brief');
 </script>

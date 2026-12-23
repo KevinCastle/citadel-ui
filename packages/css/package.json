@@ -1,5 +1,5 @@
 {
-  "name": "@kevincastle/citadel-css",
+  "name": "@kevcastles/citadel-css",
   "version": "0.1.0",
   "description": "Estilos de componentes. Funcionan con HTML plano, Astro, React o Vue.",
   "license": "MIT",
@@ -34,7 +34,7 @@
     "test": "node build.mjs && node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@kevincastle/citadel-tokens": "workspace:^"
+    "@kevcastles/citadel-tokens": "workspace:^"
   },
   "devDependencies": {
     "@phosphor-icons/core": "^2.1.1"

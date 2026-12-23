@@ -34,7 +34,7 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { InputTextArea } from '@kevincastle/citadel-react';
+import { InputTextArea } from '@kevcastles/citadel-react';
 
 export function Nota() {
   const [note, setNote] = useState('');
@@ -49,7 +49,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { InputTextArea } from '@kevincastle/citadel-vue';
+import { InputTextArea } from '@kevcastles/citadel-vue';
 
 const note = ref('');
 </script>

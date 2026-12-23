@@ -1,7 +1,7 @@
 {
-  "name": "@kevincastle/citadel-core",
+  "name": "@kevcastles/citadel-core",
   "version": "0.1.0",
-  "description": "Comportamiento sin framework compartido por @kevincastle/citadel-react y @kevincastle/citadel-vue.",
+  "description": "Comportamiento sin framework compartido por @kevcastles/citadel-react y @kevcastles/citadel-vue.",
   "license": "MIT",
   "repository": {
     "type": "git",

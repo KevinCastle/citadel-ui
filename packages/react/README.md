@@ -1,16 +1,16 @@
-# @kevincastle/citadel-react
+# @kevcastles/citadel-react
 
 Componentes React (18 o posterior) de CitadelUI, un sistema de diseño accesible y adaptable a cualquier marca.
 
 ```bash
-npm install @kevincastle/citadel-react @kevincastle/citadel-css
+npm install @kevcastles/citadel-react @kevcastles/citadel-css
 ```
 
 Importa los estilos una sola vez, en la entrada de la aplicación, y pon la clase `ds-root` en `<body>`:
 
 ```tsx
-import '@kevincastle/citadel-css';
-import { Button, SnackbarProvider, useSnackbar } from '@kevincastle/citadel-react';
+import '@kevcastles/citadel-css';
+import { Button, SnackbarProvider, useSnackbar } from '@kevcastles/citadel-react';
 
 function Save() {
   const { notify } = useSnackbar();

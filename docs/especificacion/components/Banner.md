@@ -34,7 +34,7 @@ React:
 
 ```tsx
 import { useRef, useState } from 'react';
-import { Banner, Button } from '@kevincastle/citadel-react';
+import { Banner, Button } from '@kevcastles/citadel-react';
 
 export function Guardado({ save }: { save: () => Promise<void> }) {
   const [failed, setFailed] = useState(false);
@@ -71,7 +71,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Banner, Button } from '@kevincastle/citadel-vue';
+import { Banner, Button } from '@kevcastles/citadel-vue';
 
 const props = defineProps<{ save: () => Promise<void> }>();
 const failed = ref(false);

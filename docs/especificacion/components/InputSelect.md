@@ -34,7 +34,7 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { InputSelect } from '@kevincastle/citadel-react';
+import { InputSelect } from '@kevcastles/citadel-react';
 
 const DAYS = [
   { value: 'mon', label: 'Lunes' },
@@ -52,7 +52,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { InputSelect } from '@kevincastle/citadel-vue';
+import { InputSelect } from '@kevcastles/citadel-vue';
 
 const DAYS = [
   { value: 'mon', label: 'Lunes' },

@@ -31,7 +31,7 @@ En una lista de entradas, cada fila ofrece «Editar» y «Borrar» como IconButt
 React:
 
 ```tsx
-import { IconButton, Tooltip } from '@kevincastle/citadel-react';
+import { IconButton, Tooltip } from '@kevcastles/citadel-react';
 
 export function BorrarFila({ onDelete }: { onDelete: () => void }) {
   return (
@@ -48,7 +48,7 @@ Vue:
 
 ```vue
 <script setup lang="ts">
-import { IconButton, Tooltip } from '@kevincastle/citadel-vue';
+import { IconButton, Tooltip } from '@kevcastles/citadel-vue';
 
 const emit = defineEmits<{ delete: [] }>();
 </script>

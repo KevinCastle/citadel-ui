@@ -1,20 +1,20 @@
-# @kevincastle/citadel-theme
+# @kevcastles/citadel-theme
 
 Genera temas para CitadelUI desde los colores de tu marca, con el contraste comprobado en los modos claro y oscuro.
 
 ```bash
-npx @kevincastle/citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
+npx @kevcastles/citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
 ```
 
 ```css
-@import '@kevincastle/citadel-css';
+@import '@kevcastles/citadel-css';
 @import './tema.css';
 ```
 
 También desde código, en el navegador o en Node:
 
 ```ts
-import { createTheme } from '@kevincastle/citadel-theme';
+import { createTheme } from '@kevcastles/citadel-theme';
 
 const theme = createTheme({ primary: '#0057B8', secondary: '#E4002B' });
 theme.css; // variables CSS del tema

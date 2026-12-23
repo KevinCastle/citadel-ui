@@ -2,7 +2,7 @@ import { contrast, hexToOklch } from './color';
 import { generateScale, nearestStep, STEPS, type Scale, type ScaleInput, type Step } from './scale';
 
 /**
- * Anclas de la paleta por defecto (foundations.md). Las escalas por defecto de @kevincastle/citadel-tokens
+ * Anclas de la paleta por defecto (foundations.md). Las escalas por defecto de @kevcastles/citadel-tokens
  * se generan desde aquí (scripts/default-scales.ts) y una prueba vigila que no se desincronicen.
  */
 export const DEFAULT_ANCHORS = {
@@ -242,7 +242,7 @@ export function schemeDeclarations(light: Record<RoleName, RoleValue>, dark: Rec
  * El modo lo decide el `color-scheme` heredado del contenedor más cercano con `data-ds-scheme` (o del
  * sistema), y los valores, el tema más cercano.
  *
- * @kevincastle/citadel-tokens los declara también en `[data-ds-scheme]`: hay minificadores (Lightning
+ * @kevcastles/citadel-tokens los declara también en `[data-ds-scheme]`: hay minificadores (Lightning
  * CSS, el de Vite) que sustituyen `light-dark()` por variables, y entonces el modo queda resuelto en el
  * elemento que declara el rol, no en el que lo usa. Al ser genéricos, repetirlos ahí no cambia de tema.
  */
@@ -261,7 +261,7 @@ export function themeToCss(theme: Pick<Theme, 'scales' | 'roles' | 'dark'>, sele
   lines.push(...schemeDeclarations(theme.roles, theme.dark?.roles), ...roleDeclarations({ dark: Boolean(theme.dark) }));
   // Un tema solo claro fija también los controles nativos en claro.
   if (!theme.dark) lines.push('  color-scheme: light;');
-  return `/* Generado por @kevincastle/citadel-theme */\n${selector} {\n${lines.join('\n')}\n}\n`;
+  return `/* Generado por @kevcastles/citadel-theme */\n${selector} {\n${lines.join('\n')}\n}\n`;
 }
 
 /** Informe legible de contraste, para consola. */

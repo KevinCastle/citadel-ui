@@ -34,7 +34,7 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { CheckBox } from '@kevincastle/citadel-react';
+import { CheckBox } from '@kevcastles/citadel-react';
 
 export function Tareas() {
   const [done, setDone] = useState(false);
@@ -55,7 +55,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { CheckBox } from '@kevincastle/citadel-vue';
+import { CheckBox } from '@kevcastles/citadel-vue';
 
 const done = ref(false);
 const notes = ref(true);

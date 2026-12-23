@@ -2,7 +2,7 @@
 import { computed, useId, watch } from 'vue';
 import * as tooltip from '@zag-js/tooltip';
 import { normalizeProps, useMachine } from '@zag-js/vue';
-import { keepDialogOnEscape } from '@kevincastle/citadel-core';
+import { keepDialogOnEscape } from '@kevcastles/citadel-core';
 import { joinIds } from './utils';
 
 defineOptions({ name: 'DsTooltip' });

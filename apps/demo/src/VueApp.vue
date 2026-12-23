@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import {
   Badge, Banner, Block, Button, CheckBox, InputSelect, InputText, InputTextArea, Modal, RadioButton, RadioGroup,
   Switch, Tooltip, useSnackbar,
-} from '@kevincastle/citadel-vue';
+} from '@kevcastles/citadel-vue';
 import { DAYS, INITIAL, fakeRequest, same, type Prefs } from './pilot';
 
 const { notify } = useSnackbar();

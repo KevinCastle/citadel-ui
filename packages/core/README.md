@@ -1,6 +1,6 @@
-# @kevincastle/citadel-core
+# @kevcastles/citadel-core
 
-Lógica sin framework que comparten `@kevincastle/citadel-react` y `@kevincastle/citadel-vue`.
+Lógica sin framework que comparten `@kevcastles/citadel-react` y `@kevcastles/citadel-vue`.
 
 Es una dependencia interna: se instala sola con esos paquetes y su API puede cambiar sin aviso.
 

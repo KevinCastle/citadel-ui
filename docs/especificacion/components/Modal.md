@@ -34,7 +34,7 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { Button, Modal } from '@kevincastle/citadel-react';
+import { Button, Modal } from '@kevcastles/citadel-react';
 
 export function Descartar({ onDiscard }: { onDiscard: () => void }) {
   const [open, setOpen] = useState(false);
@@ -64,7 +64,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Button, Modal, type ModalCloseReason } from '@kevincastle/citadel-vue';
+import { Button, Modal, type ModalCloseReason } from '@kevcastles/citadel-vue';
 
 const emit = defineEmits<{ discard: [] }>();
 const open = ref(false);

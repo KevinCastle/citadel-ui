@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-const load = (path) => readFile(fileURLToPath(import.meta.resolve(`@kevincastle/citadel-css/${path}`)), 'utf8');
+const load = (path) => readFile(fileURLToPath(import.meta.resolve(`@kevcastles/citadel-css/${path}`)), 'utf8');
 
 test('se puede importar por partes: tokens, base y componentes, cada uno en su capa', async () => {
   for (const [path, layer] of [['tokens.css', 'ds.tokens'], ['base.css', 'ds.base'], ['components/button.css', 'ds.components']]) {

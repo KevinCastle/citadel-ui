@@ -2,7 +2,7 @@ import {
   createContext, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { createSnackbarQueue, followTopModal, type SnackbarOptions } from '@kevincastle/citadel-core';
+import { createSnackbarQueue, followTopModal, type SnackbarOptions } from '@kevcastles/citadel-core';
 
 export interface SnackbarApi {
   /** Encola un aviso. Los duplicados consecutivos se agrupan. Devuelve su id. */

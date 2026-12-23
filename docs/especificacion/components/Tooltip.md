@@ -33,7 +33,7 @@ La ayuda de «Día de entrega» aclara que el resumen usa la zona horaria del es
 React:
 
 ```tsx
-import { Tooltip } from '@kevincastle/citadel-react';
+import { Tooltip } from '@kevcastles/citadel-react';
 
 export function Ayuda() {
   return (
@@ -48,7 +48,7 @@ Vue:
 
 ```vue
 <script setup lang="ts">
-import { Tooltip } from '@kevincastle/citadel-vue';
+import { Tooltip } from '@kevcastles/citadel-vue';
 </script>
 
 <template>

@@ -33,7 +33,7 @@ Junto al título, «Sin guardar» pasa a «Guardado» cuando el servidor confirm
 React:
 
 ```tsx
-import { Badge } from '@kevincastle/citadel-react';
+import { Badge } from '@kevcastles/citadel-react';
 
 export function Estado({ dirty }: { dirty: boolean }) {
   return <Badge tone={dirty ? 'attention' : 'positive'}>{dirty ? 'Sin guardar' : 'Guardado'}</Badge>;
@@ -44,7 +44,7 @@ Vue:
 
 ```vue
 <script setup lang="ts">
-import { Badge } from '@kevincastle/citadel-vue';
+import { Badge } from '@kevcastles/citadel-vue';
 
 defineProps<{ dirty: boolean }>();
 </script>

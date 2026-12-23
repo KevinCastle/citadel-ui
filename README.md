@@ -1,6 +1,6 @@
 # CitadelUI
 
-Design system personal, multi-framework (React, Vue, Astro y HTML). Se publica en npm bajo el usuario `@kevincastle`, con paquetes `@kevincastle/citadel-*`.
+Design system personal, multi-framework (React, Vue, Astro y HTML). Se publica en npm bajo el usuario `@kevcastles`, con paquetes `@kevcastles/citadel-*`.
 
 La especificación de los 13 componentes está en [docs/especificacion](docs/especificacion/README.md).
 
@@ -8,23 +8,23 @@ La especificación de los 13 componentes está en [docs/especificacion](docs/esp
 
 | Paquete | Qué contiene | Úsalo en |
 |---|---|---|
-| `@kevincastle/citadel-tokens` | Tokens en formato DTCG → variables CSS, JS/TS y JSON (Style Dictionary) | Cualquier lado |
-| `@kevincastle/citadel-css` | Estilos de componentes en `@layer ds.*`, por clases `ds-*` y `data-*` | HTML, Astro, React, Vue |
-| `@kevincastle/citadel-react` | Componentes React (≥18) | React |
-| `@kevincastle/citadel-vue` | Componentes Vue 3.5 (SFC, `v-model`) | Vue, islas de Astro |
-| `@kevincastle/citadel-core` | Lógica sin framework compartida por los adaptadores (cola del Snackbar, utilidades) | Interno (dependencia de react/vue) |
-| `@kevincastle/citadel-theme` | Genera temas (white label): escalas OKLCH y roles con contraste verificado. API + CLI `citadel-theme` | Build del proyecto o navegador |
+| `@kevcastles/citadel-tokens` | Tokens en formato DTCG → variables CSS, JS/TS y JSON (Style Dictionary) | Cualquier lado |
+| `@kevcastles/citadel-css` | Estilos de componentes en `@layer ds.*`, por clases `ds-*` y `data-*` | HTML, Astro, React, Vue |
+| `@kevcastles/citadel-react` | Componentes React (≥18) | React |
+| `@kevcastles/citadel-vue` | Componentes Vue 3.5 (SFC, `v-model`) | Vue, islas de Astro |
+| `@kevcastles/citadel-core` | Lógica sin framework compartida por los adaptadores (cola del Snackbar, utilidades) | Interno (dependencia de react/vue) |
+| `@kevcastles/citadel-theme` | Genera temas (white label): escalas OKLCH y roles con contraste verificado. API + CLI `citadel-theme` | Build del proyecto o navegador |
 
-Los componentes de React y Vue **no importan CSS**: el consumidor importa `@kevincastle/citadel-css` una vez. Así lo estático (botón, campo, bloque) funciona también en Astro sin hidratar, con el mismo marcado (ver `apps/demo/html.html`).
+Los componentes de React y Vue **no importan CSS**: el consumidor importa `@kevcastles/citadel-css` una vez. Así lo estático (botón, campo, bloque) funciona también en Astro sin hidratar, con el mismo marcado (ver `apps/demo/html.html`).
 
 Como todo vive en capas (`ds.tokens`, `ds.base`, `ds.components`), cualquier estilo del consumidor sin capa gana sin necesidad de `!important`.
 
 Para cargar solo lo que usas, importa los tokens, la base y cada componente desde el mismo paquete:
 
 ```css
-@import '@kevincastle/citadel-css/tokens.css';
-@import '@kevincastle/citadel-css/base.css';
-@import '@kevincastle/citadel-css/components/button.css';
+@import '@kevcastles/citadel-css/tokens.css';
+@import '@kevcastles/citadel-css/base.css';
+@import '@kevcastles/citadel-css/components/button.css';
 ```
 
 Usa ese `tokens.css` y no el de `citadel-tokens`, que va sin capa: ganaría a `base.css` y anularía el ajuste de movimiento reducido.
@@ -32,9 +32,9 @@ Usa ese `tokens.css` y no el de `citadel-tokens`, que va sin capa: ganaría a `b
 ## Instalación y uso
 
 ```bash
-npm install @kevincastle/citadel-react @kevincastle/citadel-css   # React
-npm install @kevincastle/citadel-vue @kevincastle/citadel-css     # Vue
-npm install @kevincastle/citadel-css                              # HTML o Astro, solo clases
+npm install @kevcastles/citadel-react @kevcastles/citadel-css   # React
+npm install @kevcastles/citadel-vue @kevcastles/citadel-css     # Vue
+npm install @kevcastles/citadel-css                              # HTML o Astro, solo clases
 ```
 
 `citadel-css` es una dependencia *peer* de los paquetes de React y Vue: instálalo junto a ellos e impórtalo una sola vez, en la entrada de la aplicación. Pon la clase `ds-root` en `<body>` para aplicar la tipografía y el fondo del sistema.
@@ -45,10 +45,10 @@ npm install @kevincastle/citadel-css                              # HTML o Astro
 
 ```tsx
 // main.tsx
-import '@kevincastle/citadel-css';
+import '@kevcastles/citadel-css';
 import { useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, InputText, SnackbarProvider, useSnackbar } from '@kevincastle/citadel-react';
+import { Button, InputText, SnackbarProvider, useSnackbar } from '@kevcastles/citadel-react';
 
 function App() {
   const { notify } = useSnackbar();
@@ -78,9 +78,9 @@ createRoot(document.getElementById('app')!).render(
 
 ```ts
 // main.ts
-import '@kevincastle/citadel-css';
+import '@kevcastles/citadel-css';
 import { createApp, h } from 'vue';
-import { SnackbarProvider } from '@kevincastle/citadel-vue';
+import { SnackbarProvider } from '@kevcastles/citadel-vue';
 import App from './App.vue';
 
 createApp({ render: () => h(SnackbarProvider, null, () => h(App)) }).mount('#app');
@@ -90,7 +90,7 @@ createApp({ render: () => h(SnackbarProvider, null, () => h(App)) }).mount('#app
 <!-- App.vue -->
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Button, InputText, useSnackbar } from '@kevincastle/citadel-vue';
+import { Button, InputText, useSnackbar } from '@kevcastles/citadel-vue';
 
 const { notify } = useSnackbar();
 const name = ref('');
@@ -109,7 +109,7 @@ const name = ref('');
 ```astro
 ---
 // src/pages/index.astro
-import '@kevincastle/citadel-css';
+import '@kevcastles/citadel-css';
 ---
 <html lang="es">
   <head>
@@ -129,7 +129,7 @@ import '@kevincastle/citadel-css';
 </html>
 ```
 
-En HTML sin compilación, el marcado es el mismo: quita el bloque entre `---` y enlaza una copia de `node_modules/@kevincastle/citadel-css/dist/index.css` con `<link rel="stylesheet">`. Las clases dan el aspecto; el comportamiento de Snackbar, Tooltip y Modal lo ponen los paquetes de React y Vue.
+En HTML sin compilación, el marcado es el mismo: quita el bloque entre `---` y enlaza una copia de `node_modules/@kevcastles/citadel-css/dist/index.css` con `<link rel="stylesheet">`. Las clases dan el aspecto; el comportamiento de Snackbar, Tooltip y Modal lo ponen los paquetes de React y Vue.
 
 **Componentes de Vue en Astro:** úsalos dentro de un `.vue` propio y pon ese componente en la página (`<Preferencias client:load />`). Si los escribes directamente en un `.astro` funcionan igual, pero `astro check` rechaza sus props: no entiende los tipos que `vue-tsc` genera para los componentes con slots.
 
@@ -145,11 +145,11 @@ Los colores tienen dos niveles:
 Sin tema, se usa la paleta de foundations.md. Para una marca propia:
 
 ```bash
-npx @kevincastle/citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
+npx @kevcastles/citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
 ```
 
 ```css
-@import '@kevincastle/citadel-css';
+@import '@kevcastles/citadel-css';
 @import './tema.css';   /* sin capa: gana sobre los tokens por defecto */
 ```
 
@@ -163,7 +163,7 @@ npx @kevincastle/citadel-theme --primary "#0057B8" --secondary "#E4002B" --out s
 Temas acotados a una sección (varias marcas en una página):
 
 ```bash
-npx @kevincastle/citadel-theme --primary "#C2410C" --selector '[data-ds-theme="acme"]'
+npx @kevcastles/citadel-theme --primary "#C2410C" --selector '[data-ds-theme="acme"]'
 ```
 
 ```html
@@ -197,7 +197,7 @@ En modo oscuro, `createTheme`:
 
 Solo modo claro: `createTheme({ schemes: 'light' })` o `citadel-theme --light-only`. El CSS lleva valores simples y `color-scheme: light`. Para la paleta por defecto, pon `data-ds-scheme="light"` en `<html>`.
 
-Las pruebas de `@kevincastle/citadel-tokens` verifican el contraste en los dos modos (incluidos los tintes de Badge y Banner y la inversión de Tooltip y Snackbar). `@kevincastle/citadel-tokens` publica también `tokens-dark.json` con los valores finales del modo oscuro; `tokens.js` y `tokens.json` siguen siendo los del claro.
+Las pruebas de `@kevcastles/citadel-tokens` verifican el contraste en los dos modos (incluidos los tintes de Badge y Banner y la inversión de Tooltip y Snackbar). `@kevcastles/citadel-tokens` publica también `tokens-dark.json` con los valores finales del modo oscuro; `tokens.js` y `tokens.json` siguen siendo los del claro.
 
 ## Comandos
 
@@ -228,7 +228,7 @@ La licencia es MIT ([LICENSE](LICENSE)). El CSS compilado incluye iconos de Phos
 
 ## Decisiones
 
-- **Comportamiento:** Zag.js solo para Tooltip (posicionamiento, retrasos, Escape, hover y foco). Modal con `<dialog>` nativo: trampa de foco, `inert` del fondo y Escape los da el navegador. Snackbar con cola propia en `@kevincastle/citadel-core`: el toast de Zag anida regiones vivas (riesgo de doble anuncio), no agrupa duplicados y trae textos en inglés; la cola propia son ~100 líneas probadas. Switch nativo (`<input type="checkbox" role="switch">`): el switch de Zag es un checkbox oculto sin `role="switch"`, así que no aportaba nada y el nativo funciona sin JS en Astro.
+- **Comportamiento:** Zag.js solo para Tooltip (posicionamiento, retrasos, Escape, hover y foco). Modal con `<dialog>` nativo: trampa de foco, `inert` del fondo y Escape los da el navegador. Snackbar con cola propia en `@kevcastles/citadel-core`: el toast de Zag anida regiones vivas (riesgo de doble anuncio), no agrupa duplicados y trae textos en inglés; la cola propia son ~100 líneas probadas. Switch nativo (`<input type="checkbox" role="switch">`): el switch de Zag es un checkbox oculto sin `role="switch"`, así que no aportaba nada y el nativo funciona sin JS en Astro.
 - **TypeScript 6.0** en vez de 7: `vue-tsc` y `tsup` todavía dependen de la API JS del compilador.
 - **Contraste:** `packages/tokens/test` comprueba los objetivos de `foundations.md` con los valores reales; cambiar un color que los incumpla rompe `pnpm test`.
 - **Iconos:** Phosphor (MIT). Los internos (tonos del Banner, error de campo, marca del CheckBox, cerrar del Snackbar) se escriben en `src` como `phosphor('nombre', 'grosor')` y `packages/css/build.mjs` los sustituye por el SVG de `@phosphor-icons/core`, así que no hay dependencia en tiempo de ejecución. Los iconos que pase el consumidor (Button `icon`, IconButton) se aceptan como elemento o slot; se recomienda `@phosphor-icons/react` / `@phosphor-icons/vue`. La flecha del select sigue dibujada con degradados para tomar el color del tema.
@@ -303,7 +303,7 @@ Componentes y ampliaciones que el catálogo de 13 no cubre. No forman parte de l
 - `Sheet`: un solo componente de hoja sobre la base de `<dialog>` del Modal, con `placement="bottom"` (BottomSheet en móvil) o `"end"` (Drawer lateral).
 
 **Paquetes opcionales**
-- `RichTextEditor` (TipTap): en un paquete aparte (p. ej. `@kevincastle/citadel-rich-text`) para no obligar a instalar TipTap.
+- `RichTextEditor` (TipTap): en un paquete aparte (p. ej. `@kevcastles/citadel-rich-text`) para no obligar a instalar TipTap.
 
 ### Estructura de página (candidatos para un paquete o sección «layout»)
 
@@ -323,7 +323,7 @@ Componentes y ampliaciones que el catálogo de 13 no cubre. No forman parte de l
 - [x] Pruebas en navegador real (Chromium, Firefox y WebKit): foco, capa superior, Tooltip, axe en claro y oscuro, 320 px
 - [ ] Colores forzados: cada componente tiene su regla y una prueba en Chromium con la emulación comprueba los límites; falta verlo en Windows con contraste alto
 - [x] Fase 3: InputTextArea, InputSelect, CheckBox, RadioButton (+ RadioGroup), Switch, Badge
-- [x] Temas: escalas + roles, `@kevincastle/citadel-theme` (API, CLI), temas por sección
+- [x] Temas: escalas + roles, `@kevcastles/citadel-theme` (API, CLI), temas por sección
 - [x] Modo claro y oscuro: automático por sistema, forzado con `data-ds-scheme`, en temas propios y por sección
 - [x] Fase 4: Banner, Snackbar, Modal, Tooltip; piloto completo en React y Vue
 - [x] Button: énfasis `secondary`, `quiet` y `critical`, tamaño `sm`, `block`, icono; IconButton; Modal `confirmEmphasis`

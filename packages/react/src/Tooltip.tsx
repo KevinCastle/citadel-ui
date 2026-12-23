@@ -1,7 +1,7 @@
 import { Children, cloneElement, isValidElement, useEffect, useId, type ReactElement } from 'react';
 import * as tooltip from '@zag-js/tooltip';
 import { mergeProps, normalizeProps, useMachine } from '@zag-js/react';
-import { keepDialogOnEscape } from '@kevincastle/citadel-core';
+import { keepDialogOnEscape } from '@kevcastles/citadel-core';
 import { joinIds } from './utils';
 
 export interface TooltipProps {

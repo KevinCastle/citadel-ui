@@ -1,6 +1,6 @@
 // Estado común de la demo: modo (Sistema / Claro / Oscuro) y marca. Se guardan entre páginas.
 // site-chrome.ts los aplica antes de pintar, con un script en el <head>.
-import { createTheme, type Theme } from '@kevincastle/citadel-theme';
+import { createTheme, type Theme } from '@kevcastles/citadel-theme';
 
 const SCHEME_KEY = 'citadel-demo-scheme';
 const BRAND_KEY = 'citadel-demo-brand';

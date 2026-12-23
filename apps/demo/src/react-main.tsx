@@ -1,5 +1,4 @@
-import '@kevincastle/citadel-css';
-import './demo.css';
+// El CSS lo carga react.html (css-entry.css), para que la página no parpadee sin estilos.
 import { StrictMode, useRef, useState, type FormEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import {

@@ -1,0 +1,79 @@
+/* Marco común de la demo: banda de color, cabecera y títulos. */
+:root {
+  --page-width: 75rem;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --font-display: Grenze, Georgia, serif;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+a { color: var(--ds-color-accent); text-underline-offset: 0.2em; }
+a:focus-visible { outline: var(--ds-focus-width) solid var(--ds-color-focus); outline-offset: var(--ds-focus-offset); border-radius: 2px; }
+
+/* Banda de marca: accent de fondo y on-accent de texto, el par que createTheme garantiza. */
+.band {
+  background: var(--ds-color-accent);
+  color: var(--ds-color-on-accent);
+}
+.band a { color: inherit; }
+/* focus no se distingue sobre accent: aquí el anillo toma el color del texto */
+.band a:focus-visible, .site-header .ds-select:focus-visible { outline-color: var(--ds-color-on-accent); }
+
+.site-header, .band__title {
+  box-sizing: border-box;
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding-inline: var(--page-gutter);
+}
+.site-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-2) var(--ds-space-5);
+  padding-block: var(--ds-space-4);
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-inline-end: auto;
+  font: 600 1.875rem/1 var(--font-display);
+  text-decoration: none;
+}
+.logo svg, .site-footer__logo svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 var(--ds-space-4); }
+.site-header nav a { padding-block: 0.625rem; font-size: var(--ds-font-size-label); text-decoration: none; }
+.site-header nav a:hover { text-decoration: underline; }
+.site-header nav a[aria-current='page'] { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; }
+.site-scheme { display: flex; align-items: center; gap: var(--ds-space-2); font-size: var(--ds-font-size-label); }
+.site-scheme .ds-select { width: auto; border-color: transparent; }
+@media (max-width: 54rem) {
+  .site-header nav { order: 1; flex-basis: 100%; }
+}
+
+.band__title { padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2rem, 5vw, 3.5rem); }
+.band__title h1 { margin: 0; font: 600 clamp(2.5rem, 7vw, 4.5rem)/0.95 var(--font-display); letter-spacing: -0.01em; }
+.band__title p { max-width: 36rem; margin: var(--ds-space-4) 0 0; font-size: 1.125rem; }
+/* El piloto usa un solo eje de lectura: el título se alinea con él */
+[data-page='react'] .band__title, [data-page='vue'] .band__title { max-width: calc(var(--ds-size-content-max) + 2 * var(--page-gutter)); }
+
+.demo {
+  box-sizing: border-box;
+  max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: var(--ds-space-6) var(--page-gutter) 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+[data-page='react'] .demo, [data-page='vue'] .demo { max-width: calc(var(--ds-size-content-max) + 2 * var(--page-gutter)); }
+.demo form { display: contents; }
+.demo #app { display: flex; flex-direction: column; gap: var(--ds-space-5); }
+.demo #app > p { margin: 0; }
+@media (min-width: 64rem) {
+  [data-page='html'] .demo { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; align-items: start; }
+  [data-page='html'] .demo > :first-child { grid-row: span 2; }
+}

@@ -3,16 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CitadelUI · demo</title>
-    <link rel="stylesheet" href="/src/css-entry.css" />
-    <script>try{var s=localStorage.getItem('citadel-demo-scheme');if(s==='light'||s==='dark')document.documentElement.dataset.dsScheme=s}catch(e){}</script>
-    <script type="module" src="/src/scheme.ts"></script>
+    <title>Citadel · Sistema de diseño</title>
+    <meta name="description" content="Catorce componentes accesibles para React, Vue, Astro y HTML que se adaptan a cualquier marca." />
+    <!-- site:head -->
   </head>
-  <body class="ds-root">
-    <main class="demo">
-      <h1>CitadelUI · fase 2</h1>
-      <nav aria-label="Variantes"><a href="./index.html">Inicio</a><a href="./html.html">HTML + CSS</a><a href="./react.html">React</a><a href="./vue.html">Vue</a><a href="./tema.html">Temas</a></nav>
-      <p>El mismo formulario piloto (Button, InputText y Block) en tres variantes. Las tres usan el mismo CSS.</p>
-    </main>
+  <body class="ds-root" data-page="index">
+    <div class="band band--home">
+    <!-- site:header -->
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/home-main.tsx"></script>
   </body>
 </html>

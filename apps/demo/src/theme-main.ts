@@ -1,4 +1,5 @@
 import { createTheme, isHex, SCALE_NAMES, STEPS, type ScaleName } from '@kevincastle/citadel-theme';
+import { applyBrand, getBrand } from './site';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const fields = { primary: $<HTMLInputElement>('primary'), secondary: $<HTMLInputElement>('secondary'), neutral: $<HTMLInputElement>('neutral') };
@@ -31,8 +32,7 @@ function render() {
   }
   error.hidden = true;
 
-  const theme = createTheme({ primary: value('primary'), secondary: value('secondary'), neutral: value('neutral') });
-  $('theme-global').textContent = theme.css;
+  const theme = applyBrand({ primary: value('primary'), secondary: value('secondary'), neutral: value('neutral') });
   $('css').textContent = theme.css;
 
   // Escalas, marcando qué paso usa cada rol
@@ -96,5 +96,14 @@ document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((button) =
     render();
   });
 });
+
+// La marca elegida en la portada (o en una visita anterior) llega rellena
+const saved = getBrand();
+for (const name of Object.keys(fields) as ScaleName[]) {
+  const color = saved[name];
+  if (!color) continue;
+  fields[name].value = color;
+  swatches[name].value = color.toLowerCase();
+}
 
 render();

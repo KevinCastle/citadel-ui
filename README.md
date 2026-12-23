@@ -327,4 +327,5 @@ Componentes y ampliaciones que el catálogo de 13 no cubre. No forman parte de l
 - [x] Modo claro y oscuro: automático por sistema, forzado con `data-ds-scheme`, en temas propios y por sección
 - [x] Fase 4: Banner, Snackbar, Modal, Tooltip; piloto completo en React y Vue
 - [x] Button: énfasis `secondary`, `quiet` y `critical`, tamaño `sm`, `block`, icono; IconButton; Modal `confirmEmphasis`
-- [ ] Fase 5: consumo desde un proyecto externo, VoiceOver, publicación
+- [x] Fase 5: consumo desde un proyecto externo y publicación en npm
+- [ ] Revisión con VoiceOver

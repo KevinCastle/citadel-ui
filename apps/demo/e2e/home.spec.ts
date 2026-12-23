@@ -67,3 +67,11 @@ test('un tema guardado con un CSS antiguo se regenera al cargar', async ({ page 
   await page.goto('/index.html');
   await expect.poll(() => hero(page)).toBe('rgb(11, 79, 214)');
 });
+
+test('cada tecnología muestra los paquetes que hay que instalar', async ({ page }) => {
+  await page.goto('/index.html');
+  const command = page.locator('.install code');
+  await expect(command).toHaveText('npm install @kevcastles/citadel-react @kevcastles/citadel-css');
+  await page.getByRole('button', { name: 'Vue', exact: true }).click();
+  await expect(command).toHaveText('npm install @kevcastles/citadel-vue @kevcastles/citadel-css');
+});

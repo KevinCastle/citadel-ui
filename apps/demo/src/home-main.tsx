@@ -334,7 +334,11 @@ function Start() {
             <Button key={s.name} emphasis={i === current ? 'primary' : 'secondary'} aria-pressed={i === current} onClick={() => setCurrent(i)}>{s.name}</Button>
           ))}
         </div>
-        <p className="start__note">Los paquetes aún no están publicados en npm. Por ahora se usan dentro de este repositorio. <a href={snippet.page}>Abrir la demo de {snippet.demo}</a></p>
+        <div className="install">
+          <code>{snippet.install}</code>
+          <IconButton size="sm" label="Copiar el comando de instalación" onClick={() => copy(snippet.install, 'Comando copiado')}><Icon d={COPY} /></IconButton>
+        </div>
+        <p className="start__note"><a href={snippet.page}>Abrir la demo de {snippet.demo}</a></p>
       </div>
       <div className="code" data-ds-scheme="dark">
         <div className="code__bar">

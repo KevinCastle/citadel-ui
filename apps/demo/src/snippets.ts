@@ -1,6 +1,7 @@
 // Ejemplos de la portada. Son los del README, reducidos a un campo y un botón.
 export const SNIPPETS = [
   {
+    install: 'npm install @kevcastles/citadel-react @kevcastles/citadel-css',
     name: 'React', file: 'Preferencias.tsx', demo: 'React', page: './react.html',
     code: `import '@kevcastles/citadel-css';
 import { useState } from 'react';
@@ -25,6 +26,7 @@ export function Preferencias() {
 }`,
   },
   {
+    install: 'npm install @kevcastles/citadel-vue @kevcastles/citadel-css',
     name: 'Vue', file: 'Preferencias.vue', demo: 'Vue', page: './vue.html',
     code: `<script setup lang="ts">
 import '@kevcastles/citadel-css';
@@ -48,6 +50,7 @@ const name = ref('');
 </template>`,
   },
   {
+    install: 'npm install @kevcastles/citadel-css',
     name: 'Astro', file: 'preferencias.astro', demo: 'HTML', page: './html.html',
     code: `---
 import '@kevcastles/citadel-css';
@@ -67,6 +70,7 @@ import '@kevcastles/citadel-css';
 </body>`,
   },
   {
+    install: 'npm install @kevcastles/citadel-css',
     name: 'HTML', file: 'preferencias.html', demo: 'HTML', page: './html.html',
     code: `<link rel="stylesheet" href="citadel.css" />
 

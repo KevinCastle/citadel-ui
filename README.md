@@ -31,8 +31,6 @@ Usa ese `tokens.css` y no el de `citadel-tokens`, que va sin capa: ganaría a `b
 
 ## Instalación y uso
 
-> Los paquetes **todavía no están publicados en npm**: estos comandos funcionarán a partir de la primera publicación. Hoy solo se usan dentro de este monorepo (ver `apps/demo`).
-
 ```bash
 npm install @kevincastle/citadel-react @kevincastle/citadel-css   # React
 npm install @kevincastle/citadel-vue @kevincastle/citadel-css     # Vue
@@ -147,7 +145,7 @@ Los colores tienen dos niveles:
 Sin tema, se usa la paleta de foundations.md. Para una marca propia:
 
 ```bash
-npx citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
+npx @kevincastle/citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
 ```
 
 ```css
@@ -165,7 +163,7 @@ npx citadel-theme --primary "#0057B8" --secondary "#E4002B" --out src/tema.css
 Temas acotados a una sección (varias marcas en una página):
 
 ```bash
-npx citadel-theme --primary "#C2410C" --selector '[data-ds-theme="acme"]'
+npx @kevincastle/citadel-theme --primary "#C2410C" --selector '[data-ds-theme="acme"]'
 ```
 
 ```html

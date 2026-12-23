@@ -1,7 +1,7 @@
 {
-  "name": "@kevincastle/citadel-react",
+  "name": "@kevcastles/citadel-react",
   "version": "0.1.0",
-  "description": "Componentes React del design system. Importa también @kevincastle/citadel-css.",
+  "description": "Componentes React del design system. Importa también @kevcastles/citadel-css.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -28,12 +28,12 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@kevincastle/citadel-css": "workspace:^",
+    "@kevcastles/citadel-css": "workspace:^",
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@kevincastle/citadel-css": "workspace:^",
+    "@kevcastles/citadel-css": "workspace:^",
     "@testing-library/react": "^16.3.3",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -42,7 +42,7 @@
     "tsup": "^9.0.0"
   },
   "dependencies": {
-    "@kevincastle/citadel-core": "workspace:^",
+    "@kevcastles/citadel-core": "workspace:^",
     "@zag-js/react": "^1.49.2",
     "@zag-js/tooltip": "^1.49.2"
   }

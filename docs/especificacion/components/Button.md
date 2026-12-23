@@ -35,7 +35,7 @@ Usar button nativo. Enter y Espacio activan. Si la operación empieza con foco, 
 React:
 
 ```tsx
-import { Button } from '@kevincastle/citadel-react';
+import { Button } from '@kevcastles/citadel-react';
 
 export function Acciones({ saving, onDiscard }: { saving: boolean; onDiscard: () => void }) {
   return (
@@ -53,7 +53,7 @@ Vue:
 
 ```vue
 <script setup lang="ts">
-import { Button } from '@kevincastle/citadel-vue';
+import { Button } from '@kevcastles/citadel-vue';
 
 defineProps<{ saving: boolean }>();
 const emit = defineEmits<{ discard: [] }>();

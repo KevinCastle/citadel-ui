@@ -33,7 +33,7 @@ Con título puede ser section etiquetada por su encabezado. Usar div si solo agr
 React:
 
 ```tsx
-import { Block, Button, InputText } from '@kevincastle/citadel-react';
+import { Block, Button, InputText } from '@kevcastles/citadel-react';
 
 export function Contenido() {
   return (
@@ -48,7 +48,7 @@ Vue:
 
 ```vue
 <script setup lang="ts">
-import { Block, Button, InputText } from '@kevincastle/citadel-vue';
+import { Block, Button, InputText } from '@kevcastles/citadel-vue';
 </script>
 
 <template>

@@ -227,16 +227,16 @@ importers:
       '@fontsource/grenze':
         specifier: ^5.3.1
         version: 5.3.1
-      '@kevincastle/citadel-css':
+      '@kevcastles/citadel-css':
         specifier: workspace:*
         version: link:../../packages/css
-      '@kevincastle/citadel-react':
+      '@kevcastles/citadel-react':
         specifier: workspace:*
         version: link:../../packages/react
-      '@kevincastle/citadel-theme':
+      '@kevcastles/citadel-theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@kevincastle/citadel-vue':
+      '@kevcastles/citadel-vue':
         specifier: workspace:*
         version: link:../../packages/vue
       react:
@@ -288,7 +288,7 @@ importers:
 
   packages/css:
     dependencies:
-      '@kevincastle/citadel-tokens':
+      '@kevcastles/citadel-tokens':
         specifier: workspace:^
         version: link:../tokens
     devDependencies:
@@ -298,7 +298,7 @@ importers:
 
   packages/react:
     dependencies:
-      '@kevincastle/citadel-core':
+      '@kevcastles/citadel-core':
         specifier: workspace:^
         version: link:../core
       '@zag-js/react':
@@ -308,7 +308,7 @@ importers:
         specifier: ^1.49.2
         version: 1.49.2
     devDependencies:
-      '@kevincastle/citadel-css':
+      '@kevcastles/citadel-css':
         specifier: workspace:^
         version: link:../css
       '@testing-library/react':
@@ -341,7 +341,7 @@ importers:
 
   packages/tokens:
     devDependencies:
-      '@kevincastle/citadel-theme':
+      '@kevcastles/citadel-theme':
         specifier: workspace:^
         version: link:../theme
       style-dictionary:
@@ -350,7 +350,7 @@ importers:
 
   packages/vue:
     dependencies:
-      '@kevincastle/citadel-core':
+      '@kevcastles/citadel-core':
         specifier: workspace:^
         version: link:../core
       '@zag-js/tooltip':
@@ -360,7 +360,7 @@ importers:
         specifier: ^1.49.2
         version: 1.49.2(vue@3.5.47(typescript@6.0.3))
     devDependencies:
-      '@kevincastle/citadel-css':
+      '@kevcastles/citadel-css':
         specifier: workspace:^
         version: link:../css
       '@testing-library/vue':

@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import StyleDictionary from 'style-dictionary';
-import { STATUS_COLORS, createTheme, roleDeclarations, schemeDeclarations } from '@kevincastle/citadel-theme';
+import { STATUS_COLORS, createTheme, roleDeclarations, schemeDeclarations } from '@kevcastles/citadel-theme';
 
 const sd = new StyleDictionary({
   source: ['src/**/*.json'],
@@ -41,11 +41,11 @@ await sd.buildAllPlatforms();
 // - :root y [data-ds-theme]: valor de cada rol por modo (--ds-light-*, --ds-dark-*), para que una sección
 //   con su propio tema los recalcule desde sus escalas (var() se resuelve donde se declara).
 // - además, [data-ds-scheme]: los roles, light-dark(var(--ds-light-*), var(--ds-dark-*)). El modo lo decide
-//   color-scheme (ver @kevincastle/citadel-css, base.css). Declararlos también donde cambia el modo es
+//   color-scheme (ver @kevcastles/citadel-css, base.css). Declararlos también donde cambia el modo es
 //   necesario cuando un minificador sustituye light-dark() por variables (ver roleDeclarations).
 //   Los valores por modo no van aquí: devolverían la sección al tema por defecto.
-// Los valores claros salen de color.json (Style Dictionary) y los oscuros de @kevincastle/citadel-theme con las
-// escalas por defecto; una prueba de @kevincastle/citadel-theme vigila que ambos coincidan con createTheme().
+// Los valores claros salen de color.json (Style Dictionary) y los oscuros de @kevcastles/citadel-theme con las
+// escalas por defecto; una prueba de @kevcastles/citadel-theme vigila que ambos coincidan con createTheme().
 const ROLE = /^\s*--ds-color-/;
 const raw = await readFile('dist/tokens.css', 'utf8');
 const body = raw.slice(raw.indexOf('{') + 1, raw.lastIndexOf('}')).split('\n').filter((l) => l.trim());

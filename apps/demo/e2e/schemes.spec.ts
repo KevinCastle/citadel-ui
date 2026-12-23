@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createTheme, type RoleName, type Theme } from '@kevincastle/citadel-theme';
+import { createTheme, type RoleName, type Theme } from '@kevcastles/citadel-theme';
 import { expect, test } from '@playwright/test';
 import { build } from 'vite';
 

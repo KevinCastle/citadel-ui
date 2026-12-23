@@ -68,7 +68,7 @@ describe('createTheme', () => {
     });
   });
 
-  it('las escalas por defecto de @kevincastle/citadel-tokens están sincronizadas con DEFAULT_ANCHORS', () => {
+  it('las escalas por defecto de @kevcastles/citadel-tokens están sincronizadas con DEFAULT_ANCHORS', () => {
     const tokens = JSON.parse(readFileSync(new URL('../../tokens/src/scale.json', import.meta.url), 'utf8'));
     for (const name of SCALE_NAMES) {
       const scale = generateScale(DEFAULT_ANCHORS[name]);
@@ -173,14 +173,14 @@ describe('modo oscuro', () => {
     expect(css.match(/\{/g)).toHaveLength(1);
   });
 
-  it('los roles claros de @kevincastle/citadel-tokens (color.json) coinciden con el tema por defecto', () => {
+  it('los roles claros de @kevcastles/citadel-tokens (color.json) coinciden con el tema por defecto', () => {
     const light = JSON.parse(readFileSync(new URL('../../tokens/dist/tokens.json', import.meta.url), 'utf8')).color;
     const theme = createTheme();
     for (const [name, value] of Object.entries(theme.colors)) expect(light[name].toLowerCase()).toBe(value.toLowerCase());
     for (const [name, value] of Object.entries(STATUS_COLORS.light)) expect(light[name].toLowerCase()).toBe(value.toLowerCase());
   });
 
-  it('@kevincastle/citadel-tokens usa los mismos roles oscuros que el tema por defecto', () => {
+  it('@kevcastles/citadel-tokens usa los mismos roles oscuros que el tema por defecto', () => {
     const dark = JSON.parse(readFileSync(new URL('../../tokens/dist/tokens-dark.json', import.meta.url), 'utf8')).color;
     const theme = createTheme();
     for (const [name, value] of Object.entries(theme.dark!.colors)) expect(dark[name]).toBe(value);

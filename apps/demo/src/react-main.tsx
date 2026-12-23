@@ -4,7 +4,7 @@ import { createRoot } from 'react-dom/client';
 import {
   Badge, Banner, Block, Button, CheckBox, InputSelect, InputText, InputTextArea, Modal, RadioButton, RadioGroup,
   SnackbarProvider, Switch, Tooltip, useSnackbar,
-} from '@kevincastle/citadel-react';
+} from '@kevcastles/citadel-react';
 import { DAYS, INITIAL, fakeRequest, same, type Prefs } from './pilot';
 
 function App() {

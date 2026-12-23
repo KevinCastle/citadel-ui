@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useId, useSlots, watch } from 'vue';
-import { getOpener } from '@kevincastle/citadel-core';
+import { getOpener } from '@kevcastles/citadel-core';
 import Button from './Button.vue';
 
 defineOptions({ name: 'DsModal' });

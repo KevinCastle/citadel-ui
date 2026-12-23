@@ -1,1 +1,1 @@
-export { joinIds } from '@kevincastle/citadel-core';
+export { joinIds } from '@kevcastles/citadel-core';

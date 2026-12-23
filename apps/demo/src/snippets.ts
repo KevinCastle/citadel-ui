@@ -2,9 +2,9 @@
 export const SNIPPETS = [
   {
     name: 'React', file: 'Preferencias.tsx', demo: 'React', page: './react.html',
-    code: `import '@kevincastle/citadel-css';
+    code: `import '@kevcastles/citadel-css';
 import { useState } from 'react';
-import { Button, InputText } from '@kevincastle/citadel-react';
+import { Button, InputText } from '@kevcastles/citadel-react';
 
 export function Preferencias() {
   const [name, setName] = useState('');
@@ -27,9 +27,9 @@ export function Preferencias() {
   {
     name: 'Vue', file: 'Preferencias.vue', demo: 'Vue', page: './vue.html',
     code: `<script setup lang="ts">
-import '@kevincastle/citadel-css';
+import '@kevcastles/citadel-css';
 import { ref } from 'vue';
-import { Button, InputText } from '@kevincastle/citadel-vue';
+import { Button, InputText } from '@kevcastles/citadel-vue';
 
 const name = ref('');
 </script>
@@ -50,7 +50,7 @@ const name = ref('');
   {
     name: 'Astro', file: 'preferencias.astro', demo: 'HTML', page: './html.html',
     code: `---
-import '@kevincastle/citadel-css';
+import '@kevcastles/citadel-css';
 ---
 <body class="ds-root">
   <form method="post">

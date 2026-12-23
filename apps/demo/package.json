@@ -11,10 +11,10 @@
   },
   "dependencies": {
     "@fontsource/grenze": "^5.3.1",
-    "@kevincastle/citadel-css": "workspace:*",
-    "@kevincastle/citadel-react": "workspace:*",
-    "@kevincastle/citadel-theme": "workspace:*",
-    "@kevincastle/citadel-vue": "workspace:*",
+    "@kevcastles/citadel-css": "workspace:*",
+    "@kevcastles/citadel-react": "workspace:*",
+    "@kevcastles/citadel-theme": "workspace:*",
+    "@kevcastles/citadel-vue": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vue": "^3.5.47"

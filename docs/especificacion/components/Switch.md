@@ -34,7 +34,7 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { Banner, Switch } from '@kevincastle/citadel-react';
+import { Banner, Switch } from '@kevcastles/citadel-react';
 
 export function VistaPrevia({ save }: { save: (on: boolean) => Promise<void> }) {
   const [on, setOn] = useState(false);
@@ -69,7 +69,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Banner, Switch } from '@kevincastle/citadel-vue';
+import { Banner, Switch } from '@kevcastles/citadel-vue';
 
 const props = defineProps<{ save: (on: boolean) => Promise<void> }>();
 const on = ref(false);

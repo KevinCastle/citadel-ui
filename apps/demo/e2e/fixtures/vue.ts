@@ -1,6 +1,6 @@
-import '@kevincastle/citadel-css';
+import '@kevcastles/citadel-css';
 import { createApp, defineComponent, h, ref } from 'vue';
-import { Block, Button, IconButton, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevincastle/citadel-vue';
+import { Block, Button, IconButton, Modal, SnackbarProvider, Tooltip, useSnackbar } from '@kevcastles/citadel-vue';
 
 // Misma interfaz que react.tsx: las pruebas se ejecutan igual en los dos.
 const App = defineComponent(() => {

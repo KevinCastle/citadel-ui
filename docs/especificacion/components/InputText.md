@@ -34,7 +34,7 @@ React:
 
 ```tsx
 import { useState } from 'react';
-import { InputText } from '@kevincastle/citadel-react';
+import { InputText } from '@kevcastles/citadel-react';
 
 export function Nombre() {
   const [name, setName] = useState('');
@@ -55,7 +55,7 @@ Vue:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { InputText } from '@kevincastle/citadel-vue';
+import { InputText } from '@kevcastles/citadel-vue';
 
 const name = ref('');
 </script>

@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from 'react';
-import { getOpener } from '@kevincastle/citadel-core';
+import { getOpener } from '@kevcastles/citadel-core';
 import { Button } from './Button';
 import { cx } from './utils';
 

@@ -33,7 +33,7 @@ Al guardar, «Preferencias guardadas» aparece mientras el badge pasa a «Guarda
 React:
 
 ```tsx
-import { Button, SnackbarProvider, useSnackbar } from '@kevincastle/citadel-react';
+import { Button, SnackbarProvider, useSnackbar } from '@kevcastles/citadel-react';
 
 function Guardar() {
   const { notify } = useSnackbar();
@@ -54,7 +54,7 @@ Vue:
 ```vue
 <!-- Guardar.vue, en cualquier punto dentro de <SnackbarProvider> -->
 <script setup lang="ts">
-import { Button, useSnackbar } from '@kevincastle/citadel-vue';
+import { Button, useSnackbar } from '@kevcastles/citadel-vue';
 
 const { notify } = useSnackbar();
 </script>
